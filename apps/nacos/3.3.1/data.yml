@@ -1,6 +1,6 @@
 additionalProperties:
   formFields:
-    - default: "false"
+    - default: "true"
       envKey: NACOS_AUTH_ENABLE
       labelEn: Enable Authentication
       labelZh: 开启鉴权
@@ -83,7 +83,7 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
-    - default: "serverIdentity"
+    - default: ""
       edit: true
       envKey: NACOS_AUTH_IDENTITY_KEY
       labelEn: Nacos auth identity key
@@ -100,9 +100,9 @@ additionalProperties:
         pt-br: Chave de identidade de autenticação do Nacos
         ru: Ключ идентификации аутентификации Nacos
         tr: Nacos kimlik doğrulama anahtarı
-      required: true
+      required: false
       type: text
-    - default: "security"
+    - default: ""
       edit: true
       envKey: NACOS_AUTH_IDENTITY_VALUE
       labelEn: Nacos auth identity value
@@ -119,9 +119,9 @@ additionalProperties:
         pt-br: Valor de identidade de autenticação do Nacos
         ru: Значение идентификации аутентификации Nacos
         tr: Nacos kimlik doğrulama değeri
-      required: true
-      type: text
-    - default: "SecretKey012345678901234567890123456789012345678901234567890123456789"
+      required: false
+      type: password
+    - default: ""
       edit: true
       envKey: NACOS_AUTH_TOKEN
       labelEn: Nacos auth token
@@ -138,8 +138,8 @@ additionalProperties:
         pt-br: Token de autenticação do Nacos
         ru: Токен аутентификации Nacos
         tr: Nacos kimlik doğrulama tokenı
-      required: true
-      type: text
+      required: false
+      type: password
     - default: ""
       edit: true
       envKey: NACOS_SERVER_IP
