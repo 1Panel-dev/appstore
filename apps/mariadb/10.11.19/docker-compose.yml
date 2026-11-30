@@ -1,6 +1,6 @@
 services:
   mariadb:
-    image: mariadb:10.11.19
+    image: mariadb:10.11.20
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
