@@ -1,6 +1,6 @@
 services:
   open-notebook:
-    image: lfnovo/open_notebook:1.15.1
+    image: lfnovo/open_notebook:1.16.0
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
