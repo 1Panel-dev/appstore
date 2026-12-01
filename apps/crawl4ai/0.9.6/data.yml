@@ -1,0 +1,61 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      envKey: PANEL_APP_PORT_HTTP
+      labelZh: HTTP 端口
+      labelEn: HTTP Port
+      label:
+        zh: HTTP 端口
+        zh-Hant: HTTP 連接埠
+        en: HTTP Port
+        es-es: Puerto HTTP
+        ja: HTTP ポート
+        ko: HTTP 포트
+        ms: Port HTTP
+        pt-br: Porta HTTP
+        ru: HTTP Порт
+        tr: HTTP Portu
+      description:
+        zh: "设置应用的 HTTP 访问端口，有效范围: 1-65535"
+        zh-Hant: "設定應用程式的 HTTP 存取連接埠，有效範圍: 1-65535"
+        en: "Set the HTTP access port for the application, valid range: 1-65535"
+        es-es: "Establezca el puerto de acceso HTTP para la aplicación, rango válido: 1-65535"
+        ja: "アプリケーションのHTTPアクセスポートを設定します。有効範囲: 1-65535"
+        ko: "애플리케이션의 HTTP 접근 포트를 설정합니다. 유효 범위: 1-65535"
+        ms: "Tetapkan port akses HTTP untuk aplikasi, julat sah: 1-65535"
+        pt-br: "Defina a porta de acesso HTTP para o aplicativo, intervalo válido: 1-65535"
+        ru: "Установите порт доступа HTTP для приложения, допустимый диапазон: 1-65535"
+        tr: "Uygulama için HTTP erişim portunu ayarlayın, geçerli aralık: 1-65535"
+      required: true
+      rule: paramPort
+      type: number
+      edit: true
+    - default: crawl4ai
+      envKey: CRAWL4AI_API_TOKEN
+      labelEn: "Crawl4AI API Token"
+      labelZh: "Crawl4AI API 令牌"
+      label:
+        en: "Crawl4AI API Token"
+        es-es: "Token de API de Crawl4AI"
+        ja: "Crawl4AI API トークン"
+        ms: "Token API Crawl4AI"
+        pt-br: "Token da API do Crawl4AI"
+        ru: "Токен API Crawl4AI"
+        ko: "Crawl4AI API 토큰"
+        zh-Hant: "Crawl4AI API 權杖"
+        zh: "Crawl4AI API 令牌"
+        tr: "Crawl4AI API Belirteç"
+      description:
+        zh: "自托管 Crawl4AI 服务访问口令"
+        zh-Hant: "自託管 Crawl4AI 服務存取口令"
+        en: "Access token for the self-hosted Crawl4AI service"
+        es-es: "Token de acceso para el servicio Crawl4AI autohospedado"
+        ja: "セルフホスト Crawl4AI サービスのアクセス トークン"
+        ko: "자가 호스팅 Crawl4AI 서비스 액세스 토큰"
+        ms: "Token akses untuk perkhidmatan Crawl4AI yang dihoskan sendiri"
+        pt-br: "Token de acesso para o serviço Crawl4AI auto-hospedado"
+        ru: "Токен доступа к самостоятельно размещённому сервису Crawl4AI"
+        tr: "Kendi kendine barındırılan Crawl4AI hizmeti için erişim belirteci"
+      random: true
+      required: true
+      type: password

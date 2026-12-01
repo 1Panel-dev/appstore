@@ -1,0 +1,34 @@
+name: Crawl4AI
+tags:
+  - Tool
+title: Crawl4AI
+description: "开源、LLM 友好的网页爬虫与抓取工具，可将网页转换为干净的 Markdown 和结构化数据，供 AI 智能体使用。"
+additionalProperties:
+  key: crawl4ai
+  name: Crawl4AI
+  tags:
+    - AI
+    - Tool
+  shortDescZh: "开源、LLM 友好的网页爬虫与抓取工具，输出干净的 Markdown 与结构化数据"
+  shortDescEn: "Open-source, LLM-friendly web crawler producing clean Markdown and structured data"
+  description:
+    en: "Open-source, LLM-friendly web crawler and scraper that turns web pages into clean Markdown and structured data for AI agents."
+    es-es: "Rastreador y extractor web de código abierto compatible con LLM que convierte páginas web en Markdown limpio y datos estructurados para agentes de IA."
+    ja: "Web ページを LLM に最適化されたクリーンな Markdown と構造化データに変換する、オープンソースのウェブクローラー・スクレイパーです。"
+    ms: "Perangkak dan pengekstrak web sumber terbuka mesra LLM yang menukar halaman web kepada Markdown bersih dan data berstruktur untuk ejen AI."
+    pt-br: "Rastreador e extrator web de código aberto e amigável com LLMs que converte páginas web em Markdown limpo e dados estruturados para agentes de IA."
+    ru: "Веб-краулер и скрапер с открытым исходным кодом, дружелюбный к LLM: превращает веб-страницы в чистый Markdown и структурированные данные для ИИ-агентов."
+    ko: "웹 페이지를 LLM 친화적인 깨끗한 Markdown과 구조화된 데이터로 변환하는 오픈 소스 웹 크롤러입니다."
+    zh-Hant: "開源且對 LLM 友善的網頁爬蟲與擷取工具，可將網頁轉換為乾淨的 Markdown 與結構化資料，供 AI 代理使用。"
+    zh: "开源、LLM 友好的网页爬虫与抓取工具，可将网页转换为干净的 Markdown 和结构化数据，供 AI 智能体使用。"
+    tr: "Web sayfalarını LLM dostu temiz Markdown ve yapılandırılmış veriye dönüştüren açık kaynaklı web tarayıcı ve kazıyıcı."
+  type: website
+  crossVersionUpdate: true
+  limit: 1
+  architectures:
+    - amd64
+    - arm64
+  website: https://crawl4ai.com
+  github: https://github.com/unclecode/crawl4ai
+  document: https://docs.crawl4ai.com/core/self-hosting/
+  memoryRequired: 4096
