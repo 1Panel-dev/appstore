@@ -10,7 +10,7 @@ services:
       - TZ=Asia/Shanghai
       - ${ENV1}
     command: ${COMMAND1}
-    image: nickfedor/watchtower:1.24.2
+    image: nickfedor/watchtower:1.24.3
     labels:
       createdBy: "Apps"
 networks:
