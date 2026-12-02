@@ -30,8 +30,7 @@ additionalProperties:
       rule: paramPort
       type: number
       edit: true
-    - default: crawl4ai
-      envKey: CRAWL4AI_API_TOKEN
+    - envKey: CRAWL4AI_API_TOKEN
       labelEn: "Crawl4AI API Token"
       labelZh: "Crawl4AI API 令牌"
       label:
@@ -46,17 +45,16 @@ additionalProperties:
         zh: "Crawl4AI API 令牌"
         tr: "Crawl4AI API Belirteç"
       description:
-        zh: "自托管 Crawl4AI 服务访问口令"
-        zh-Hant: "自託管 Crawl4AI 服務存取口令"
-        en: "Access token for the self-hosted Crawl4AI service"
-        es-es: "Token de acceso para el servicio Crawl4AI autohospedado"
-        ja: "セルフホスト Crawl4AI サービスのアクセス トークン"
-        ko: "자가 호스팅 Crawl4AI 서비스 액세스 토큰"
-        ms: "Token akses untuk perkhidmatan Crawl4AI yang dihoskan sendiri"
-        pt-br: "Token de acesso para o serviço Crawl4AI auto-hospedado"
-        ru: "Токен доступа к самостоятельно размещённому сервису Crawl4AI"
-        tr: "Kendi kendine barındırılan Crawl4AI hizmeti için erişim belirteci"
-      random: true
+        zh: "使用 `openssl rand -hex 32` 生成安全的自托管 Crawl4AI 服务访问令牌"
+        zh-Hant: "使用 `openssl rand -hex 32` 產生安全的自託管 Crawl4AI 服務存取權杖"
+        en: "Use `openssl rand -hex 32` to generate a secure access token for the self-hosted Crawl4AI service"
+        es-es: "Use `openssl rand -hex 32` para generar un token de acceso seguro para el servicio Crawl4AI autohospedado"
+        ja: "`openssl rand -hex 32` を使用して、セルフホスト Crawl4AI サービス用の安全なアクセス トークンを生成します"
+        ko: "`openssl rand -hex 32`를 사용하여 자가 호스팅 Crawl4AI 서비스의 보안 액세스 토큰을 생성하세요"
+        ms: "Gunakan `openssl rand -hex 32` untuk menjana token akses yang selamat untuk perkhidmatan Crawl4AI yang dihoskan sendiri"
+        pt-br: "Use `openssl rand -hex 32` para gerar um token de acesso seguro para o serviço Crawl4AI auto-hospedado"
+        ru: "Используйте `openssl rand -hex 32` для генерации безопасного токена доступа к самостоятельно размещённому сервису Crawl4AI"
+        tr: "Kendi kendine barındırılan Crawl4AI hizmeti için güvenli bir erişim belirteci oluşturmak üzere `openssl rand -hex 32` komutunu kullanın"
       required: true
       type: password
     - default: "false"
