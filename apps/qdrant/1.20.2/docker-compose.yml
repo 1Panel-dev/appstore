@@ -1,6 +1,6 @@
 services:
   qdrant:
-    image: qdrant/qdrant:v1.20.2
+    image: qdrant/qdrant:v1.20.3
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
