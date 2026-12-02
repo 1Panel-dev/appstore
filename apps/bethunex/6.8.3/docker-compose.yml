@@ -20,7 +20,9 @@ services:
       - /run
     ports:
       - "0.0.0.0:${PANEL_APP_PORT_HTTP}:8080"
-      - "0.0.0.0:${PANEL_APP_PORT_MYSQL}:3306"
+      # MySQL 仅绑定回环地址：内置 MySQL 使用固定口令，不对宿主机网卡/公网发布，
+      # 避免「开放管理页面时连带开放数据库」；平台服务均在容器内走 127.0.0.1:3306 访问。
+      - "127.0.0.1:${PANEL_APP_PORT_MYSQL}:3306"
       - "0.0.0.0:${PANEL_APP_PORT_PROXY_8200}:8200"
       - "0.0.0.0:${PANEL_APP_PORT_PROXY_8202}:8202"
       - "0.0.0.0:${PANEL_APP_PORT_PROXY_8203}:8203"
