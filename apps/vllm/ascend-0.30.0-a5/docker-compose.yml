@@ -19,7 +19,7 @@ services:
       - /etc/ascend_install.info:/etc/ascend_install.info
     environment:
       - ASCEND_RT_VISIBLE_DEVICES=${ASCEND_RT_VISIBLE_DEVICES}
-    shm_size: 1g
+    shm_size: 32g
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
