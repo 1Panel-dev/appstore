@@ -8,7 +8,8 @@
   "ignorePaths": [
     "apps/mysql-cluster/**",
     "apps/redis-cluster/**",
-    "apps/postgresql-cluster/**"
+    "apps/postgresql-cluster/**",
+    "apps/vllm/nvidia-*-optimized-for-*/**"
   ],
   "customManagers": [
     {
@@ -38,6 +39,17 @@
     {
       "matchPackageNames": ["1panel/hermes-agent"],
       "allowedVersions": "!/^v?[0-9]{4}\\./"
+    },
+    {
+      "matchFileNames": ["apps/vllm/ascend-*/docker-compose.yml"],
+      "matchPackageNames": ["quay.io/ascend/vllm-ascend"],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.post(?<build>\\d+))?(?:-(?<compatibility>a3|a5|310p))?$"
+    },
+    {
+      "matchFileNames": ["apps/vllm/intel-*/docker-compose.yml"],
+      "matchPackageNames": ["intel/llm-scaler-vllm"],
+      "versioning": "loose",
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+-b\\d+(?:\\.\\d+)*$/"
     },
     {
       "matchFileNames": ["apps/n8n/*/docker-compose.yml"],
