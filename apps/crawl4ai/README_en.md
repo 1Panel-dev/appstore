@@ -35,13 +35,13 @@ claude mcp add --transport sse crawl4ai \
   https://crawl4ai.example.com/mcp/sse
 ```
 
-1. VS Code
+2. VS Code
 
 ```bash
 code --add-mcp '{"name":"crawl4ai","type":"sse","url":"https://crawl4ai.example.com/mcp/sse","headers":{"Authorization":"Bearer $CRAWL4AI_API_TOKEN"}}'
 ```
 
-1. Generic SSE configuration
+3. Generic SSE configuration
 
 ```json
 {
