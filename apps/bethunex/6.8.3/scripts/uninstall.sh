@@ -29,7 +29,9 @@ if [ -d "$ROOT/data" ] && { [ -s "$ROOT/data/mysql/ibdata1" ] || [ -d "$ROOT/dat
   fi
   echo "$DEST" > "$PRESERVE/LAST_BACKUP"
   echo "[uninstall] 数据已保留: $DEST"
-  echo "[uninstall] 恢复方式: mv $DEST $ROOT/data 后重新安装"
+  echo "[uninstall] 恢复方式：先通过面板重新安装同名应用并停止服务，再从副本回灌数据："
+  echo "              cp -a $DEST/. $ROOT/data/（覆盖安装目录 data），确认数据恢复后再清理备份。"
+  echo "              切勿先移回备份再安装——同名重装会先清空原实例目录，导致备份丢失。"
   # 卸载会累积备份（每次 5G+）：把现存份数与占用打出来，避免下次安装被磁盘闸门拦住
   echo "[uninstall] 现有保留备份（可在确认无用后删除旧的）："
   du -sh "$PRESERVE"/zcloud-* 2>/dev/null | tail -5

@@ -54,6 +54,14 @@ valid_ipv4 "$HOST_IP" || { echo "[init][ERROR] ZCLOUD_HOST_IP 不是 IPv4: $HOST
 echo "$HOST_IP" > "$CONFIG/host-ip.txt"
 log "host ip = $HOST_IP"
 
+# HOST_IP 会写进采集器回连地址（registration-hub 按宿主 IP 注册 proxy，9914/9915/9070），
+# 必须是宿主机网卡 IP，不能是回环地址，否则安装成功后采集器探活失败、监控页始终无数据。
+if [[ "$HOST_IP" == 127.* ]]; then
+  echo "[init][ERROR] HOST_IP 是回环地址 ${HOST_IP}：采集器需通过宿主机网卡 IP 回连，回环地址会导致安装后无监控数据。" >&2
+  echo "             请在安装表单「宿主 IP」填写宿主机实际网卡 IP（如 192.168.x.x / 10.x.x.x），留空会自动探测。" >&2
+  exit 1
+fi
+
 # 1.1) 表单参数与宿主资源预检（装下去跑不起来比装不上更难排查）
 BIND_IP=$(grep -E '^BIND_IP=' "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "'\"")
 BIND_IP=${BIND_IP:-0.0.0.0}
@@ -116,9 +124,20 @@ if command -v getenforce >/dev/null 2>&1; then
   fi
 fi
 
-# 3) host 端口预检：8080/3306 被非本应用进程占用时阻断
+# 3) host 端口预检：HTTP/MySQL 端口被非本应用进程占用时阻断，其余端口告警。
+#    端口从 .env 读取（用户可在安装表单里改默认值），只有三个采集器端口（9070/9914/9915）不可配置、写死。
+PORT_HTTP=$(grep -E '^PANEL_APP_PORT_HTTP=' "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "'\"")
+PORT_MYSQL=$(grep -E '^PANEL_APP_PORT_MYSQL=' "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "'\"")
+PORT_HTTP=${PORT_HTTP:-8080}
+PORT_MYSQL=${PORT_MYSQL:-3306}
+# proxy 端口（15 个）同为表单可改，逐个取实际值
+PORT_PROXY=""
+for _pk in 8200 8202 8203 8204 8205 8211 8212 8214 8215 8216 8217 8218 8219 8220 8221; do
+  _pv=$(grep -E "^PANEL_APP_PORT_PROXY_${_pk}=" "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "'\"")
+  PORT_PROXY="${PORT_PROXY}${PORT_PROXY:+ }${_pv:-$_pk}"
+done
 HARD_BLOCK=""
-for p in 8080 3306 8200 8211 8202 8203 8204 8205 8212 8214 8215 8216 8217 8218 8219 8220 8221 9070 9914 9915; do
+for p in "$PORT_HTTP" "$PORT_MYSQL" $PORT_PROXY 9070 9914 9915; do
   LINE=$(ss -lntp 2>/dev/null | awk -v re="[:.]${p}\$" '$4 ~ re {print; exit}')
   [ -n "$LINE" ] || continue
   case "$LINE" in
@@ -126,14 +145,14 @@ for p in 8080 3306 8200 8211 8202 8203 8204 8205 8212 8214 8215 8216 8217 8218 8
     # 可能是安装名或 1Panel-<key>-xxx，故同时匹配 1Panel/bethunex/zcloud）
     *docker-proxy*|*zcloud*|*1Panel*|*bethunex*) continue ;;
   esac
-  if [ "$p" = "8080" ] || [ "$p" = "3306" ]; then
+  if [ "$p" = "$PORT_HTTP" ] || [ "$p" = "$PORT_MYSQL" ]; then
     HARD_BLOCK="${HARD_BLOCK}${LINE}"$'\n'
   else
     warn "端口 ${p} 已被占用——单容器启动可能失败：${LINE}"
   fi
 done
 if [ -n "$HARD_BLOCK" ]; then
-  echo "[init][ERROR] 8080/3306 已被非 zCloud 进程占用，安装中止：" >&2
+  echo "[init][ERROR] 端口 ${PORT_HTTP}/${PORT_MYSQL} 已被非 zCloud 进程占用，安装中止：" >&2
   printf '%s' "$HARD_BLOCK" >&2
   exit 1
 fi

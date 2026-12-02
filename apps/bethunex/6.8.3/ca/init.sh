@@ -323,6 +323,10 @@ EOF
     #    swarm/hostPath 通道下以 root 运行、chmod 恒成功 ⇒ 此行行为**逐字不变**。
     #    ★ 不写 `2>/dev/null`：只去掉它的阻断力，不去掉可观测性（真失败时错误照常可见）。
     chmod -R 755 "${target_dir}" || log_warn "chmod -R 755 ${target_dir} 未成功（目录层归 SC/provisioner 所有，pvc/非 root 通道下属预期）；证书已生成，继续"
+    # 私钥文件单独收紧为 600：递归 755 会让能进入该目录的其他本机用户也能读取明文私钥（server.key）
+    for _key in "${target_dir}"/server.key "${target_dir}"/intermediate_ca.key; do
+      [ -f "$_key" ] && chmod 600 "$_key" 2>/dev/null || true
+    done
 
     log_step "=== 证书生成完成 ==="
 }

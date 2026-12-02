@@ -86,15 +86,21 @@ if docker ps --format '{{.Names}}' | grep -qx "$CNAME"; then
 fi
 
 # 2) 记录旧镜像并保留可回滚 tag（新镜像覆盖同名 tag 后旧镜像会变 <none>）
+# 注意：1Panel 升级时会先删旧容器再执行本脚本，旧镜像 ID 可能拿不到，标签创建可能失败
 mkdir -p "$BAK"
 OLD_ID=$(docker inspect "$CNAME" --format '{{.Image}}' 2>/dev/null || true)
+ROLLBACK_TAG=""
 if [ -n "$OLD_ID" ]; then
-  docker tag "$OLD_ID" "zcloud-core:rollback-$TS" 2>/dev/null || true
+  docker tag "$OLD_ID" "zcloud-core:rollback-$TS" 2>/dev/null \
+    && ROLLBACK_TAG="zcloud-core:rollback-$TS"
 fi
+# 兜底：确认回滚标签确实存在
+[ -z "$ROLLBACK_TAG" ] && docker image inspect "zcloud-core:rollback-$TS" >/dev/null 2>&1 \
+  && ROLLBACK_TAG="zcloud-core:rollback-$TS"
 {
   echo "upgraded_at=$TS"
   echo "old_image_id=$OLD_ID"
-  echo "old_image_tag=zcloud-core:rollback-$TS"
+  echo "old_image_tag=${ROLLBACK_TAG:-}"
   echo "new_image=$NEW_IMAGE"
   echo "new_image_id=$(docker image inspect "$NEW_IMAGE" --format '{{.Id}}' 2>/dev/null)"
 } > "$BAK/upgrade.json"
@@ -108,14 +114,23 @@ tar -C "$ROOT" -czf "$BAK/data.tar.gz" \
 tar -tzf "$BAK/data.tar.gz" >/dev/null 2>&1 \
   || { echo "[upgrade][ERROR] 备份不可读，停止升级" >&2; exit 1; }
 
-cat > "$BAK/ROLLBACK.md" <<EOF
+if [ -n "$ROLLBACK_TAG" ]; then
+  cat > "$BAK/ROLLBACK.md" <<EOF
 回滚步骤（升级后发现问题时）：
 1. 停止容器：docker stop -t 300 $CNAME
-2. 恢复镜像：docker tag zcloud-core:rollback-$TS $NEW_IMAGE
+2. 恢复镜像：docker tag $ROLLBACK_TAG $NEW_IMAGE
 3. 恢复数据：rm -rf "$DATA" && tar -C "$ROOT" -xzf "$BAK/data.tar.gz"
 4. 启动：docker compose up -d（数据卷保留）
 5. 若 DB 版本已前进，需按 Flyway 版本回退说明处理（不自动降级 schema）
 EOF
-
-echo "[upgrade] 完成：备份 $BAK/data.tar.gz，回滚说明 $BAK/ROLLBACK.md"
-echo "[upgrade] 旧镜像已保留为 zcloud-core:rollback-$TS"
+  echo "[upgrade] 完成：备份 $BAK/data.tar.gz，回滚说明 $BAK/ROLLBACK.md"
+  echo "[upgrade] 旧镜像已保留为 $ROLLBACK_TAG"
+else
+  cat > "$BAK/ROLLBACK.md" <<EOF
+本次升级未能保留旧镜像（1Panel 升级时旧容器已被移除，无法打回滚标签）。
+若升级后发现问题，请使用 1Panel 面板的应用备份/快照进行回滚。
+数据备份已保留：$BAK/data.tar.gz（仅数据，不含旧镜像）。
+EOF
+  echo "[upgrade] 完成：备份 $BAK/data.tar.gz，回滚说明 $BAK/ROLLBACK.md"
+  echo "[upgrade][WARN] 未能保留旧镜像（旧容器已移除），回滚请使用面板备份"
+fi
