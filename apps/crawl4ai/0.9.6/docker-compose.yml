@@ -8,8 +8,7 @@ services:
       - ${PANEL_APP_PORT_HTTP}:11235
     shm_size: "1gb"
     env_file:
-      - path: .llm.env
-        required: false
+      - ./llm.env
     environment:
       CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN}
       CRAWL4AI_ALLOW_DEEP_CRAWL: true

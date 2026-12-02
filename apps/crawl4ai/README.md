@@ -11,7 +11,7 @@
 
 ## 配置和使用说明
 
-> Crawl4AI 支持使用 LLM 提取页面内容，若要启用此功能，请编辑 `.llm.env.example` 文件，并将其重命名为 `.llm.env`。
+> Crawl4AI 支持使用 LLM 提取页面内容，若要启用此功能，请编辑应用目录下的 `llm.env` 文件，取消注释并填入对应的密钥（默认全部注释）。修改 `llm.env` 后需要重建容器才能生效。
 
 ```bash
 export CRAWL4AI_API_TOKEN="<你的 crawl4ai api token>"

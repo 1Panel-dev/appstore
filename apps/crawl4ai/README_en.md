@@ -12,7 +12,7 @@
 
 ## Configuration and usage
 
-> Crawl4AI can use an LLM to extract page content. To enable this feature, edit the `.llm.env.example` file and rename it to `.llm.env`.
+> Crawl4AI can use an LLM to extract page content. To enable this feature, edit the `llm.env` file in the app directory, uncomment the keys you use and fill them in (all examples are commented out by default). Rebuild the container after changing `llm.env` for the changes to take effect.
 
 ```bash
 export CRAWL4AI_API_TOKEN="<your Crawl4AI API token>"
