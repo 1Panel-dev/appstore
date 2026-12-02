@@ -1,0 +1,60 @@
+services:
+  turn:
+    image: coturn/coturn:4.17.2-r0-debian@sha256:aa68aab64a3b929d57fc2924c98ea447bf996cf8dade2508e7b71eaf23f1f14e
+    container_name: ${CONTAINER_NAME}-coturn
+    network_mode: host
+    restart: unless-stopped
+    user: "0:0"
+    # 1Panel can rename the main service to the chosen installation name.
+    # Start TURN as soon as that instance has generated its certificate and key.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        until [ -s /certs/api.crossdesk.cn.key ] && [ -s /certs/api.crossdesk.cn_bundle.crt ]; do
+          sleep 1
+        done
+        exec turnserver "$$@"
+      - turnserver
+    volumes:
+      - ./data/certs:/certs:ro
+      - ./logs/coturn:/var/log/coturn
+    command:
+      - -n
+      - "--listening-port=${PANEL_APP_PORT_TURN}"
+      - "--listening-ip=${INTERNAL_IP:?Enter the local interface IPv4 address}"
+      - "--relay-ip=${INTERNAL_IP}"
+      - "--external-ip=${EXTERNAL_IP}/${INTERNAL_IP}"
+      - "--min-port=${MIN_PORT}"
+      - "--max-port=${MAX_PORT}"
+      - --fingerprint
+      - --use-auth-secret
+      - --dtls
+      - "--static-auth-secret=${COTURN_AUTH_SECRET}"
+      - --realm=crossdesk
+      - "--stateless-nonce-secret=${COTURN_STATELESS_NONCE_SECRET:?Enter a separate TURN nonce secret}"
+      - --cert=/certs/api.crossdesk.cn_bundle.crt
+      - --pkey=/certs/api.crossdesk.cn.key
+      - --log-file=/var/log/coturn/turn.log
+      - --no-stdout-log
+      - --log-min-level=warning
+      - --new-log-timestamp
+      - --cli=false
+      - --no-multicast-peers
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --denied-peer-ip=100.100.100.200
+      - --proc-user=nobody
+      - --proc-group=nogroup
+    mem_limit: 512m
+    pids_limit: 256
+    ulimits:
+      nofile:
+        soft: 524288
+        hard: 524288
+    logging:
+      driver: none
+    labels:
+      createdBy: Apps

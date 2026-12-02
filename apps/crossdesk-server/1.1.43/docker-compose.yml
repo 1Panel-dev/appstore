@@ -1,0 +1,34 @@
+include:
+  - compose.coturn.yml
+
+services:
+  crossdesk-server:
+    image: crossdesk/crossdesk-server:v1.1.43
+    container_name: ${CONTAINER_NAME}
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 20s
+    ulimits:
+      nofile:
+        soft: 32768
+        hard: 32768
+    environment:
+      EXTERNAL_IP: "${EXTERNAL_IP:?Enter the public IPv4 address}"
+      CROSSDESK_SERVER_PORT: "${PANEL_APP_PORT_HTTPS}"
+      COTURN_PORT: "${PANEL_APP_PORT_TURN}"
+      COTURN_AUTH_SECRET: "${COTURN_AUTH_SECRET:?Enter the TURN shared secret}"
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+    volumes:
+      - ./data:/var/lib/crossdesk
+      - ./logs:/var/log/crossdesk
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /var/lib/crossdesk/certs/api.crossdesk.cn.key && test -s /var/lib/crossdesk/certs/api.crossdesk.cn_bundle.crt"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    logging:
+      driver: none
+    labels:
+      createdBy: Apps

@@ -1,0 +1,198 @@
+additionalProperties:
+  formFields:
+    - default: ""
+      envKey: EXTERNAL_IP
+      labelEn: Public IPv4 address
+      labelZh: 公网 IPv4 地址
+      label:
+        en: Public IPv4 address
+        es-es: Dirección IPv4 pública
+        fa: نشانی IPv4 عمومی
+        ja: 公開 IPv4 アドレス
+        ms: Alamat IPv4 awam
+        pt-br: Endereço IPv4 público
+        ru: Публичный IPv4-адрес
+        ko: 공인 IPv4 주소
+        zh-Hant: 公網 IPv4 位址
+        zh: 公网 IPv4 地址
+        tr: Genel IPv4 adresi
+      required: true
+      edit: false
+      rule: ipv4
+      type: text
+    - default: ""
+      envKey: INTERNAL_IP
+      labelEn: Local interface IPv4 address
+      labelZh: 本机网卡 IPv4 地址
+      label:
+        en: Local interface IPv4 address
+        es-es: Dirección IPv4 de la interfaz local
+        fa: نشانی IPv4 رابط محلی
+        ja: ローカルインターフェースの IPv4 アドレス
+        ms: Alamat IPv4 antara muka setempat
+        pt-br: Endereço IPv4 da interface local
+        ru: IPv4-адрес локального интерфейса
+        ko: 로컬 인터페이스 IPv4 주소
+        zh-Hant: 本機網路介面的 IPv4 位址
+        zh: 本机网卡 IPv4 地址
+        tr: Yerel ağ arayüzünün IPv4 adresi
+      required: true
+      edit: true
+      rule: ipv4
+      type: text
+    - default: 9099
+      envKey: PANEL_APP_PORT_HTTPS
+      labelEn: Signaling and HTTPS port
+      labelZh: 信令与 HTTPS 端口
+      label:
+        en: Signaling and HTTPS port
+        es-es: Puerto de señalización y HTTPS
+        fa: درگاه سیگنالینگ و HTTPS
+        ja: シグナリング・HTTPS ポート
+        ms: Port isyarat dan HTTPS
+        pt-br: Porta de sinalização e HTTPS
+        ru: Порт сигнализации и HTTPS
+        ko: 시그널링 및 HTTPS 포트
+        zh-Hant: 信令與 HTTPS 連接埠
+        zh: 信令与 HTTPS 端口
+        tr: Sinyalleşme ve HTTPS portu
+      required: true
+      edit: true
+      rule: paramPort
+      type: number
+    - default: 3478
+      envKey: PANEL_APP_PORT_TURN
+      labelEn: STUN/TURN port (TCP and UDP)
+      labelZh: STUN/TURN 端口（TCP 和 UDP）
+      label:
+        en: STUN/TURN port (TCP and UDP)
+        es-es: Puerto STUN/TURN (TCP y UDP)
+        fa: درگاه STUN/TURN ‏(TCP و UDP)
+        ja: STUN/TURN ポート（TCP・UDP）
+        ms: Port STUN/TURN (TCP dan UDP)
+        pt-br: Porta STUN/TURN (TCP e UDP)
+        ru: Порт STUN/TURN (TCP и UDP)
+        ko: STUN/TURN 포트 (TCP 및 UDP)
+        zh-Hant: STUN/TURN 連接埠（TCP 和 UDP）
+        zh: STUN/TURN 端口（TCP 和 UDP）
+        tr: STUN/TURN portu (TCP ve UDP)
+      required: true
+      edit: true
+      rule: paramPort
+      type: number
+    - default: 50000
+      envKey: MIN_PORT
+      labelEn: First UDP relay port
+      labelZh: UDP 中继起始端口
+      label:
+        en: First UDP relay port
+        es-es: Primer puerto UDP de retransmisión
+        fa: اولین درگاه رله UDP
+        ja: UDP リレーポートの開始値
+        ms: Port pertama geganti UDP
+        pt-br: Primeira porta UDP de retransmissão
+        ru: Первый UDP-порт ретрансляции
+        ko: UDP 릴레이 시작 포트
+        zh-Hant: UDP 中繼起始連接埠
+        zh: UDP 中继起始端口
+        tr: İlk UDP aktarma portu
+      required: true
+      edit: true
+      rule: paramPort
+      type: number
+    - default: 60000
+      envKey: MAX_PORT
+      labelEn: Last UDP relay port
+      labelZh: UDP 中继结束端口
+      label:
+        en: Last UDP relay port
+        es-es: Último puerto UDP de retransmisión
+        fa: آخرین درگاه رله UDP
+        ja: UDP リレーポートの終了値
+        ms: Port terakhir geganti UDP
+        pt-br: Última porta UDP de retransmissão
+        ru: Последний UDP-порт ретрансляции
+        ko: UDP 릴레이 종료 포트
+        zh-Hant: UDP 中繼結束連接埠
+        zh: UDP 中继结束端口
+        tr: Son UDP aktarma portu
+      required: true
+      edit: true
+      rule: paramPort
+      type: number
+    - default: ""
+      envKey: COTURN_AUTH_SECRET
+      labelEn: TURN shared secret
+      labelZh: TURN 共享密钥
+      label:
+        en: TURN shared secret
+        es-es: Secreto compartido de TURN
+        fa: کلید مشترک TURN
+        ja: TURN 共有シークレット
+        ms: Rahsia bersama TURN
+        pt-br: Segredo compartilhado do TURN
+        ru: Общий секрет TURN
+        ko: TURN 공유 시크릿
+        zh-Hant: TURN 共用金鑰
+        zh: TURN 共享密钥
+        tr: TURN paylaşılan anahtarı
+      required: true
+      edit: true
+      type: password
+    - default: ""
+      envKey: COTURN_STATELESS_NONCE_SECRET
+      labelEn: TURN nonce secret
+      labelZh: TURN nonce 密钥
+      label:
+        en: TURN nonce secret
+        es-es: Secreto de nonce de TURN
+        fa: کلید نانس TURN
+        ja: TURN nonce シークレット
+        ms: Rahsia nonce TURN
+        pt-br: Segredo de nonce do TURN
+        ru: Секрет nonce для TURN
+        ko: TURN nonce 시크릿
+        zh-Hant: TURN nonce 金鑰
+        zh: TURN nonce 密钥
+        tr: TURN nonce anahtarı
+      required: true
+      edit: true
+      type: password
+    - default: ""
+      envKey: ADMIN_USERNAME
+      labelEn: Admin username (optional)
+      labelZh: 管理员账号（选填）
+      label:
+        en: Admin username (optional)
+        es-es: Usuario administrador (opcional)
+        fa: نام کاربری مدیر (اختیاری)
+        ja: 管理ユーザー名（任意）
+        ms: Nama pengguna pentadbir (pilihan)
+        pt-br: Usuário administrador (opcional)
+        ru: Имя администратора (необязательно)
+        ko: 관리자 사용자명 (선택 사항)
+        zh-Hant: 管理員帳號（選填）
+        zh: 管理员账号（选填）
+        tr: Yönetici kullanıcı adı (isteğe bağlı)
+      required: false
+      edit: true
+      type: text
+    - default: ""
+      envKey: ADMIN_PASSWORD
+      labelEn: Admin password (optional)
+      labelZh: 管理员密码（选填）
+      label:
+        en: Admin password (optional)
+        es-es: Contraseña de administrador (opcional)
+        fa: گذرواژه مدیر (اختیاری)
+        ja: 管理パスワード（任意）
+        ms: Kata laluan pentadbir (pilihan)
+        pt-br: Senha do administrador (opcional)
+        ru: Пароль администратора (необязательно)
+        ko: 관리자 비밀번호 (선택 사항)
+        zh-Hant: 管理員密碼（選填）
+        zh: 管理员密码（选填）
+        tr: Yönetici parolası (isteğe bağlı)
+      required: false
+      edit: true
+      type: password

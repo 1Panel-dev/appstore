@@ -1,0 +1,33 @@
+name: CrossDesk Server
+tags:
+  - 实用工具
+title: CrossDesk 自建远程桌面服务端
+description: CrossDesk 自建远程桌面服务端
+additionalProperties:
+  key: crossdesk-server
+  name: CrossDesk Server
+  tags:
+    - Tool
+  shortDescZh: 为 CrossDesk 远程桌面提供信令与 TURN 中继
+  shortDescEn: Signaling and TURN relay for CrossDesk remote desktop
+  description:
+    en: Signaling and TURN relay for CrossDesk remote desktop
+    es-es: Señalización y retransmisión TURN para el escritorio remoto CrossDesk
+    fa: سیگنالینگ و رله TURN برای دسکتاپ راه دور CrossDesk
+    ja: CrossDesk リモートデスクトップ用のシグナリングと TURN リレー
+    ms: Perkhidmatan isyarat dan geganti TURN untuk desktop jauh CrossDesk
+    pt-br: Sinalização e retransmissão TURN para a área de trabalho remota CrossDesk
+    ru: Сигнализация и ретрансляция TURN для удалённого рабочего стола CrossDesk
+    ko: CrossDesk 원격 데스크톱용 시그널링 및 TURN 릴레이
+    zh-Hant: 為 CrossDesk 遠端桌面提供信令與 TURN 中繼
+    zh: 为 CrossDesk 远程桌面提供信令与 TURN 中继
+    tr: CrossDesk uzak masaüstü için sinyalleşme ve TURN aktarma hizmeti
+  type: tool
+  crossVersionUpdate: false
+  limit: 0
+  website: https://www.crossdesk.cn/
+  github: https://github.com/kunkundi/crossdesk-server
+  document: https://github.com/kunkundi/crossdesk-server/blob/HEAD/docs/DEPLOYMENT.md
+  architectures:
+    - amd64
+    - arm64
