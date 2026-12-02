@@ -7,7 +7,7 @@
 
 ### 部署要求
 
-- 四台 DGX Spark GB10，Linux ARM64、Docker、Docker Compose v2、NVIDIA 容器运行时、Python 3.10+；主节点另需 SSH 客户端和 `flock`。
+- 四台 DGX Spark GB10，Linux ARM64、Docker、Docker Compose v2、NVIDIA 容器运行时、Python 3.10+；主节点另需 SSH 客户端、`flock` 和 iproute2 提供的 `ss`。
 - 主节点 root 用户可免密 SSH 到其余节点，主机密钥已受信任。
 - 四台机器连接 200G RoCEv2 交换机，MTU 9000，每个节点的两个 HCA 功能配置在不同子网，接口名和 GID 配置一致。此版本不支持直连环形、三角形或 `CLUSTER_LINKS`。
 - 四节点在同一绝对路径准备完整的 `DeepSeek-V4.1-Flash-1017`，包含 `config.json`、权重索引、全部索引引用的分片和 `encoding/`。模型目录以只读方式挂载到 `/models` 和 `/blobs`。

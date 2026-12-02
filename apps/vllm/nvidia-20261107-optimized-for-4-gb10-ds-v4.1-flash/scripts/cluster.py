@@ -240,11 +240,11 @@ def start():
         if processes:
             raise RuntimeError(f"GPU compute processes are already running on {node}: {processes}")
 
-    run(NODES[0], ["python3", "-c",
-                   "import socket, sys; sockets = []\n"
-                   "for port in sys.argv[1:]:\n"
-                   "    sock = socket.socket(); sock.bind(('0.0.0.0', int(port))); sockets.append(sock)",
-                   os.environ["VLLM_PORT"], os.environ["MASTER_PORT"]])
+    listeners = run(NODES[0], ["ss", "-H", "-ltn",
+                               f"( sport = :{os.environ['VLLM_PORT']} or sport = :{os.environ['MASTER_PORT']} )"],
+                    capture=True).stdout.strip()
+    if listeners:
+        raise RuntimeError(f"API or master port is already listening on {NODES[0]}: {listeners}")
 
     cache_dir = str(Path(os.environ["CACHE_ROOT"]) / CONTAINER_NAME)
     for node, config in configs.items():

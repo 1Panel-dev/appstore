@@ -57,7 +57,7 @@ fi
 case "${1:-}" in
   init)
     test "$(uname -s)" = Linux
-    for command in docker ssh python3 flock; do
+    for command in docker ssh python3 flock ss; do
       command -v "$command" >/dev/null || {
         echo "Missing required command: $command" >&2
         exit 1
