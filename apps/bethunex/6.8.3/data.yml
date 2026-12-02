@@ -1,7 +1,4 @@
 additionalProperties:
-  architectures:
-    - amd64
-    - arm64
   formFields:
     - default: ""
       envKey: ZCLOUD_HOST_IP
