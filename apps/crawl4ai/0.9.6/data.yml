@@ -59,3 +59,60 @@ additionalProperties:
       random: true
       required: true
       type: password
+    - default: "false"
+      envKey: CRAWL4AI_ALLOW_DEEP_CRAWL
+      labelEn: "Allow Deep Crawl"
+      labelZh: "允许深度爬取"
+      label:
+        en: "Allow Deep Crawl"
+        zh-Hant: "允許深度爬取"
+        zh: "允许深度爬取"
+        ja: "ディープクロールを許可"
+        ko: "딥 크롤 허용"
+        ms: "Benarkan Deep Crawl"
+        pt-br: "Permitir Deep Crawl"
+        ru: "Разрешить глубокий обход"
+        es-es: "Permitir Deep Crawl"
+        tr: "Derin Taramaya İzin Ver"
+      required: true
+      type: select
+      values:
+        - label: Enabled
+          value: "true"
+        - label: Disabled
+          value: "false"
+      edit: true
+    - default: "false"
+      envKey: CRAWL4AI_EXECUTE_JS_ENABLED
+      labelEn: "Execute JavaScript"
+      labelZh: "执行 JavaScript"
+      label:
+        en: "Execute JavaScript"
+        zh-Hant: "執行 JavaScript"
+        zh: "执行 JavaScript"
+        ja: "JavaScript を実行"
+        ko: "JavaScript 실행"
+        ms: "Laksanakan JavaScript"
+        pt-br: "Executar JavaScript"
+        ru: "Выполнять JavaScript"
+        es-es: "Ejecutar JavaScript"
+        tr: "JavaScript Çalıştır"
+      description:
+        zh: "开启后允许在指定 URL 上执行 JavaScript 代码片段，并返回完整的爬取结果"
+        zh-Hant: "開啟後允許在指定 URL 上執行 JavaScript 程式碼片段，並回傳完整的爬取結果"
+        en: "When enabled, allows running JavaScript snippets on a specified URL and returns the full crawl result"
+        es-es: "Al activarlo, permite ejecutar fragmentos de JavaScript en una URL especificada y devuelve el resultado completo del rastreo"
+        ja: "有効にすると、指定した URL で JavaScript スニペットを実行し、クロール結果全体を返します"
+        ko: "활성화하면 지정된 URL에서 JavaScript 스니펫을 실행하고 전체 크롤링 결과를 반환합니다"
+        ms: "Apabila diaktifkan, membenarkan coretan JavaScript dilaksanakan pada URL yang ditentukan dan mengembalikan hasil crawl penuh"
+        pt-br: "Quando ativado, permite executar trechos de JavaScript em uma URL especificada e retorna o resultado completo da coleta"
+        ru: "При включении позволяет выполнять фрагменты JavaScript по указанному URL и возвращает полный результат обхода"
+        tr: "Etkinleştirildiğinde, belirtilen URL üzerinde JavaScript kod parçacıkları çalıştırmaya ve tam tarama sonucunu döndürmeye izin verir"
+      required: true
+      type: select
+      values:
+        - label: Enabled
+          value: "true"
+        - label: Disabled
+          value: "false"
+      edit: true

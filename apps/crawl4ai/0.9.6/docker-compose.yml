@@ -11,8 +11,8 @@ services:
       - ./llm.env
     environment:
       CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN}
-      CRAWL4AI_ALLOW_DEEP_CRAWL: true
-      CRAWL4AI_EXECUTE_JS_ENABLED: true
+      CRAWL4AI_ALLOW_DEEP_CRAWL: ${CRAWL4AI_ALLOW_DEEP_CRAWL}
+      CRAWL4AI_EXECUTE_JS_ENABLED: ${CRAWL4AI_EXECUTE_JS_ENABLED}
     healthcheck:
       test:
         - CMD
