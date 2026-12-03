@@ -22,7 +22,7 @@ services:
     volumes:
       - ./data/work:/opt/adguardhome/work
       - ./data/conf:/opt/adguardhome/conf
-    image: adguard/adguardhome:v1.0.0
+    image: adguard/adguardhome:v1.0.1
     labels:
       createdBy: "Apps"
 networks:
