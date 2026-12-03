@@ -183,7 +183,7 @@ services:
       --nnodes 4
       --no-scheduler-reserve-full-isl
       --no-enable-flashinfer-autotune
-      --limit-mm-per-prompt '{"image":4}'
+      --limit-mm-per-prompt '{"image":64}'
       --mm-processor-cache-gb 0
       --default-chat-template-kwargs '{"thinking":false}'
       --node-rank "${NODE_RANK:-0}"

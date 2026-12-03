@@ -76,7 +76,7 @@ zstd -dc spark-ds41f-1107.tar.zst | docker load
 - TileLang attention/linear/MoE，DSpark 5 个推测 token、greedy draft、block rejection。
 - `oneshot-switched` 通信，两个 HCA 和相同 GID 同时用于 NCCL 与 sparknet。
 - 每容器内存及含 swap 总额度均为 112 GiB，CPU 绑定为 `5-9,15-19`。
-- 默认关闭 thinking，每请求最多 4 张图片，容器不自动重启。
+- 默认关闭 thinking，每请求最多 64 张图片，容器不自动重启。
 
 本版本不使用旧四机应用的 B12X 参数，也不根据 `MTP_NUM_TOKENS`、`MAX_NUM_SEQS` 或 `START_COMMAND` 改写启动命令。
 镜像默认入口保持不变，Compose 的 `command` 使用多行写法，每个选项和值占一行；Compose 渲染为参数列表后，脚本仅给 rank 1–3 附加 `--headless`。
