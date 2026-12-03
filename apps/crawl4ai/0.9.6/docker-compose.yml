@@ -1,0 +1,30 @@
+services:
+  crawl4ai:
+    container_name: ${CONTAINER_NAME}
+    image: unclecode/crawl4ai:0.9.6
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:11235
+    shm_size: "1gb"
+    env_file:
+      - ./llm.env
+    environment:
+      CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN}
+      CRAWL4AI_ALLOW_DEEP_CRAWL: ${CRAWL4AI_ALLOW_DEEP_CRAWL}
+      CRAWL4AI_EXECUTE_JS_ENABLED: ${CRAWL4AI_EXECUTE_JS_ENABLED}
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - "-f"
+        - http://localhost:11235/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true

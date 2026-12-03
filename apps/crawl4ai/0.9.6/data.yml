@@ -1,0 +1,116 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      envKey: PANEL_APP_PORT_HTTP
+      labelZh: HTTP 端口
+      labelEn: HTTP Port
+      label:
+        zh: HTTP 端口
+        zh-Hant: HTTP 連接埠
+        en: HTTP Port
+        es-es: Puerto HTTP
+        ja: HTTP ポート
+        ko: HTTP 포트
+        ms: Port HTTP
+        pt-br: Porta HTTP
+        ru: HTTP Порт
+        tr: HTTP Portu
+      description:
+        zh: "设置应用的 HTTP 访问端口，有效范围: 1-65535"
+        zh-Hant: "設定應用程式的 HTTP 存取連接埠，有效範圍: 1-65535"
+        en: "Set the HTTP access port for the application, valid range: 1-65535"
+        es-es: "Establezca el puerto de acceso HTTP para la aplicación, rango válido: 1-65535"
+        ja: "アプリケーションのHTTPアクセスポートを設定します。有効範囲: 1-65535"
+        ko: "애플리케이션의 HTTP 접근 포트를 설정합니다. 유효 범위: 1-65535"
+        ms: "Tetapkan port akses HTTP untuk aplikasi, julat sah: 1-65535"
+        pt-br: "Defina a porta de acesso HTTP para o aplicativo, intervalo válido: 1-65535"
+        ru: "Установите порт доступа HTTP для приложения, допустимый диапазон: 1-65535"
+        tr: "Uygulama için HTTP erişim portunu ayarlayın, geçerli aralık: 1-65535"
+      required: true
+      rule: paramPort
+      type: number
+      edit: true
+    - envKey: CRAWL4AI_API_TOKEN
+      labelEn: "Crawl4AI API Token"
+      labelZh: "Crawl4AI API 令牌"
+      label:
+        en: "Crawl4AI API Token"
+        es-es: "Token de API de Crawl4AI"
+        ja: "Crawl4AI API トークン"
+        ms: "Token API Crawl4AI"
+        pt-br: "Token da API do Crawl4AI"
+        ru: "Токен API Crawl4AI"
+        ko: "Crawl4AI API 토큰"
+        zh-Hant: "Crawl4AI API 權杖"
+        zh: "Crawl4AI API 令牌"
+        tr: "Crawl4AI API Belirteç"
+      description:
+        zh: "使用 `openssl rand -hex 32` 生成安全的自托管 Crawl4AI 服务访问令牌"
+        zh-Hant: "使用 `openssl rand -hex 32` 產生安全的自託管 Crawl4AI 服務存取權杖"
+        en: "Use `openssl rand -hex 32` to generate a secure access token for the self-hosted Crawl4AI service"
+        es-es: "Use `openssl rand -hex 32` para generar un token de acceso seguro para el servicio Crawl4AI autohospedado"
+        ja: "`openssl rand -hex 32` を使用して、セルフホスト Crawl4AI サービス用の安全なアクセス トークンを生成します"
+        ko: "`openssl rand -hex 32`를 사용하여 자가 호스팅 Crawl4AI 서비스의 보안 액세스 토큰을 생성하세요"
+        ms: "Gunakan `openssl rand -hex 32` untuk menjana token akses yang selamat untuk perkhidmatan Crawl4AI yang dihoskan sendiri"
+        pt-br: "Use `openssl rand -hex 32` para gerar um token de acesso seguro para o serviço Crawl4AI auto-hospedado"
+        ru: "Используйте `openssl rand -hex 32` для генерации безопасного токена доступа к самостоятельно размещённому сервису Crawl4AI"
+        tr: "Kendi kendine barındırılan Crawl4AI hizmeti için güvenli bir erişim belirteci oluşturmak üzere `openssl rand -hex 32` komutunu kullanın"
+      required: true
+      type: password
+    - default: "false"
+      envKey: CRAWL4AI_ALLOW_DEEP_CRAWL
+      labelEn: "Allow Deep Crawl"
+      labelZh: "允许深度爬取"
+      label:
+        en: "Allow Deep Crawl"
+        zh-Hant: "允許深度爬取"
+        zh: "允许深度爬取"
+        ja: "ディープクロールを許可"
+        ko: "딥 크롤 허용"
+        ms: "Benarkan Deep Crawl"
+        pt-br: "Permitir Deep Crawl"
+        ru: "Разрешить глубокий обход"
+        es-es: "Permitir Deep Crawl"
+        tr: "Derin Taramaya İzin Ver"
+      required: true
+      type: select
+      values:
+        - label: Enabled
+          value: "true"
+        - label: Disabled
+          value: "false"
+      edit: true
+    - default: "false"
+      envKey: CRAWL4AI_EXECUTE_JS_ENABLED
+      labelEn: "Execute JavaScript"
+      labelZh: "执行 JavaScript"
+      label:
+        en: "Execute JavaScript"
+        zh-Hant: "執行 JavaScript"
+        zh: "执行 JavaScript"
+        ja: "JavaScript を実行"
+        ko: "JavaScript 실행"
+        ms: "Laksanakan JavaScript"
+        pt-br: "Executar JavaScript"
+        ru: "Выполнять JavaScript"
+        es-es: "Ejecutar JavaScript"
+        tr: "JavaScript Çalıştır"
+      description:
+        zh: "开启后允许在指定 URL 上执行 JavaScript 代码片段，并返回完整的爬取结果"
+        zh-Hant: "開啟後允許在指定 URL 上執行 JavaScript 程式碼片段，並回傳完整的爬取結果"
+        en: "When enabled, allows running JavaScript snippets on a specified URL and returns the full crawl result"
+        es-es: "Al activarlo, permite ejecutar fragmentos de JavaScript en una URL especificada y devuelve el resultado completo del rastreo"
+        ja: "有効にすると、指定した URL で JavaScript スニペットを実行し、クロール結果全体を返します"
+        ko: "활성화하면 지정된 URL에서 JavaScript 스니펫을 실행하고 전체 크롤링 결과를 반환합니다"
+        ms: "Apabila diaktifkan, membenarkan coretan JavaScript dilaksanakan pada URL yang ditentukan dan mengembalikan hasil crawl penuh"
+        pt-br: "Quando ativado, permite executar trechos de JavaScript em uma URL especificada e retorna o resultado completo da coleta"
+        ru: "При включении позволяет выполнять фрагменты JavaScript по указанному URL и возвращает полный результат обхода"
+        tr: "Etkinleştirildiğinde, belirtilen URL üzerinde JavaScript kod parçacıkları çalıştırmaya ve tam tarama sonucunu döndürmeye izin verir"
+      required: true
+      type: select
+      values:
+        - label: Enabled
+          value: "true"
+        - label: Disabled
+          value: "false"
+      edit: true
