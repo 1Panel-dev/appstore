@@ -64,6 +64,11 @@
       "versioning": "semver"
     },
     {
+      "matchPackageNames": ["ghcr.io/searxng/searxng", "eceasy/cli-proxy-api"],
+      "schedule": ["* 1 * * 1"],
+      "updateNotScheduled": false
+    },
+    {
       "matchFileNames": ["apps/searxng/*/docker-compose.yml"],
       "matchPackageNames": ["ghcr.io/searxng/searxng"],
       "versioning": "regex:^(?<major>[0-9]{4})\\.(?<minor>[0-9]{1,2})\\.(?<patch>[0-9]{1,2})-[0-9a-f]{8,40}$"
