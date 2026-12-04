@@ -1,6 +1,6 @@
 services:
   searxng:
-    image: ghcr.io/searxng/searxng:2026.12.1-21ec6283b
+    image: ghcr.io/searxng/searxng:2026.12.3-44427d4a8
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
