@@ -68,20 +68,25 @@ BIND_IP=${BIND_IP:-0.0.0.0}
 valid_ipv4 "$BIND_IP" || { echo "[init][ERROR] BIND_IP 不是合法 IPv4: $BIND_IP" >&2; exit 1; }
 # 资源限制由 1Panel 负责：安装对话框「高级设置」的 CPU/内存会被 1Panel 渲染成
 #   deploy.resources.limits.cpus/memory 并同时注入 CPUS / MEMORY_LIMIT 两个 env。
-# 注意：API 的 memoryLimit 单位是**字节**（UI 里按 MB 填，由前端换算）；
+# 注意：1Panel 后端把 memoryLimit 数字与 memoryUnit 单位直接字符串拼接写入 MEMORY_LIMIT
+#   （如 12288 + MB → "12288MB"、12 + G → "12G"，单位默认 "M"），并非字节数；
 # 未填时为 0 = 不限制。compose 里不能再写 cpus/mem_limit，否则与 1Panel 注入的
 #   deploy 限制冲突（can't set distinct values on 'cpus' and 'deploy.resources.limits.cpus'）。
 # 6.8.3 实测基线：42 进程空载 RSS 7.6GiB（6 Java + 22 Go + MySQL/milvus/VM），比 6.8.2
 # 的 22.5G 低（Java 改 Go 后堆少了）；仍留峰值余量，推荐 32G、最低 16G。
 MEM=$(grep -E '^MEMORY_LIMIT=' "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "'\"")
 CPUS=$(grep -E '^CPUS=' "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "'\"")
-# 归一成 MB：支持字节数（1Panel）与 52g/40960m 这类带单位写法
+# 归一成 MB：1Panel 实际写入的是「数字 + 单位」拼接（如 12288MB / 12G / 12GB / 512M），
+# 兼容大小写与可选 B 后缀；纯数字视为字节数。旧正则仅匹配 [gG]$/[mM]$ 结尾，
+# 遇到 "12GB"/"12288MB" 会落到字节分支、被 printf "%d" 截断成 0，导致误判「内存不足」。
 MEM_MB=$(echo "$MEM" | awk '{
   v=$0
+  gsub(/[[:space:]]/, "", v)
   if (v == "" || v == "0") { print 0; exit }
-  if (v ~ /[gG]$/) { gsub(/[gG]/, "", v); printf "%d", v * 1024; exit }
-  if (v ~ /[mM]$/) { gsub(/[mM]/, "", v); printf "%d", v; exit }
-  printf "%d", v / 1048576
+  if (v ~ /^[0-9]+([.][0-9]+)?[gG][bB]?$/) { gsub(/[gG][bB]?$/, "", v); printf "%d", v * 1024; exit }
+  if (v ~ /^[0-9]+([.][0-9]+)?[mM][bB]?$/) { gsub(/[mM][bB]?$/, "", v); printf "%d", v; exit }
+  if (v ~ /^[0-9]+([.][0-9]+)?$/) { printf "%d", v / 1048576; exit }
+  print 0
 }')
 if [ -z "$MEM" ] || [ "$MEM" = "0" ]; then
   echo "[init][ERROR] 未设置容器内存限制：本应用空载约 8G，必须在安装对话框的「高级设置」里填写内存（建议 32768 MB）与 CPU（建议 16 核）。" >&2
