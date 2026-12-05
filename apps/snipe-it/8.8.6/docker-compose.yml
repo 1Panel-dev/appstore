@@ -1,6 +1,6 @@
 services:
   snipe-it:
-    image: snipe/snipe-it:v8.8.5
+    image: snipe/snipe-it:v8.8.6
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
