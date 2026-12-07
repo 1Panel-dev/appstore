@@ -141,7 +141,7 @@ services:
       # - NEW_TASK_DELAY=1
       # - MAIL_SSL=True
       # - MAILGUN_KEY=
-    image: qdtoday/qd:20261108
+    image: qdtoday/qd:20261206
     labels:  
       createdBy: "Apps" 
 networks:  
