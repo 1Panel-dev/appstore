@@ -13,7 +13,6 @@ services:
       - ./data/:/var/lib/mysql
       - ./conf/my.cnf:/etc/mysql/my.cnf
       - ./log:/var/log/mysql
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     command:
       - --character-set-server=utf8mb4
