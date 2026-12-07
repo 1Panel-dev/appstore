@@ -1,6 +1,6 @@
 services:
   xinference:
-    image: xprobe/xinference:v4.3.0
+    image: xprobe/xinference:v5.0.0
     container_name: "${CONTAINER_NAME}"
     restart: always
     shm_size: 8gb
