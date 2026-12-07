@@ -13,6 +13,8 @@ services:
       WRITABLE_PATH: /data
     volumes:
       - ./data:/data
+      - ./data/cpa-home:/root/.cli-proxy-api
+      - ./data/plugins:/CLIProxyAPI/plugins
       - ./scripts/run-container.sh:/usr/local/bin/cliproxyapi-entrypoint:ro
     entrypoint:
       - /bin/sh
