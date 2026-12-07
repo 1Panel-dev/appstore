@@ -43,6 +43,7 @@
     {
       "matchFileNames": ["apps/vllm/ascend-*/docker-compose.yml"],
       "matchPackageNames": ["quay.io/ascend/vllm-ascend"],
+      "allowedVersions": "!/\\.post[0-9]+/",
       "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.post(?<build>\\d+))?(?:-(?<compatibility>a3|a5|310p))?$"
     },
     {
