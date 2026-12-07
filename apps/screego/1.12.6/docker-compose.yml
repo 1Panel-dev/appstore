@@ -8,6 +8,7 @@ services:
     ports:
       - ${PANEL_APP_PORT_HTTP}:5050
       - ${PANEL_APP_PORT_TURN}:3478
+      - ${PANEL_APP_PORT_TURN}:3478/udp
       - ${SCREEGO_TURN_PORT_RANGE}:50000-50200/udp
     environment:
       SCREEGO_EXTERNAL_IP: ${SCREEGO_EXTERNAL_IP}
