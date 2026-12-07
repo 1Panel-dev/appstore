@@ -363,6 +363,10 @@
       "allowedVersions": "/^16.*/"
     },
     {
+      "matchFileNames": ["apps/forgejo/17.*/scripts/*.sh"],
+      "allowedVersions": "/^17\\.\\d+\\.\\d+$/"
+    },
+    {
       "matchFileNames": ["apps/influxdb/2.*/*.yml"],
       "allowedVersions": "/^2.*/"
     },
