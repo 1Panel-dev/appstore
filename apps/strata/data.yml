@@ -1,0 +1,34 @@
+name: Strata
+tags:
+  - AI
+title: "本地大语言模型推理引擎"
+description: "可在有限显存下运行大语言模型的本地推理引擎"
+additionalProperties:
+  key: strata
+  name: Strata
+  tags:
+    - AI
+  shortDescZh: "可在有限显存下运行大语言模型的本地推理引擎"
+  shortDescEn: "Local inference engine for running large language models with limited GPU memory"
+  description:
+    en: "Local inference engine for running large language models with limited GPU memory"
+    es-es: "Motor de inferencia local para ejecutar modelos de lenguaje de gran tamaño con poca memoria de GPU"
+    fa: "موتور استنتاج محلی برای اجرای مدل‌های زبانی بزرگ با حافظه محدود پردازنده گرافیکی"
+    ja: "限られた GPU メモリで大規模言語モデルを実行するローカル推論エンジン"
+    ms: "Enjin inferens setempat untuk menjalankan model bahasa besar dengan memori GPU yang terhad"
+    pt-br: "Motor de inferência local para executar grandes modelos de linguagem com memória de GPU limitada"
+    ru: "Локальный движок для запуска больших языковых моделей при ограниченном объёме видеопамяти"
+    ko: "제한된 GPU 메모리로 대규모 언어 모델을 실행하는 로컬 추론 엔진"
+    zh-Hant: "可在有限顯示記憶體下執行大型語言模型的本機推論引擎"
+    zh: "可在有限显存下运行大语言模型的本地推理引擎"
+    tr: "Sınırlı GPU belleğiyle büyük dil modellerini çalıştıran yerel çıkarım motoru"
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+  recommend: 0
+  website: https://github.com/Niko1221/Strata
+  github: https://github.com/Niko1221/Strata
+  document: https://github.com/Niko1221/Strata/blob/main/docs/DOCKER.md
+  gpuSupport: true
