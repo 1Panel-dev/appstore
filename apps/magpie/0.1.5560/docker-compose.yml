@@ -1,6 +1,6 @@
 services:
   magpie:
-    image: ghcr.io/yetone/magpie:0.1.4936
+    image: ghcr.io/yetone/magpie:0.1.5560
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
