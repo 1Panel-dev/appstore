@@ -1,0 +1,79 @@
+additionalProperties:
+  formFields:
+    - envKey: PANEL_APP_PORT_HTTP
+      label:
+        en: "API Port"
+        es-es: "Puerto de API"
+        fa: "پورت API"
+        ja: "API ポート"
+        ms: "Port API"
+        pt-br: "Porta da API"
+        ru: "Порт API"
+        ko: "API 포트"
+        zh-Hant: "API 埠"
+        zh: "API 端口"
+        tr: "API Bağlantı Noktası"
+      default: 8080
+      required: true
+      edit: true
+      type: number
+      rule: paramPort
+      labelEn: "API Port"
+      labelZh: "API 端口"
+    - envKey: FAMILY
+      label:
+        en: "Model family"
+        es-es: "Familia de modelos"
+        fa: "خانواده مدل"
+        ja: "モデルファミリー"
+        ms: "Keluarga model"
+        pt-br: "Família de modelos"
+        ru: "Семейство моделей"
+        ko: "모델 계열"
+        zh-Hant: "模型家族"
+        zh: "模型系列"
+        tr: "Model ailesi"
+      default: ""
+      required: false
+      edit: true
+      type: text
+      labelEn: "Model family"
+      labelZh: "模型系列"
+    - envKey: MODEL
+      label:
+        en: Model
+        es-es: Modelo
+        fa: "مدل"
+        ja: "モデル"
+        ms: Model
+        pt-br: Modelo
+        ru: "Модель"
+        ko: "모델"
+        zh-Hant: "模型"
+        zh: "模型"
+        tr: Model
+      default: ""
+      required: false
+      edit: true
+      type: text
+      labelEn: Model
+      labelZh: "模型"
+    - envKey: API_KEY
+      label:
+        en: "API Key"
+        es-es: "Clave API"
+        fa: "کلید API"
+        ja: "API キー"
+        ms: "Kunci API"
+        pt-br: "Chave de API"
+        ru: "API-ключ"
+        ko: "API 키"
+        zh-Hant: "API 金鑰"
+        zh: "API 密钥"
+        tr: "API anahtarı"
+      default: ""
+      required: false
+      edit: true
+      type: password
+      labelEn: "API Key"
+      labelZh: "API 密钥"
