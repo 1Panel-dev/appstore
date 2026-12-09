@@ -14,18 +14,9 @@ ARG RESTY_J="1"
 ARG RESTY_ADD_PACKAGE_BUILDDEPS=""
 ARG CONTAINER_PACKAGE_URL=""
 
-RUN if [ -n "${CONTAINER_PACKAGE_URL}" ]; then \
-      if [ -f /etc/apt/sources.list ]; then \
-        sed -i "s|http://archive.ubuntu.com/ubuntu/|${CONTAINER_PACKAGE_URL}|g" /etc/apt/sources.list \
-        && sed -i "s|http://security.ubuntu.com/ubuntu/|${CONTAINER_PACKAGE_URL}|g" /etc/apt/sources.list; \
-      fi; \
-      if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then \
-        sed -i "s|http://archive.ubuntu.com/ubuntu/|${CONTAINER_PACKAGE_URL}|g" /etc/apt/sources.list.d/ubuntu.sources \
-        && sed -i "s|http://security.ubuntu.com/ubuntu/|${CONTAINER_PACKAGE_URL}|g" /etc/apt/sources.list.d/ubuntu.sources; \
-      fi; \
-    fi
+COPY tmp/configure-apt.sh /tmp/configure-apt.sh
 
-RUN DEBIAN_FRONTEND=noninteractive apt-get update \
+RUN sh /tmp/configure-apt.sh \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         build-essential ca-certificates curl git libgd-dev libgeoip-dev libpcre2-dev \
         libreadline-dev libssl-dev libxslt1-dev make patchelf perl unzip wget zlib1g-dev \
