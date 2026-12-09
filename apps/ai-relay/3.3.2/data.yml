@@ -1,0 +1,40 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      label:
+        en: Port
+        es-es: Puerto
+        ja: ポート
+        ms: Port
+        pt-br: Porta
+        ru: Порт
+        ko: 포트
+        zh: 端口
+        zh-Hant: 埠
+        tr: Bağlantı Noktası
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: RELAY_API_KEY
+      labelEn: Relay Access Key (Optional)
+      labelZh: 网关访问密钥（留空则在 /admin 自动生成）
+      label:
+        en: Relay Access Key (Optional)
+        es-es: Clave de acceso (Opcional)
+        ja: アクセスキー（省略可）
+        ms: Kunci Akses (Pilihan)
+        pt-br: Chave de Acesso (Opcional)
+        ru: Ключ доступа (необязательно)
+        ko: 액세스 키 (선택)
+        zh: 网关访问密钥（留空则在 /admin 自动生成）
+        zh-Hant: 網關存取金鑰（留空則在 /admin 自動產生）
+        tr: Erişim Anahtarı (İsteğe Bağlı)
+      required: false
+      type: text
+
