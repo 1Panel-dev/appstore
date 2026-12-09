@@ -13,6 +13,7 @@ additionalProperties:
   description:
     en: Lightweight personal multi-relay AI API gateway for Claude Code, Codex, and Gemini Native with Tier routing, 429 cooldown, and balance probing
     es-es: Pasarela API de IA personal ligera y multirrelevo compatible con OpenAI, Claude y Gemini Native
+    fa: دروازه سبک شخصی API هوش مصنوعی با پشتیبانی از OpenAI، Claude و Gemini Native
     ja: OpenAI、Claude、Gemini Native に対応した軽量な個人向けマルチリレー AI API ゲートウェイ
     ms: Gerbang API AI peribadi ringan yang menyokong protokol OpenAI, Claude, dan Gemini Native
     pt-br: Gateway de API de IA pessoal leve e multi-relay compatível com OpenAI, Claude e Gemini Native
