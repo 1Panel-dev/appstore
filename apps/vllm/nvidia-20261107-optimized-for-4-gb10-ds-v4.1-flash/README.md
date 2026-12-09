@@ -1,5 +1,7 @@
 ## 四台 GB10 部署 DeepSeek-V4.1-Flash-1017
 
+在 1Panel 的 vLLM 部署页选择 `nvidia-20261107-optimized-for-4-gb10-ds-v4.1-flash`，按 rank 填写各节点的 RoCE IPv4。rank 0 是主节点，其余为 worker。
+
 本版本将 `deploy-package` 的 `spark-ds41f:1107` 配置接入 1Panel 四节点生命周期管理。
 应用版本 `20261107` 对应上游 `spark-ds41f:1107` 发布标识，采用 `YYYYMMDD` 日期格式，不代表 vLLM 官方版本号。同一日期版本的打包修订使用 `.1`、`.2` 等递增后缀。
 模型为 `DeepSeek-V4.1-Flash-1017`，使用 TileLang、direct 权重加载和 DSpark 推测解码。
@@ -7,7 +9,7 @@
 
 ### 部署要求
 
-- 四台 DGX Spark GB10，Linux ARM64、Docker、Docker Compose v2、NVIDIA 容器运行时、Python 3.10+；主节点另需 SSH 客户端和 `flock`。
+- 四台 DGX Spark GB10，Linux ARM64、Docker、Docker Compose v2、NVIDIA 容器运行时、Python 3.10+；主节点另需 SSH 客户端、`flock` 和 iproute2 提供的 `ss`。
 - 主节点 root 用户可免密 SSH 到其余节点，主机密钥已受信任。
 - 四台机器连接 200G RoCEv2 交换机，MTU 9000，每个节点的两个 HCA 功能配置在不同子网，接口名和 GID 配置一致。此版本不支持直连环形、三角形或 `CLUSTER_LINKS`。
 - 四节点在同一绝对路径准备完整的 `DeepSeek-V4.1-Flash-1017`，包含 `config.json`、权重索引、全部索引引用的分片和 `encoding/`。模型目录以只读方式挂载到 `/models` 和 `/blobs`。
@@ -54,7 +56,7 @@ zstd -dc spark-ds41f-1107.tar.zst | docker load
 | `DSPARK_VLLM_IMAGE` | `1panel/vllm:20261107-optimized-for-4-gb10-ds-v4.1-flash` | 镜像仓库地址及 tag，也可使用预先导入的本地标签 |
 | `DSPARK_MODEL_HOST` | `/opt/1panel/ai/models/deepseek-ai/DeepSeek-V4.1-Flash-1017` | 四节点模型目录 |
 | `DSPARK_MODEL_CONTAINER` | `/models` | 容器内模型目录 |
-| `SERVED_MODEL_NAME` | `DeepSeek-V4.1-Flash-1017` | API 模型别名 |
+| `START_COMMAND` | 空 | 面板根据所选 Recipe、模型目录和端口生成的 vLLM 启动参数 |
 | `VLLM_PORT` | `8000` | 主节点 API 端口 |
 | `VLLM_API_KEY` | 空 | 非空时启用 API 鉴权 |
 | `CONTAINER_NAME` | `vllm_node` | 面板部署时自动生成 |
@@ -65,22 +67,13 @@ zstd -dc spark-ds41f-1107.tar.zst | docker load
 节点地址、接口和设备路径需按实际机器修改。模型、设备、缓存路径使用不含空格或 Shell 特殊字符的绝对路径。
 主节点监听 `0.0.0.0`，使用 host 网络；API 与协调端口不可相同或已被占用。
 
-应用商店表单和 `.env` 使用相同的默认镜像，模型别名默认为 `DeepSeek-V4.1-Flash-1017`。
-
 ### 推理配置
 
-`docker-compose.yml` 是运行参数的唯一来源，沿用部署包的调优参数，并将最大并发序列统一调整为 8：
+在 1Panel 的 vLLM「Recipes」中同步模板，在四机部署表单选择 **DeepSeek-V4.1-Flash-1017 (4×GB10, 1M DSpark)**。可以修改模板的参数和环境变量，再生成 Compose 预览。TileLang 后端、DSpark 推测解码、上下文长度和并发数均由 Recipe 提供。
 
-- TP=4，最大上下文 1,048,576，最大并发序列 8，batch token 预算 8192。
-- 每 rank KV 缓存 11,274,289,152 bytes，GPU 内存利用率 0.82。
-- TileLang attention/linear/MoE，DSpark 5 个推测 token、greedy draft、block rejection。
-- `oneshot-switched` 通信，两个 HCA 和相同 GID 同时用于 NCCL 与 sparknet。
-- 每容器内存及含 swap 总额度均为 112 GiB，CPU 绑定为 `5-9,15-19`。
-- 默认关闭 thinking，每请求最多 4 张图片，容器不自动重启。
+面板将共用启动参数写入 `START_COMMAND`，将模板环境变量写入 Compose 服务。集群脚本按 `CLUSTER_NODES` 的顺序注入各自的 IP 和 rank，四台使用同一主节点地址和协调端口，三个 worker 额外使用 `--headless`。
 
-本版本不使用旧四机应用的 B12X 参数，也不根据 `MTP_NUM_TOKENS`、`MAX_NUM_SEQS` 或 `START_COMMAND` 改写启动命令。
-镜像默认入口保持不变，Compose 的 `command` 使用多行写法，每个选项和值占一行；Compose 渲染为参数列表后，脚本仅给 rank 1–3 附加 `--headless`。
-`CONTAINER_*` 环境变量去掉前缀后补充到容器，不覆盖 Compose 已定义的同名变量。
+手动或离线部署时，可使用面板预览生成的 Compose 和环境文件，在主节点设置实际网络和模型路径后执行下方的生命周期脚本。模型参数须包含 `--nnodes 4`，容器内模型路径和监听端口须与部署配置一致。
 
 ### 生命周期
 

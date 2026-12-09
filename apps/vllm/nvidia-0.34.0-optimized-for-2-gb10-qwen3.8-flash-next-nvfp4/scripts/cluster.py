@@ -236,7 +236,7 @@ def stop(nodes):
         raise RuntimeError("Could not stop all nodes: " + ", ".join(failed))
 
 
-def render_configs():
+def render_configs(wait_timeout):
     configs = {}
     extra_env = {key.removeprefix("CONTAINER_"): value
                  for key, value in os.environ.items()
@@ -269,17 +269,28 @@ def render_configs():
         command = service.get("command")
         if not isinstance(command, list) or not command:
             raise RuntimeError("Compose command must be a nonempty argument list")
+        if not any(arg == "--nnodes=2" or (arg == "--nnodes" and command[i + 1:i + 2] == ["2"])
+                   for i, arg in enumerate(command)):
+            raise RuntimeError("Select a dual-node GB10 recipe with --nnodes 2")
+        if "VLLM_MTP_DRAFT_VOCAB" in env:
+            raise RuntimeError("Remove the v0.30 draft vocabulary environment variable for native MTP")
+        for i, arg in enumerate(command):
+            option, separator, value = arg.partition("=")
+            if option == "--speculative-config":
+                if not separator:
+                    if i + 1 >= len(command):
+                        raise ValueError("--speculative-config requires a JSON object")
+                    value = command[i + 1]
+                settings = json.loads(value)
+                if not isinstance(settings, dict):
+                    raise ValueError("--speculative-config requires a JSON object")
+                if settings.get("use_local_argmax_reduction"):
+                    raise RuntimeError("Native Qwen MTP requires use_local_argmax_reduction to be disabled")
         if "--headless" in command:
             raise RuntimeError("Do not add --headless to Compose; it is assigned per rank")
         if rank:
             command.append("--headless")
-        for volume in service.get("volumes", []):
-            if volume.get("type") == "bind" and Path(volume["source"]).parent == APP_DIR / "scripts/patches":
-                patch = Path(volume["source"])
-                if not patch.is_file():
-                    raise RuntimeError(f"Missing patch: {patch}")
-                if rank:
-                    volume["source"] = str(CONFIG_PATHS[node].parent / "patches" / patch.name)
+        service["healthcheck"]["start_period"] = f"{wait_timeout}s"
         configs[node] = config
     return configs
 
@@ -297,7 +308,7 @@ def prepare_image(node, image, policy):
 
 
 def start():
-    wait_attempts = int(os.environ.get("WAIT_ATTEMPTS", "200"))
+    wait_attempts = int(os.environ.get("WAIT_ATTEMPTS", "240"))
     wait_seconds = int(os.environ.get("WAIT_SECONDS", "15"))
     if wait_attempts < 1 or wait_seconds < 1:
         raise ValueError("WAIT_ATTEMPTS and WAIT_SECONDS must be positive integers")
@@ -317,7 +328,7 @@ def start():
         if not re.fullmatch(r"[0-9]+", resolved):
             raise RuntimeError(f"Invalid GID resolver output from {node}: {resolved}")
         os.environ[prefix + "GID_INDEX"] = resolved
-    configs = render_configs()
+    configs = render_configs(wait_attempts * wait_seconds)
     image = configs[NODES[0]]["services"]["vllm-dspark"]["image"]
     for node in NODES:
         container = inspect_container(node)
@@ -355,17 +366,7 @@ def start():
     if listeners:
         raise RuntimeError(f"API or master port is already listening on {NODES[0]}: {listeners}")
 
-    cache_dir = str(Path(os.environ["CACHE_ROOT"]) / CONTAINER_NAME)
     for node, config in configs.items():
-        run(node, ["mkdir", "-p", "--", *[str(Path(cache_dir) / name)
-                   for name in ("huggingface", "vllm", "fi_autotune")]])
-        if node != NODES[0]:
-            patch_dir = CONFIG_PATHS[node].parent / "patches"
-            run(node, ["mkdir", "-p", "--", str(patch_dir)])
-            for name in ("mtp_v030_patched.py", "draft_vocab_en_code_47k.txt"):
-                script = '''set -eu; umask 022; tmp=$(mktemp "$1.XXXXXX"); trap 'rm -f "$tmp"' EXIT; cat > "$tmp"; chmod 644 "$tmp"; mv -f "$tmp" "$1"'''
-                run(node, ["bash", "-c", script, "--", str(patch_dir / name)],
-                    input=(APP_DIR / "scripts/patches" / name).read_text())
         target = str(CONFIG_PATHS[node])
         directory = str(CONFIG_PATHS[node].parent)
         payload = json.dumps(config, ensure_ascii=False).replace("$", "$$") + "\n"
