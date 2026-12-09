@@ -1,0 +1,25 @@
+services:
+  ai-relay:
+    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:3000
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - RELAY_DATA_DIR=/app/data
+      - RELAY_API_KEY=${RELAY_API_KEY}
+      - ENABLE_SELF_HOSTED_CRON=true
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
+
