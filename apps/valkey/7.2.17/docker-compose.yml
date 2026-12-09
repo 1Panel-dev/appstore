@@ -1,6 +1,6 @@
 services:
   valkey:
-    image: valkey/valkey:7.2.16
+    image: valkey/valkey:7.2.17
     restart: always
     container_name: ${CONTAINER_NAME}
     networks:
