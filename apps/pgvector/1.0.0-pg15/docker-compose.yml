@@ -1,6 +1,6 @@
 services:
   pgvector:
-    image: pgvector/pgvector:0.8.7-pg18
+    image: pgvector/pgvector:1.0.0-pg15
     container_name: "${CONTAINER_NAME}"
     restart: always
     shm_size: 1g
@@ -12,7 +12,7 @@ services:
       POSTGRES_USER: "${PANEL_DB_ROOT_USER}"
       POSTGRES_PASSWORD: "${PANEL_DB_ROOT_PASSWORD}"
     volumes:
-      - ./data:/var/lib/postgresql
+      - ./data:/var/lib/postgresql/data
       - ./init/10-pgvector.sql:/docker-entrypoint-initdb.d/10-pgvector.sql:ro
     healthcheck:
       test:
