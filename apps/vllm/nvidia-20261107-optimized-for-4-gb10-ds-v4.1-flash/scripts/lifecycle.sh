@@ -11,7 +11,7 @@ set -a
 source "$ENV_FILE"
 set +a
 
-for name in DSPARK_VLLM_IMAGE DSPARK_MODEL_HOST DSPARK_MODEL_CONTAINER VLLM_PORT SERVED_MODEL_NAME CONTAINER_NAME CLUSTER_NODES LOCAL_IP ETH_IF IB_IF GID_INDEX DRI_CARD CACHE_ROOT MASTER_PORT; do
+for name in DSPARK_VLLM_IMAGE DSPARK_MODEL_HOST DSPARK_MODEL_CONTAINER VLLM_PORT CONTAINER_NAME CLUSTER_NODES LOCAL_IP ETH_IF IB_IF GID_INDEX DRI_CARD CACHE_ROOT MASTER_PORT; do
   if [ -z "${!name:-}" ]; then
     echo "Missing required configuration: $name" >&2
     exit 1
@@ -57,7 +57,7 @@ fi
 case "${1:-}" in
   init)
     test "$(uname -s)" = Linux
-    for command in docker ssh python3 flock; do
+    for command in docker ssh python3 flock ss; do
       command -v "$command" >/dev/null || {
         echo "Missing required command: $command" >&2
         exit 1

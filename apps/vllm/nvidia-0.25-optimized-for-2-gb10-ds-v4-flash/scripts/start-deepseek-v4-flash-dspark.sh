@@ -106,19 +106,8 @@ fi
 # DSPARK_API_KEYS ambient guard (end)
 COMPOSE_ENV_FILE="$_dspark_env_clean"
 
-# Vision mode flag selects 0731 GPU util (and whether the VL sidecar starts).
-#   ENABLE_VL_SIDECAR=1 → vision coexist → GPU_MEMORY_UTILIZATION_VISION (default 0.80)
-#   ENABLE_VL_SIDECAR=0 → text-only     → GPU_MEMORY_UTILIZATION_TEXT   (default 0.835)
-# Explicit GPU_MEMORY_UTILIZATION in the env file is overridden by this profile
-# so one flag is enough to switch modes safely.
-if [ "${ENABLE_VL_SIDECAR:-0}" = "1" ]; then
-  GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION_VISION:-0.80}"
-  DSPARK_SERVE_MODE="vision"
-else
-  GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION_TEXT:-0.835}"
-  DSPARK_SERVE_MODE="text"
-fi
-export GPU_MEMORY_UTILIZATION ENABLE_VL_SIDECAR DSPARK_SERVE_MODE
+DSPARK_SERVE_MODE=text
+if [[ ${ENABLE_VL_SIDECAR:-0} == 1 ]]; then DSPARK_SERVE_MODE=vision; fi
 
 # Checkpoint flag: mounted official 0731 vs Keys abliterated weights.
 #   ABLITERATED=0 → DSPARK_MODEL_CONTAINER
@@ -156,19 +145,13 @@ if (( 10#$VLLM_PORT < 1 || 10#$VLLM_PORT > 65535 )); then
 fi
 VLLM_PORT="$((10#$VLLM_PORT))"
 
-source "$SCRIPT_DIR/dspark-numeric-knobs.sh"
-dspark_validate_numeric_knobs "$_dspark_env_clean" || exit $?
-# Keep PORT as a backwards-compatible alias, but use VLLM_PORT internally.
-PORT="$VLLM_PORT"
-DEFAULT_THINKING="${DEFAULT_THINKING:-low}"
-case "$DEFAULT_THINKING" in
-  off|low|high|max) ;;
-  *)
-    echo "DEFAULT_THINKING must be one of: off, low, high, max (got: $DEFAULT_THINKING)" >&2
-    exit 2
-    ;;
-esac
-export VLLM_HOST VLLM_PORT PORT DEFAULT_THINKING
+# Use the serving concurrency selected in the recipe for the boot warm-up.
+MAX_NUM_SEQS=$(python3 -c 'import argparse, os, shlex
+p = argparse.ArgumentParser(allow_abbrev=False)
+p.add_argument("--max-num-seqs", type=int, default=6)
+args, _ = p.parse_known_args(shlex.split(os.environ["START_COMMAND"]))
+print(args.max_num_seqs)')
+export PORT="$VLLM_PORT"
 
 # A wildcard is valid for binding but not a useful health-check destination.
 API_HOST="${API_HOST:-$VLLM_HOST}"
@@ -332,7 +315,7 @@ iface_ipv4() {
 # Body is a quoted heredoc (nothing expands here); resolve_rocev2_gid_index
 # prepends the inputs as printf %q assignments, so selector tokens are
 # transported literally and never glob-expanded (set -f).
-NCCL_HCA_RESOLVER_BODY="$(cat <<'RESOLVER'
+IFS= read -r -d '' NCCL_HCA_RESOLVER_BODY <<'RESOLVER' || :
 set -f
 sysroot="${NCCL_GID_RESOLVE_SYSROOT:-/sys/class/infiniband}"
 orig_spec=$spec
@@ -570,7 +553,6 @@ done
 echo "$chosen"
 exit 0
 RESOLVER
-)"
 
 # Resolve the RoCEv2 GID index for every member an NCCL_IB_HCA selector picks
 # on the target node. stdout: the single agreed index. Exit 1 = a selected
@@ -709,7 +691,6 @@ compose_base() {
     VLLM_HOST="$VLLM_HOST" \
     VLLM_PORT="$VLLM_PORT" \
     VLLM_HOST_IP="$VLLM_HOST_IP" \
-    GPU_MEMORY_UTILIZATION="$GPU_MEMORY_UTILIZATION" \
     DSPARK_MODEL="$DSPARK_MODEL" \
     DSPARK_REVISION="${DSPARK_REVISION:-}" \
     ENABLE_VLLM_GB10_PATCH="$ENABLE_VLLM_GB10_PATCH" \
@@ -770,15 +751,9 @@ print_resolved_profile() {
   echo "  image: $DSPARK_VLLM_IMAGE"
   echo "  model: ${DSPARK_MODEL:-deepseek-ai/DeepSeek-V4-Flash-DSpark}"
   echo "  served model: ${SERVED_MODEL_NAME:-deepseek-v4-flash-dspark}"
-  echo "  max model len: ${MAX_MODEL_LEN:-1000000}"
   echo "  max num seqs: ${MAX_NUM_SEQS:-6}"
-  echo "  max batched tokens: ${MAX_NUM_BATCHED_TOKENS:-8192}"
-  echo "  gpu memory utilization: ${GPU_MEMORY_UTILIZATION:-0.80} (text default ${GPU_MEMORY_UTILIZATION_TEXT:-0.835} / vision default ${GPU_MEMORY_UTILIZATION_VISION:-0.80})"
-  echo "  mtp speculative tokens: ${MTP_NUM_TOKENS:-5} (dspark_block_size min is 5)"
-  echo "  default thinking: $DEFAULT_THINKING (off/low/high/max)"
   echo "  issue31 GPU thinking_token_budget hotfix: ${DSPARK_ENABLE_ISSUE31_GPU_HOTFIX:-0} (0=stock V2 / 1=apply)"
   echo "  issue133 Triton specialization hotfix: will apply on start"
-  echo "  cudagraph capture size: $(( ${MAX_NUM_SEQS:-6} * (${MTP_NUM_TOKENS:-5} + 1) ))"
   echo "  API bind: $VLLM_HOST:$VLLM_PORT"
   echo "  API probe: $API_URL"
   echo "  head fabric IP: $VLLM_HOST_IP"
@@ -828,7 +803,7 @@ validate_compose() {
   echo "Validating head compose config..."
   compose_base 0 "" config --quiet
   echo "Validating worker compose config..."
-  remote_compose "NODE_RANK=1 HEADLESS=1 HF_CACHE='$WORKER_HF_CACHE' VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' GPU_MEMORY_UTILIZATION='$GPU_MEMORY_UTILIZATION' DSPARK_MODEL='$DSPARK_MODEL' DSPARK_REVISION='${DSPARK_REVISION:-}' ENABLE_VLLM_GB10_PATCH='$ENABLE_VLLM_GB10_PATCH' GB10_HYBRID_NVFP4_M_THRESHOLD='${GB10_HYBRID_NVFP4_M_THRESHOLD:-128}' docker compose -p '$PROJECT_NAME' --env-file .env.dspark -f docker-compose.dspark.yml config --quiet"
+  remote_compose "NODE_RANK=1 HEADLESS=1 HF_CACHE='$WORKER_HF_CACHE' VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' DSPARK_MODEL='$DSPARK_MODEL' DSPARK_REVISION='${DSPARK_REVISION:-}' ENABLE_VLLM_GB10_PATCH='$ENABLE_VLLM_GB10_PATCH' GB10_HYBRID_NVFP4_M_THRESHOLD='${GB10_HYBRID_NVFP4_M_THRESHOLD:-128}' docker compose -p '$PROJECT_NAME' --env-file .env.dspark -f docker-compose.dspark.yml config --quiet"
 }
 
 need_cmd docker
@@ -890,7 +865,8 @@ trap on_error ERR
 print_resolved_profile
 
 echo "Syncing DSpark deployment files to ${WORKER_HOST}:${WORKER_DIR}"
-ssh "$WORKER_HOST" "mkdir -p $REMOTE_WORKER_DIR"
+ssh "$WORKER_HOST" "mkdir -p $REMOTE_WORKER_DIR/scripts"
+scp "$SCRIPT_DIR/recipe-entrypoint.sh" "${WORKER_HOST}:${REMOTE_WORKER_DIR}/scripts/recipe-entrypoint.sh"
 scp "$COMPOSE_FILE" "${WORKER_HOST}:${REMOTE_COMPOSE_FILE}"
 if [ "${DSPARK_DEPLOY_PROFILE:-flash-0731}" = "vision-exp" ]; then
   test -f "$VISION_ASSET_DIR/hotfix-dsv4-vision-exp.py" || {
@@ -943,7 +919,7 @@ if [ "$PULL_POLICY" != "never" ]; then
   ) &
   head_pull_pid=$!
   (
-    COMPOSE_TIMEOUT=3010 remote_compose "NODE_RANK=1 HEADLESS=1 HF_CACHE='$WORKER_HF_CACHE' VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' GPU_MEMORY_UTILIZATION='$GPU_MEMORY_UTILIZATION' DSPARK_MODEL='$DSPARK_MODEL' DSPARK_REVISION='${DSPARK_REVISION:-}' ENABLE_VLLM_GB10_PATCH='$ENABLE_VLLM_GB10_PATCH' GB10_HYBRID_NVFP4_M_THRESHOLD='${GB10_HYBRID_NVFP4_M_THRESHOLD:-128}' timeout --signal=KILL 3000 docker compose -p '$PROJECT_NAME' --env-file .env.dspark -f docker-compose.dspark.yml pull --policy '$PULL_POLICY'" || exit $?
+    COMPOSE_TIMEOUT=3010 remote_compose "NODE_RANK=1 HEADLESS=1 HF_CACHE='$WORKER_HF_CACHE' VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' DSPARK_MODEL='$DSPARK_MODEL' DSPARK_REVISION='${DSPARK_REVISION:-}' ENABLE_VLLM_GB10_PATCH='$ENABLE_VLLM_GB10_PATCH' GB10_HYBRID_NVFP4_M_THRESHOLD='${GB10_HYBRID_NVFP4_M_THRESHOLD:-128}' timeout --signal=KILL 3000 docker compose -p '$PROJECT_NAME' --env-file .env.dspark -f docker-compose.dspark.yml pull --policy '$PULL_POLICY'" || exit $?
     if [ "${ENABLE_VL_SIDECAR:-0}" = "1" ] && [ -f "$SIDECAR_COMPOSE_FILE" ]; then
       remaining=$((PULL_DEADLINE - SECONDS))
       ((remaining > 0)) || exit 124
@@ -961,7 +937,7 @@ if [ "$PULL_POLICY" != "never" ]; then
 fi
 
 echo "Starting DSpark worker on ${WORKER_HOST}..."
-remote_compose "NODE_RANK=1 HEADLESS=1 HF_CACHE='$WORKER_HF_CACHE' VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' GPU_MEMORY_UTILIZATION='$GPU_MEMORY_UTILIZATION' DSPARK_MODEL='$DSPARK_MODEL' DSPARK_REVISION='${DSPARK_REVISION:-}' ENABLE_VLLM_GB10_PATCH='$ENABLE_VLLM_GB10_PATCH' GB10_HYBRID_NVFP4_M_THRESHOLD='${GB10_HYBRID_NVFP4_M_THRESHOLD:-128}' docker compose -p '$PROJECT_NAME' --env-file .env.dspark -f docker-compose.dspark.yml up -d --pull never --no-build"
+remote_compose "NODE_RANK=1 HEADLESS=1 HF_CACHE='$WORKER_HF_CACHE' VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' DSPARK_MODEL='$DSPARK_MODEL' DSPARK_REVISION='${DSPARK_REVISION:-}' ENABLE_VLLM_GB10_PATCH='$ENABLE_VLLM_GB10_PATCH' GB10_HYBRID_NVFP4_M_THRESHOLD='${GB10_HYBRID_NVFP4_M_THRESHOLD:-128}' docker compose -p '$PROJECT_NAME' --env-file .env.dspark -f docker-compose.dspark.yml up -d --pull never --no-build"
 
 echo "Starting DSpark head..."
 compose_base 0 "" up -d --pull never --no-build

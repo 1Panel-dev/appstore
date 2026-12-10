@@ -180,6 +180,9 @@ def render_configs():
         command = service.get("command")
         if not isinstance(command, list) or not command:
             raise RuntimeError("Compose command must be a nonempty argument list")
+        if not any(arg == "--nnodes=4" or (arg == "--nnodes" and command[i + 1:i + 2] == ["4"])
+                   for i, arg in enumerate(command)):
+            raise RuntimeError("Select a four-node GB10 recipe with --nnodes 4 before starting the cluster")
         if "--headless" in command:
             raise RuntimeError("Do not add --headless to Compose; it is assigned per rank")
         if rank:
@@ -197,7 +200,7 @@ def prepare_image(node, image, policy):
     return json.loads(run(node, ["docker", "image", "inspect", image], capture=True).stdout)
 
 
-def start():
+def start(configs):
     wait_attempts = int(os.environ.get("WAIT_ATTEMPTS", "200"))
     wait_seconds = int(os.environ.get("WAIT_SECONDS", "15"))
     if wait_attempts < 1 or wait_seconds < 1:
@@ -205,7 +208,6 @@ def start():
     policy = os.environ.get("IMAGE_PULL_POLICY", "if_not_present")
     if policy not in ("always", "if_not_present", "never"):
         raise RuntimeError(f"Unsupported IMAGE_PULL_POLICY: {policy}")
-    configs = render_configs()
     image = configs[NODES[0]]["services"]["vllm-dspark"]["image"]
     for node in NODES:
         container = inspect_container(node)
@@ -240,11 +242,11 @@ def start():
         if processes:
             raise RuntimeError(f"GPU compute processes are already running on {node}: {processes}")
 
-    run(NODES[0], ["python3", "-c",
-                   "import socket, sys; sockets = []\n"
-                   "for port in sys.argv[1:]:\n"
-                   "    sock = socket.socket(); sock.bind(('0.0.0.0', int(port))); sockets.append(sock)",
-                   os.environ["VLLM_PORT"], os.environ["MASTER_PORT"]])
+    listeners = run(NODES[0], ["ss", "-H", "-ltn",
+                               f"( sport = :{os.environ['VLLM_PORT']} or sport = :{os.environ['MASTER_PORT']} )"],
+                    capture=True).stdout.strip()
+    if listeners:
+        raise RuntimeError(f"API or master port is already listening on {NODES[0]}: {listeners}")
 
     cache_dir = str(Path(os.environ["CACHE_ROOT"]) / CONTAINER_NAME)
     for node, config in configs.items():
@@ -319,6 +321,9 @@ def main():
         if container and container["State"]["Running"]:
             print("The head container is already running; skipping startup.", flush=True)
             return
+    if action in ("start", "restart"):
+        configs = render_configs()
+    if action == "start":
         stop(NODES[1:])
     if action in ("stop", "restart", "uninstall"):
         stop(NODES)
@@ -327,7 +332,7 @@ def main():
             print(f"Removing deployment configuration on {node}...", flush=True)
             run(node, ["rm", "-f", "--", str(CONFIG_PATHS[node])])
     if action in ("start", "restart"):
-        start()
+        start(configs)
 
 
 def interrupted(signum, frame):

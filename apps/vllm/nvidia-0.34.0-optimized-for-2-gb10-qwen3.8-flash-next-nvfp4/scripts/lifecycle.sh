@@ -28,7 +28,7 @@ if [[ ! "$CONTAINER_NAME" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]]; then
 fi
 
 if [[ "$1" == "init" || "$1" == "start" || "$1" == "restart" ]]; then
-  for name in DSPARK_VLLM_IMAGE DSPARK_MODEL_HOST DSPARK_MODEL_CONTAINER VLLM_PORT SERVED_MODEL_NAME ETH_IF IB_IF CACHE_ROOT MASTER_PORT; do
+  for name in DSPARK_VLLM_IMAGE DSPARK_MODEL_HOST DSPARK_MODEL_CONTAINER VLLM_PORT START_COMMAND ETH_IF IB_IF CACHE_ROOT MASTER_PORT; do
     if [ -z "${!name:-}" ]; then
       echo "Missing required configuration: $name" >&2
       exit 1
