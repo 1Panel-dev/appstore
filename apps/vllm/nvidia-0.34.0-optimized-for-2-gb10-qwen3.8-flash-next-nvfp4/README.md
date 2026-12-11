@@ -80,7 +80,8 @@ curl http://<HEAD_IP>:8000/v1/chat/completions \
   -d '{"model":"Qwen3.8-Flash-Next","messages":[{"role":"user","content":"你好"}],"max_tokens":32}'
 ```
 
-如修改了端口，请同步修改上述示例。卸载删除两端容器和 worker 部署文件，保留模型权重与宿主机缓存。
+如修改了端口，请同步修改上述示例。停止和重启保留两端缓存。卸载会删除两端容器、当前实例的 Hugging Face 缓存和当前缓存版本的 runtime、vLLM 缓存，保留模型权重。worker 部署文件会一并清理，目录为空时移除。
+容器全部移除后，某个节点的文件清理失败会记录警告，卸载继续处理其余节点。
 
 ## 来源
 

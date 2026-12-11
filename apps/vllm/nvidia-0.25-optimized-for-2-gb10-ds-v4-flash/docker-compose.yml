@@ -41,7 +41,7 @@ services:
 
     volumes:
       - ./scripts/recipe-entrypoint.sh:/opt/recipe-entrypoint.sh:ro
-      - ${HF_CACHE:-${HOME}/.cache/huggingface}:/cache/huggingface
+      - ${HF_CACHE:-/opt/1pds/instances/${CONTAINER_NAME}/cache}:/cache/huggingface
       - ${DSPARK_MODEL_HOST}:/models:ro
       - ${DSPARK_TMP_HOST:-${HOME}/.cache/dspark-tmp}:/tmp
       - ./scripts/vision-exp/hotfix-dsv4-vision-exp.py:/opt/dspark-patches/hotfix-dsv4-vision-exp.py:ro

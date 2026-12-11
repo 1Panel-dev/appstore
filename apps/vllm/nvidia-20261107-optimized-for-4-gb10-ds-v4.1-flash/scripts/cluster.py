@@ -328,9 +328,16 @@ def main():
     if action in ("stop", "restart", "uninstall"):
         stop(NODES)
     if action == "uninstall":
-        for node in NODES[1:]:
-            print(f"Removing deployment configuration on {node}...", flush=True)
-            run(node, ["rm", "-f", "--", str(CONFIG_PATHS[node])])
+        cleanup = (APP_DIR / "scripts/cleanup.py").read_text()
+        for node in NODES:
+            print(f"Removing instance cache on {node}...", flush=True)
+            args = ["python3", "-", os.environ["CACHE_ROOT"], CONTAINER_NAME, os.environ["DSPARK_MODEL_HOST"]]
+            if node != NODES[0]:
+                args.append(str(CONFIG_PATHS[node]))
+            try:
+                run(node, args, input=cleanup, timeout=600)
+            except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+                print(f"Warning: Instance cleanup incomplete on {node}: {error}", file=sys.stderr)
     if action in ("start", "restart"):
         start(configs)
 

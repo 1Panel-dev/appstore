@@ -3,7 +3,6 @@ set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-install -d -m 0755 /opt/1pds/cache
 chmod 0600 "$APP_DIR/.env"
 chmod 0755 "$APP_DIR/scripts"/*.sh
 

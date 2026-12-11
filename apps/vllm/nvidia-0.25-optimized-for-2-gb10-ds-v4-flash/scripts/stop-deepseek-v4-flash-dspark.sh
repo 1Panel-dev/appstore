@@ -19,8 +19,7 @@ fi
 
 cd "$APP_DIR"
 
-WORKER_DIR="${WORKER_SCRIPT_DIR:-${WORKER_DIR:-$APP_DIR}}"
-WORKER_HF_CACHE="${WORKER_HF_CACHE:-${HF_CACHE:-}}"
+source "$SCRIPT_DIR/instance-paths.sh"
 WORKER_VLLM_HOST_IP="${WORKER_VLLM_HOST_IP:-}"
 
 # A stop that cannot reach the worker must not report success: a powered-down
@@ -54,7 +53,7 @@ local_project_has_resources() {
   } | grep -q .
 }
 
-# Force-remove VL / 0731 containers by compose project label + known names.
+# Force-remove remaining containers by Compose project label.
 # Used when compose down misses a service (e.g. worker missing vl-sidecar.yml).
 force_rm_project_containers() {
   local project="$1"
@@ -62,12 +61,9 @@ force_rm_project_containers() {
   local cmd
   cmd=$(cat <<EOF
 ids=\$(docker ps -aq --filter "label=com.docker.compose.project=$project" 2>/dev/null || true)
-names=\$(docker ps -aq --filter "name=${project}-vl-sidecar" --filter "name=${project}-vllm-dspark" 2>/dev/null || true)
-all=\$(printf '%s\n%s\n' "\$ids" "\$names" | awk 'NF' | sort -u)
-if [ -n "\$all" ]; then
+if [ -n "\$ids" ]; then
   echo "Force-removing containers for project $project..."
-  # shellcheck disable=SC2086
-  docker rm -f \$all >/dev/null 2>&1 || true
+  docker rm -f \$ids >/dev/null 2>&1 || true
 fi
 EOF
 )
@@ -82,7 +78,7 @@ stop_vl_sidecar_head() {
   local project="$1"
   # Text-only ship: skip noisy VL down when nothing is running.
   if [ "${ENABLE_VL_SIDECAR:-0}" != "1" ] \
-    && ! docker ps -aq --filter "name=${project}-vl-sidecar" | grep -q .; then
+    && ! docker ps -aq --filter "label=com.docker.compose.project=$project" --filter "name=${project}-vl-sidecar" | grep -q .; then
     return 0
   fi
   if [ ! -f "$SIDECAR_COMPOSE_FILE" ]; then
@@ -96,7 +92,7 @@ stop_vl_sidecar_head() {
     docker compose -p "$project" --env-file "$ENV_FILE" -f "$SIDECAR_COMPOSE_FILE" down 2>&1 \
     | filter_compose_empty_project || true
   # Belt-and-suspenders: name filter in case compose project label drifted.
-  docker ps -aq --filter "name=${project}-vl-sidecar" | xargs -r docker rm -f >/dev/null 2>&1 || true
+  docker ps -aq --filter "label=com.docker.compose.project=$project" --filter "name=${project}-vl-sidecar" | xargs -r docker rm -f >/dev/null 2>&1 || true
 }
 
 stop_vl_sidecar_worker() {
@@ -107,17 +103,11 @@ stop_vl_sidecar_worker() {
   fi
   # Text-only: still sweep if a zombie VL exists; otherwise skip SSH noise.
   local worker_has_vl=0
-  if ssh "$WORKER_HOST" "docker ps -aq --filter 'name=${project}-vl-sidecar' 2>/dev/null | grep -q ."; then
+  if ssh "$WORKER_HOST" "docker ps -aq --filter 'label=com.docker.compose.project=$project' --filter 'name=${project}-vl-sidecar' 2>/dev/null | grep -q ."; then
     worker_has_vl=1
   fi
   if [ "${ENABLE_VL_SIDECAR:-0}" != "1" ] && [ "$worker_has_vl" != "1" ]; then
     return 0
-  fi
-  # Ensure worker has the compose file so `down` can target the VL service.
-  if [ -f "$SIDECAR_COMPOSE_FILE" ]; then
-    ssh "$WORKER_HOST" "mkdir -p '$WORKER_DIR'" || true
-    scp -q "$SIDECAR_COMPOSE_FILE" "${WORKER_HOST}:${WORKER_DIR}/docker-compose.vl-sidecar.yml" || true
-    scp -q "$ENV_FILE" "${WORKER_HOST}:${WORKER_DIR}/.env.dspark" || true
   fi
   echo "Stopping VL vision sidecar on worker ${WORKER_HOST} (project ${project})..."
   ssh "$WORKER_HOST" "
@@ -130,17 +120,17 @@ stop_vl_sidecar_worker() {
           -f docker-compose.vl-sidecar.yml down 2>&1 \
           | grep -v 'No resource found to remove for project' || true
     fi
-    ids=\$(docker ps -aq --filter 'name=${project}-vl-sidecar' 2>/dev/null || true)
+    ids=\$(docker ps -aq --filter 'label=com.docker.compose.project=$project' --filter 'name=${project}-vl-sidecar' 2>/dev/null || true)
     if [ -n \"\$ids\" ]; then docker rm -f \$ids >/dev/null 2>&1 || true; fi
   " || stop_warn "VL sidecar worker stop failed on ${WORKER_HOST}"
 }
 
 stop_main_head() {
   local project="$1"
-  if local_project_has_resources "$project" || docker ps -aq --filter "name=${project}-vllm-dspark" | grep -q .; then
+  if local_project_has_resources "$project"; then
     echo "Stopping DSpark 0731 on head (project ${project})..."
     # rm -f first: compose down can still wait on stop_grace_period.
-    docker ps -aq --filter "name=${project}-vllm-dspark" | xargs -r docker rm -f >/dev/null 2>&1 || true
+    docker ps -aq --filter "label=com.docker.compose.project=$project" --filter "name=${project}-vllm-dspark" | xargs -r docker rm -f >/dev/null 2>&1 || true
     COMPOSE_DISABLE_ENV_FILE=1 NODE_RANK=0 \
       docker compose -p "$project" --env-file "$ENV_FILE" -f "$COMPOSE_FILE" down --remove-orphans -t 1 2>&1 \
       | filter_compose_empty_project || true
@@ -156,15 +146,14 @@ stop_main_worker() {
     return 0
   fi
   ssh "$WORKER_HOST" "
-    cd '$WORKER_DIR' || exit 1
+    cd '$WORKER_DIR' || exit 0
     if {
       docker ps -aq --filter 'label=com.docker.compose.project=$project'
       docker network ls -q --filter 'label=com.docker.compose.project=$project'
       docker volume ls -q --filter 'label=com.docker.compose.project=$project'
-      docker ps -aq --filter 'name=${project}-vllm-dspark'
     } | grep -q .; then
       echo 'Stopping DSpark 0731 on worker $WORKER_HOST (project $project)...'
-      docker ps -aq --filter 'name=${project}-vllm-dspark' | xargs -r docker rm -f >/dev/null 2>&1 || true
+      docker ps -aq --filter 'label=com.docker.compose.project=$project' --filter 'name=${project}-vllm-dspark' | xargs -r docker rm -f >/dev/null 2>&1 || true
       env -u MASTER_ADDR -u MASTER_PORT -u NODE_RANK -u HEADLESS \
         COMPOSE_DISABLE_ENV_FILE=1 HF_CACHE='$WORKER_HF_CACHE' \
         VLLM_HOST_IP='$WORKER_VLLM_HOST_IP' NODE_RANK=1 HEADLESS=1 \
@@ -196,6 +185,20 @@ stop_project "$PROJECT_NAME"
 
 if [ "$STOP_FAILURES" -gt 0 ]; then
   echo "WARN: $STOP_FAILURES remote stop step(s) failed on ${WORKER_HOST}; the worker may still be serving a stale rank (restart: unless-stopped restores it on reboot). Re-run ./scripts/stop.sh once the worker is reachable." >&2
+  exit 1
+fi
+
+project_filter="label=com.docker.compose.project=$PROJECT_NAME"
+head_containers=$(docker ps -aq --filter "$project_filter") || {
+  echo "Cannot verify stopped containers on head" >&2
+  exit 1
+}
+worker_containers=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$WORKER_HOST" "$(printf 'docker ps -aq --filter %q' "$project_filter")") || {
+  echo "Cannot verify stopped containers on $WORKER_HOST" >&2
+  exit 1
+}
+if [[ -n "$head_containers" || -n "$worker_containers" ]]; then
+  echo "Containers still exist for project $PROJECT_NAME (head: ${head_containers:-none}, $WORKER_HOST: ${worker_containers:-none})" >&2
   exit 1
 fi
 

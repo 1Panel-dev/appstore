@@ -366,7 +366,14 @@ def start():
     if listeners:
         raise RuntimeError(f"API or master port is already listening on {NODES[0]}: {listeners}")
 
+    cache_targets = {"/root/.cache/huggingface", "/cache/runtime", "/root/.cache/vllm"}
     for node, config in configs.items():
+        cache_dirs = [
+            volume["source"] for volume in config["services"]["vllm-dspark"].get("volumes", [])
+            if volume["type"] == "bind" and volume["target"] in cache_targets
+        ]
+        if cache_dirs:
+            run(node, ["mkdir", "-p", "--", *cache_dirs])
         target = str(CONFIG_PATHS[node])
         directory = str(CONFIG_PATHS[node].parent)
         payload = json.dumps(config, ensure_ascii=False).replace("$", "$$") + "\n"
@@ -434,11 +441,17 @@ def main():
     if action in ("stop", "restart", "uninstall"):
         stop(NODES)
     if action == "uninstall":
-        for node in NODES[1:]:
-            print(f"Removing deployment configuration on {node}...", flush=True)
-            run(node, ["rm", "-f", "--", str(CONFIG_PATHS[node]),
-                       *[str(CONFIG_PATHS[node].parent / "patches" / name)
-                         for name in ("mtp_v030_patched.py", "draft_vocab_en_code_47k.txt")]])
+        cleanup = (APP_DIR / "scripts/cleanup.py").read_text()
+        for node in NODES:
+            print(f"Removing instance cache on {node}...", flush=True)
+            args = ["python3", "-", os.environ["CACHE_ROOT"], CONTAINER_NAME,
+                    os.environ.get("CACHE_VERSION") or "v0.34.0", os.environ["DSPARK_MODEL_HOST"]]
+            if node != NODES[0]:
+                args.append(str(CONFIG_PATHS[node].parent))
+            try:
+                run(node, args, input=cleanup, timeout=600)
+            except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+                print(f"Warning: Instance cleanup incomplete on {node}: {error}", file=sys.stderr)
     if action in ("start", "restart"):
         start()
 

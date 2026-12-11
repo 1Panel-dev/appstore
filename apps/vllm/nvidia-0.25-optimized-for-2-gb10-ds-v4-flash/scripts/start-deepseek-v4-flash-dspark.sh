@@ -212,8 +212,7 @@ fi
 
 VLLM_HOST_IP="${VLLM_HOST_IP:-$MASTER_ADDR}"
 WORKER_VLLM_HOST_IP="${WORKER_VLLM_HOST_IP:-$WORKER_HOST}"
-WORKER_DIR="${WORKER_SCRIPT_DIR:-${WORKER_DIR:-$APP_DIR}}"
-WORKER_HF_CACHE="${WORKER_HF_CACHE:-${HF_CACHE:-}}"
+source "$SCRIPT_DIR/instance-paths.sh"
 # Per-node CX7/RoCE pins (3-node ring: facing ports often differ by hostname).
 # Set WORKER_NCCL_* in the head .env; start script injects them on remote compose.
 # Do not put WORKER_* first in docker-compose substitution — that is not rank-aware.
@@ -865,7 +864,8 @@ trap on_error ERR
 print_resolved_profile
 
 echo "Syncing DSpark deployment files to ${WORKER_HOST}:${WORKER_DIR}"
-ssh "$WORKER_HOST" "mkdir -p $REMOTE_WORKER_DIR/scripts"
+mkdir -p -- "$HF_CACHE"
+ssh "$WORKER_HOST" "mkdir -p -- $REMOTE_WORKER_DIR/scripts $(printf '%q' "$WORKER_HF_CACHE")"
 scp "$SCRIPT_DIR/recipe-entrypoint.sh" "${WORKER_HOST}:${REMOTE_WORKER_DIR}/scripts/recipe-entrypoint.sh"
 scp "$COMPOSE_FILE" "${WORKER_HOST}:${REMOTE_COMPOSE_FILE}"
 if [ "${DSPARK_DEPLOY_PROFILE:-flash-0731}" = "vision-exp" ]; then
