@@ -3,7 +3,7 @@
 set -e
 
 # renovate: datasource=docker depName=codeberg.org/forgejo/forgejo
-IMAGE=codeberg.org/forgejo/forgejo:17.0.2
+IMAGE=codeberg.org/forgejo/forgejo:17.0.3
 ssh_listen_port=22
 
 # https://forgejo.org/docs/v17.0/admin/installation/docker/#using-rootless-image
