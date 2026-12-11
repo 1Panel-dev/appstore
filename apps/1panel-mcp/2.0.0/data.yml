@@ -1,0 +1,9 @@
+additionalProperties:
+  formFields: []
+  mcp:
+    image: docker.io/1panel/mcp-server:v2.0.0
+    contractVersion: 5
+    minPanelVersion: "2.6.0"
+    architectures:
+      - amd64
+      - arm64

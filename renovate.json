@@ -10,7 +10,8 @@
     "apps/redis-cluster/**",
     "apps/postgresql-cluster/**",
     "apps/vllm/nvidia-qwen4/**",
-    "apps/vllm/nvidia-*-optimized-for-*/**"
+    "apps/vllm/nvidia-*-optimized-for-*/**",
+    "apps/1panel-mcp/**"
   ],
   "customManagers": [
     {

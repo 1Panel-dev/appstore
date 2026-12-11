@@ -1,0 +1,12 @@
+services:
+  mcp:
+    image: docker.io/1panel/mcp-server:v2.0.0
+    container_name: "${CONTAINER_NAME}"
+    networks:
+      - 1panel-network
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true

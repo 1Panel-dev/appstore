@@ -1,0 +1,35 @@
+name: 1Panel MCP
+tags:
+  - AI
+title: 将 AI 客户端接入 1Panel
+description: 将 AI 客户端接入 1Panel，按节点和工具授权访问运维能力。
+additionalProperties:
+  key: 1panel-mcp
+  name: 1Panel MCP
+  tags:
+    - AI
+  shortDescZh: 将 AI 客户端接入 1Panel，按节点和工具授权访问运维能力。
+  shortDescEn: Connect AI clients to 1Panel and grant access to operations by node and tool.
+  description:
+    en: Connect AI clients to 1Panel and grant access to operations by node and tool.
+    es-es: Conecta clientes de IA a 1Panel y concede acceso a las operaciones por nodo y herramienta.
+    fa: کلاینت‌های هوش مصنوعی را به 1Panel متصل کنید و دسترسی به عملیات را بر اساس گره و ابزار مجاز کنید.
+    ja: AI クライアントを 1Panel に接続し、ノードとツールごとに運用機能へのアクセスを許可します。
+    ms: Sambungkan klien AI kepada 1Panel dan berikan akses kepada operasi mengikut nod dan alat.
+    pt-br: Conecte clientes de IA ao 1Panel e conceda acesso às operações por nó e ferramenta.
+    ru: Подключайте ИИ-клиенты к 1Panel и предоставляйте доступ к операциям по узлам и инструментам.
+    ko: AI 클라이언트를 1Panel에 연결하고 노드와 도구별로 운영 기능에 대한 접근 권한을 부여합니다.
+    zh-Hant: 將 AI 用戶端接入 1Panel，按節點和工具授權存取維運功能。
+    zh: 将 AI 客户端接入 1Panel，按节点和工具授权访问运维能力。
+    tr: Yapay zekâ istemcilerini 1Panel'e bağlayın ve işlemlere düğüm ve araç bazında erişim verin.
+  type: tool
+  crossVersionUpdate: false
+  limit: 0
+  recommend: 0
+  batchInstallSupport: false
+  website: https://1panel.cn/
+  github: https://github.com/1Panel-dev/mcp-1panel
+  document: https://github.com/1Panel-dev/mcp-1panel/blob/dev-v2/README.md
+  architectures:
+    - amd64
+    - arm64
