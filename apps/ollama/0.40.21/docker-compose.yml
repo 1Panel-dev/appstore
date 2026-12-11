@@ -1,6 +1,6 @@
 services:
   ollama:
-    image: ollama/ollama:0.40.21
+    image: ollama/ollama:0.40.22
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     ports:
