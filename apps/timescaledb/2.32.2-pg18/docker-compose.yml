@@ -1,6 +1,6 @@
 services:
   timescaledb:
-    image: timescale/timescaledb:2.32.2-pg18
+    image: timescale/timescaledb:2.32.3-pg18
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
