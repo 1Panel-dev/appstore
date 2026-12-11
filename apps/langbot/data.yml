@@ -22,7 +22,7 @@ additionalProperties:
         zh-Hant: 開源的 LLM 原生 IM 機器人開發平台
         zh: 开源的 LLM 原生 IM 机器人开发平台
         tr: Acik kaynakli, LLM yerel IM bot gelistirme platformu
-    type: aiwebsite
+    type: website
     crossVersionUpdate: true
     limit: 0
     recommend: 0
