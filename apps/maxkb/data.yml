@@ -23,7 +23,7 @@ additionalProperties:
         zh: 强大易用的企业级智能体平台
         tr: Kurumsal duzeyde ajanlar olusturmak icin acik kaynakli platform
     type: website
-    crossVersionUpdate: false
+    crossVersionUpdate: true
     limit: 0
     recommend: 2
     batchInstallSupport: true
