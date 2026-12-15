@@ -3,6 +3,7 @@ services:
     image: t8y2/dbx:0.6.81
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
+    stop_grace_period: 90s
     networks:
       - 1panel-network
     environment:
@@ -11,6 +12,7 @@ services:
       - "${PANEL_APP_PORT_HTTP}:4224"
     volumes:
       - ./data:/app/data
+      - ./data/backups:/app/backups
     labels:
       createdBy: "Apps"
 
