@@ -71,6 +71,8 @@ zstd -dc spark-ds41f-1107.tar.zst | docker load
 
 在 1Panel 的 vLLM「Recipes」中同步模板，在四机部署表单选择 **DeepSeek-V4.1-Flash-1017 (4×GB10, 1M DSpark)**。可以修改模板的参数和环境变量，再生成 Compose 预览。TileLang 后端、DSpark 推测解码、上下文长度和并发数均由 Recipe 提供。
 
+四机 Recipe 默认每次请求最多输入 128 张图片。已有部署会保留原来的启动参数。如需调整上限，请在启动命令中修改 `--limit-mm-per-prompt '{"image":128}'` 的 `image` 值并保存。
+
 面板将共用启动参数写入 `START_COMMAND`，将模板环境变量写入 Compose 服务。集群脚本按 `CLUSTER_NODES` 的顺序注入各自的 IP 和 rank，四台使用同一主节点地址和协调端口，三个 worker 额外使用 `--headless`。
 
 手动或离线部署时，可使用面板预览生成的 Compose 和环境文件，在主节点设置实际网络和模型路径后执行下方的生命周期脚本。模型参数须包含 `--nnodes 4`，容器内模型路径和监听端口须与部署配置一致。
