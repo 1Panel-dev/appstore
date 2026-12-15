@@ -1,0 +1,105 @@
+additionalProperties:
+  supportVersion: 2.0
+  formFields:
+    - default: 16082
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: MCP HTTP Port
+      labelZh: MCP HTTP 端口
+      label:
+        en: MCP HTTP Port
+        es-es: Puerto HTTP de MCP
+        fa: پورت HTTP سرور MCP
+        ja: MCP HTTP ポート
+        ms: Port HTTP MCP
+        pt-br: Porta HTTP do MCP
+        ru: HTTP-порт MCP
+        ko: MCP HTTP 포트
+        zh-Hant: MCP HTTP 連接埠
+        zh: MCP HTTP 端口
+        tr: MCP HTTP bağlantı noktası
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: PANEL_HOST
+      labelEn: 1Panel Service URL
+      labelZh: 1Panel 服务地址
+      label:
+        en: 1Panel Service URL
+        es-es: URL del servicio de 1Panel
+        fa: نشانی سرویس 1Panel
+        ja: 1Panel サービス URL
+        ms: URL perkhidmatan 1Panel
+        pt-br: URL do serviço 1Panel
+        ru: Адрес сервиса 1Panel
+        ko: 1Panel 서비스 주소
+        zh-Hant: 1Panel 服務位址
+        zh: 1Panel 服务地址
+        tr: 1Panel hizmet adresi
+      description:
+        en: Enter the panel URL accessible from the container, including the protocol, e.g. https://panel.example.com. Omit the login and API paths.
+        es-es: Introduce la URL del panel accesible desde el contenedor, con el protocolo, por ejemplo https://panel.example.com. Omite las rutas de inicio de sesión y de la API.
+        fa: نشانی پنل را که از داخل کانتینر در دسترس است همراه با پروتکل وارد کنید، مانند https://panel.example.com. مسیر ورود و مسیر API را اضافه نکنید.
+        ja: コンテナからアクセスできるパネルの URL をプロトコル付きで入力してください（例 https://panel.example.com）。ログインパスや API パスは含めないでください。
+        ms: Masukkan URL panel yang boleh dicapai dari kontena, termasuk protokol, contohnya https://panel.example.com. Jangan sertakan laluan log masuk atau API.
+        pt-br: Informe a URL do painel acessível pelo contêiner, incluindo o protocolo, por exemplo https://panel.example.com. Omita os caminhos de login e da API.
+        ru: Укажите доступный из контейнера адрес панели с протоколом, например https://panel.example.com. Не добавляйте пути входа и API.
+        ko: 컨테이너에서 접근할 수 있는 패널 주소를 프로토콜과 함께 입력하세요(예시 https://panel.example.com). 로그인 경로와 API 경로는 제외하세요.
+        zh-Hant: 請填寫容器可連線的面板位址，需包含通訊協定，例如 https://panel.example.com。請勿附加安全入口或 API 路徑。
+        zh: 请填写容器可访问的面板地址，需包含协议，例如 https://panel.example.com。请勿附加安全入口或 API 路径。
+        tr: Kapsayıcıdan erişilebilen panel adresini protokolle birlikte girin (ör. https://panel.example.com). Giriş yolunu veya API yolunu eklemeyin.
+      required: true
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      edit: true
+      envKey: PANEL_ACCESS_TOKEN
+      labelEn: 1Panel API Key
+      labelZh: 1Panel API 密钥
+      label:
+        en: 1Panel API Key
+        es-es: Clave API de 1Panel
+        fa: کلید API پنل 1Panel
+        ja: 1Panel API キー
+        ms: Kunci API 1Panel
+        pt-br: Chave de API do 1Panel
+        ru: Ключ API 1Panel
+        ko: 1Panel API 키
+        zh-Hant: 1Panel API 金鑰
+        zh: 1Panel API 密钥
+        tr: 1Panel API anahtarı
+      required: true
+      type: password
+    - default: ""
+      edit: true
+      envKey: MCP_AUTH_TOKEN
+      labelEn: MCP Client Token
+      labelZh: MCP 客户端令牌
+      label:
+        en: MCP Client Token
+        es-es: Token del cliente MCP
+        fa: توکن کلاینت MCP
+        ja: MCP クライアントトークン
+        ms: Token klien MCP
+        pt-br: Token do cliente MCP
+        ru: Токен клиента MCP
+        ko: MCP 클라이언트 토큰
+        zh-Hant: MCP 用戶端權杖
+        zh: MCP 客户端令牌
+        tr: MCP istemci belirteci
+      description:
+        en: Use a separate random token of at least 32 characters for Bearer authentication. Never reuse the panel API Key.
+        es-es: Usa un token aleatorio independiente de al menos 32 caracteres para la autenticación Bearer. No reutilices la clave API del panel.
+        fa: برای احراز هویت Bearer یک توکن تصادفی جداگانه با حداقل ۳۲ نویسه وارد کنید. از کلید API پنل استفاده نکنید.
+        ja: Bearer 認証用に 32 文字以上のランダムなトークンを設定してください。パネルの API キーは使用しないでください。
+        ms: Gunakan token rawak berasingan sekurang-kurangnya 32 aksara untuk pengesahan Bearer. Jangan gunakan semula kunci API panel.
+        pt-br: Use um token aleatório exclusivo de pelo menos 32 caracteres para autenticação Bearer. Não reutilize a chave de API do painel.
+        ru: Для авторизации Bearer задайте отдельный случайный токен длиной от 32 символов. Не используйте ключ API панели.
+        ko: Bearer 인증에 32자 이상의 별도 무작위 토큰을 사용하세요. 패널 API 키를 재사용하지 마세요.
+        zh-Hant: 建議使用至少 32 個字元的隨機字串作為 Bearer 權杖，請勿重複使用面板 API 金鑰。
+        zh: 用于客户端 Bearer 认证，建议填写至少 32 位的随机字符串，请勿复用面板 API 密钥。
+        tr: Bearer kimlik doğrulaması için en az 32 karakterlik ayrı bir rastgele belirteç kullanın. Panel API anahtarını kullanmayın.
+      required: true
+      type: password

@@ -1,0 +1,36 @@
+name: 1Panel MCP
+tags:
+  - AI
+title: 将 AI 客户端接入 1Panel
+description: 将 AI 客户端接入 1Panel，支持独立部署和面板托管。
+additionalProperties:
+  key: 1panel-mcp
+  name: 1Panel MCP
+  tags:
+    - AI
+  shortDescZh: 将 AI 客户端接入 1Panel，支持独立部署和面板托管。
+  shortDescEn: Connect AI clients to 1Panel with a standalone or panel-managed MCP server.
+  description:
+    en: Connect AI clients to 1Panel with a standalone or panel-managed MCP server.
+    es-es: Conecta clientes de IA a 1Panel con un servidor MCP independiente o gestionado por el panel.
+    fa: کلاینت‌های هوش مصنوعی را از طریق سرور MCP مستقل یا تحت مدیریت پنل به 1Panel متصل کنید.
+    ja: 単独で動作する MCP サーバーまたはパネル管理の MCP サーバーを使って、AI クライアントを 1Panel に接続します。
+    ms: Sambungkan klien AI ke 1Panel melalui pelayan MCP kendiri atau yang diurus oleh panel.
+    pt-br: Conecte clientes de IA ao 1Panel com um servidor MCP independente ou gerenciado pelo painel.
+    ru: Подключайте ИИ-клиенты к 1Panel через автономный MCP-сервер или сервер под управлением панели.
+    ko: 독립 실행형 또는 패널에서 관리하는 MCP 서버를 통해 AI 클라이언트를 1Panel에 연결합니다.
+    zh-Hant: 將 AI 用戶端接入 1Panel，支援獨立部署和面板託管。
+    zh: 将 AI 客户端接入 1Panel，支持独立部署和面板托管。
+    tr: Yapay zekâ istemcilerini bağımsız veya panel tarafından yönetilen bir MCP sunucusuyla 1Panel'e bağlayın.
+  type: tool
+  crossVersionUpdate: false
+  limit: 0
+  recommend: 0
+  batchInstallSupport: false
+  website: https://1panel.cn/
+  github: https://github.com/1Panel-dev/mcp-1panel
+  document: https://github.com/1Panel-dev/mcp-1panel/blob/dev-v2/README.md
+  version: 2.0
+  architectures:
+    - amd64
+    - arm64
