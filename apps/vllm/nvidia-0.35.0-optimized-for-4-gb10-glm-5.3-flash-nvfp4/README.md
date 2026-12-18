@@ -13,8 +13,6 @@
 docker pull swr.cn-south-1.myhuaweicloud.com/vllm/vllm/vllm-openai:glm53-aarch
 ```
 
-如需使用 Docker Hub，维护者可在 containers 仓库手动运行 GLM 四节点 ARM64 镜像同步工作流。同步完成后，可将面板镜像改为 `1panel/vllm:0.35.0-optimized-for-4-gb10-glm-5.3-flash-nvfp4`。
-
 ### 启动与检查
 
 面板将配方参数写入 `START_COMMAND`，并把配方环境变量写入 Compose。应用脚本校验四节点镜像一致性、模型文件、网络和 GPU 占用，将随包的 `chat_template.jinja` 分发至各节点并只读挂载到 `/run/glm-chat-template.jinja`。三个 worker 使用 `--headless`，随后启动主节点。请通过面板操作整个集群。
