@@ -10,7 +10,7 @@
 - 每台机器需能获取同一个含 MTP 补丁的 ARM64 镜像。默认缺失时自动拉取，勾选拉取镜像会在集群启动时重新拉取。也可提前在每台节点执行以下命令。
 
 ```bash
-docker pull swr.cn-south-1.myhuaweicloud.com/vllm/vllm/vllm-openai:glm53-aarch
+docker pull 1panel/vllm:0.35.0-optimized-for-4-gb10-glm-5.3-flash-nvfp4
 ```
 
 ### 启动与检查
