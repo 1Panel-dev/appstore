@@ -1,6 +1,6 @@
 services:
   cliproxyapi:
-    image: eceasy/cli-proxy-api:v8.1.29
+    image: eceasy/cli-proxy-api:v8.1.31
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
