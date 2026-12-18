@@ -1,6 +1,6 @@
 services:
   influxdb:
-    image: influxdb:3.12.3-core
+    image: influxdb:3.12.4-core
     container_name: ${CONTAINER_NAME}
     restart: always
     command:
