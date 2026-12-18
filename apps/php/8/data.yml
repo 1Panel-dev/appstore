@@ -80,7 +80,7 @@ additionalProperties:
             - label: imagick
               value: imagick
           envKey: PHP_EXTENSIONS
-        - default: 8.6.0
+        - default: 8.6.1
           envKey: PHP_VERSION
           labelEn: PHP Version
           labelZh: PHP 版本
@@ -99,16 +99,16 @@ additionalProperties:
           required: true
           type: select
           values:
-            - label: "8.6.0"
-              value: "8.6.0"
-            - label: "8.5.13"
-              value: "8.5.13"
-            - label: "8.4.28"
-              value: "8.4.28"
-            - label: "8.3.37"
-              value: "8.3.37"
-            - label: "8.2.36"
-              value: "8.2.36"
+            - label: "8.6.1"
+              value: "8.6.1"
+            - label: "8.5.14"
+              value: "8.5.14"
+            - label: "8.4.29"
+              value: "8.4.29"
+            - label: "8.3.38"
+              value: "8.3.38"
+            - label: "8.2.37"
+              value: "8.2.37"
             - label: "8.1.35 (1Panel patched; PHP 8.1.34)"
               value: "8.1.35"
             - label: "8.0.31 (1Panel patched; PHP 8.0.30)"
