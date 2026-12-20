@@ -16,7 +16,7 @@ additionalProperties:
         ru: Версия Windows (поддерживает сетевой адрес)
         ko: Windows 버전(네트워크 주소 지원)
         zh-hant: Windows 版本（支援網路位址）
-        zh: Windows 版本123（支持网络地址）
+        zh: Windows 版本（支持网络地址）
         tr: Windows surumu (ag adresini destekler)
     - default: 8006
       edit: true
