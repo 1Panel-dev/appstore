@@ -51,7 +51,7 @@ additionalProperties:
       type: number
     - default: 3389
       edit: true
-      envKey: WINDOWS_RDP_PORT
+      envKey: PANEL_APP_PORT_RDP
       labelEn: RDP Port
       labelZh: RDP 端口
       label:

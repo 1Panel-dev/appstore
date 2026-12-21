@@ -15,7 +15,7 @@ services:
       KEYBOARD: ${KEYBOARD_LAYOUT}
     ports:
       - ${PANEL_APP_PORT_HTTP}:8006
-      - ${WINDOWS_RDP_PORT}:3389
+      - ${PANEL_APP_PORT_RDP}:3389
     devices:
       - /dev/kvm
       - /dev/net/tun
