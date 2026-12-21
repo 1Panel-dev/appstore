@@ -1,6 +1,6 @@
 services:
   halo:
-    image: halohub/halo-pro:2.27.4
+    image: halohub/halo-pro:2.28.1
     container_name: ${CONTAINER_NAME}
     restart: always
     stop_grace_period: 120s
