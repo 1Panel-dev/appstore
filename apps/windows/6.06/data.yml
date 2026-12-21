@@ -179,7 +179,7 @@ additionalProperties:
         zh-hant: 使用者名稱
         zh: 系统用户名
         tr: Kullanıcı Adı
-    - default: "admin"
+    - default: ""
       edit: true
       envKey: PASSWORD
       labelEn: Password
@@ -198,6 +198,17 @@ additionalProperties:
         zh-hant: 密碼
         zh: 系统密码
         tr: Parola
+      description:
+        en: Please configure a sufficiently secure password
+        es-es: Configure una contraseña suficientemente segura
+        ja: 十分に安全なパスワードを設定してください
+        ms: Sila konfigurasikan kata laluan yang selamat dengan secukupnya
+        pt-br: Configure uma senha suficientemente segura
+        ru: Настройте достаточно безопасный пароль
+        ko: 충분히 안전한 비밀번호를 설정하세요
+        zh: 请配置足够安全的密码
+        zh-Hant: 請設定足夠安全的密碼
+        tr: Lütfen yeterince güvenli bir parola yapılandırın
     - default: "Chinese"
       edit: true
       envKey: LANGUAGE
