@@ -5,6 +5,7 @@ services:
     environment:
       VERSION: ${VERSION}
       DISPLAY: ${DISPLAY_OPTIONS}
+      WEB: ${DISPLAY_OPTIONS}
       RAM_SIZE: ${RAM_SIZE}
       CPU_CORES: ${CPU_CORES}
       DISK_SIZE: ${DISK_SIZE}
