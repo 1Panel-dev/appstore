@@ -21,23 +21,88 @@ additionalProperties:
     - default: 8006
       edit: true
       envKey: PANEL_APP_PORT_HTTP
-      labelEn: Port
-      labelZh: 端口
+      labelEn: Web Viewer Port
+      labelZh: 网页查看器端口
       label:
-        en: Port
-        es-es: Puerto
-        fa: 'پورت'
-        ja: ポート
-        ms: Port
-        pt-br: Porta
-        ru: Порт
-        ko: 포트
-        zh: 端口
-        zh-Hant: 埠
-        tr: Bağlantı Noktası
+        en: Web Viewer Port
+        es-es: Puerto del visor web
+        fa: 'پورت نمایشگر وب'
+        ja: Web ビューアー ポート
+        ms: Port Pemapar Web
+        pt-br: Porta do visualizador web
+        ru: Порт веб-просмотрщика
+        ko: 웹 뷰어 포트
+        zh: 网页查看器端口
+        zh-Hant: 網頁檢視器連接埠
+        tr: Web Görüntüleyici Portu
+      description:
+        en: After the virtual machine starts, the web viewer may be accessible without a key. Disable the web viewer or protect this port.
+        es-es: Una vez iniciada la máquina virtual, el visor web puede ser accesible sin contraseña. Desactive el visor web o proteja este puerto.
+        ja: 仮想マシンの起動後、Web ビューアーはパスワードなしでアクセスできる場合があります。Web ビューアーを無効にするか、このポートを保護してください。
+        ms: Selepas mesin maya mula, pemapar web mungkin boleh diakses tanpa kata laluan. Lumpuskan pemapar web atau lindungi port ini.
+        pt-br: Após a máquina virtual iniciar, o visualizador web pode estar acessível sem senha. Desative o visualizador web ou proteja esta porta.
+        ru: После запуска виртуальной машины веб-просмотрщик может быть доступен без пароля. Отключите веб-просмотрщик или защитите этот порт.
+        ko: 가상 머신이 시작된 후 웹 뷰어에 비밀번호 없이 접근할 수 있을 수 있습니다. 웹 뷰어를 비활성화하거나 이 포트를 보호하세요.
+        zh: 虚拟机启动后，通过网页查看器可能无需密钥即可访问，需要禁用网页查看器或注意端口防护
+        zh-Hant: 虛擬機器啟動後，透過網頁檢視器可能無需密碼即可存取，需要停用網頁檢視器或注意連接埠防護
+        tr: Sanal makine başladıktan sonra web görüntüleyici parola olmadan erişilebilir olabilir. Web görüntüleyiciyi devre dışı bırakın veya bu bağlantı noktasını koruyun.
       required: true
       rule: paramPort
       type: number
+    - default: 3389
+      edit: true
+      envKey: WINDOWS_RDP_PORT
+      labelEn: RDP Port
+      labelZh: RDP 端口
+      label:
+        en: RDP Port
+        es-es: Puerto RDP
+        fa: 'پورت RDP'
+        ja: RDP ポート
+        ms: Port RDP
+        pt-br: Porta RDP
+        ru: Порт RDP
+        ko: RDP 포트
+        zh: RDP 端口
+        zh-Hant: RDP 連接埠
+        tr: RDP Portu
+      required: true
+      rule: paramPort
+      type: number
+    - default: web
+      envKey: DISPLAY_OPTIONS
+      labelZh: 显示选项
+      labelEn: Display Options
+      label:
+        en: Display Options
+        es-es: Opciones de visualización
+        ja: ディスプレイオプション
+        ms: Pilihan Paparan
+        pt-br: Opções de exibição
+        ru: Параметры дисплея
+        ko: 디스플레이 옵션
+        zh: 显示选项
+        zh-Hant: 顯示選項
+        tr: Görüntüleme Seçenekleri
+      description:
+        en: When Enabled Web Viewer is selected, the virtual machine can be accessed through the web viewer without a key. Enable it only while installing the operating system.
+        es-es: Al seleccionar Enabled Web Viewer, la máquina virtual se puede acceder mediante el visor web sin contraseña. Actívelo solo durante la instalación del sistema operativo.
+        ja: Enabled Web Viewer を選択すると、Web ビューアーを介してパスワードなしで仮想マシンにアクセスできます。OS のインストール中にのみ有効にしてください。
+        ms: Apabila Enabled Web Viewer dipilih, mesin maya boleh diakses melalui pemapar web tanpa kata laluan. Hanya aktifkan semasa pemasangan sistem operasi.
+        pt-br: Ao selecionar Enabled Web Viewer, a máquina virtual pode ser acessada pelo visualizador web sem senha. Ative-o somente durante a instalação do sistema operacional.
+        ru: Если выбрано Enabled Web Viewer, виртуальную машину можно открыть через веб-просмотрщик без пароля. Включайте его только во время установки операционной системы.
+        ko: Enabled Web Viewer를 선택하면 비밀번호 없이 웹 뷰어를 통해 가상 머신에 액세스할 수 있습니다. 운영 체제를 설치하는 동안에만 활성화하세요.
+        zh: 选择 Enabled Web Viewer 时无需密钥即可通过网页查看器访问虚拟机，建议仅在安装操作系统时启用
+        zh-Hant: 選擇 Enabled Web Viewer 時無需密碼即可透過網頁檢視器存取虛擬機器，建議僅在安裝作業系統時啟用
+        tr: Enabled Web Viewer seçildiğinde sanal makineye web görüntüleyici üzerinden parola olmadan erişilebilir. Yalnızca işletim sistemi kurulumu sırasında etkinleştirin.
+      required: false
+      type: select
+      edit: true
+      values:
+        - label: Enabled Web Viewer
+          value: web
+        - label: Only RDP
+          value: none
     - default: "8"
       edit: true
       envKey: RAM_SIZE

@@ -4,6 +4,7 @@ services:
     container_name: ${CONTAINER_NAME}
     environment:
       VERSION: ${VERSION}
+      DISPLAY: ${DISPLAY_OPTIONS}
       RAM_SIZE: ${RAM_SIZE}
       CPU_CORES: ${CPU_CORES}
       DISK_SIZE: ${DISK_SIZE}
@@ -14,6 +15,7 @@ services:
       KEYBOARD: ${KEYBOARD_LAYOUT}
     ports:
       - ${PANEL_APP_PORT_HTTP}:8006
+      - ${WINDOWS_RDP_PORT}:3389
     devices:
       - /dev/kvm
       - /dev/net/tun
@@ -21,6 +23,7 @@ services:
       - NET_ADMIN
     volumes:
       - ./data:/storage
+      - ./shared:/shared
     restart: always
     networks:
       - 1panel-network
