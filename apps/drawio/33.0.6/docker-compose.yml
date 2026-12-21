@@ -1,6 +1,6 @@
 services:
   drawio:
-    image: jgraph/drawio:32.8.8
+    image: jgraph/drawio:33.0.6
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
