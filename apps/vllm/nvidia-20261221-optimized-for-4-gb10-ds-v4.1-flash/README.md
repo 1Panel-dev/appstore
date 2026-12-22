@@ -1,8 +1,8 @@
 ## 四台 GB10 部署 DeepSeek-V4.1-Flash-1017
 
-在 1Panel 的 vLLM 部署页选择 `nvidia-20261209-optimized-for-4-gb10-ds-v4.1-flash`，按 rank 填写各节点的 RoCE IPv4。rank 0 是主节点，其余为 worker。
+在 1Panel 的 vLLM 部署页选择 `nvidia-20261221-optimized-for-4-gb10-ds-v4.1-flash`，按 rank 填写各节点的 RoCE IPv4。rank 0 是主节点，其余为 worker。
 
-应用版本 `20261209` 对应上游镜像 `juilpark/spark-ds41f:1209-homelab-dd884172`。版本号采用 `YYYYMMDD` 日期格式，与 vLLM 官方版本号无关。同一日期版本的打包修订使用 `.1`、`.2` 等递增后缀。
+应用版本 `20261221` 对应上游镜像 `juilpark/spark-ds41f:1221-homelab-4167330a`。版本号采用 `YYYYMMDD` 日期格式，与 vLLM 官方版本号无关。同一日期版本的打包修订使用 `.1`、`.2` 等递增后缀。
 模型为 `DeepSeek-V4.1-Flash-1017`，使用 TileLang、direct 权重加载和 DSpark 推测解码。
 镜像来自 [Christopher Owen 的 spark-ds41f](https://github.com/christopherowen/spark-ds41f)，部署包参考了 [J-M-Recipes PR #84](https://github.com/J-M-Recipes/recipes/pull/84)。
 
@@ -19,13 +19,13 @@
 
 ### 镜像准备
 
-默认镜像为 `1panel/vllm:20261209-optimized-for-4-gb10-ds-v4.1-flash`，由每个节点根据 `IMAGE_PULL_POLICY` 自行处理：
+默认镜像为 `1panel/vllm:20261221-optimized-for-4-gb10-ds-v4.1-flash`，由每个节点根据 `IMAGE_PULL_POLICY` 自行处理：
 
 - `if_not_present`（默认）：本地没有镜像时拉取，对应面板未勾选“拉取镜像”。
 - `always`：实际启动集群前在四台节点分别拉取，对应面板勾选“拉取镜像”；主节点已运行时点击启动会直接跳过，更新镜像请执行重启。
 - `never`：只使用本地镜像，任一节点缺失即失败。
 
-已有部署会保留原镜像配置。切换到新镜像时，请更新 `DSPARK_VLLM_IMAGE` 并重启集群。若 1Panel 镜像尚未同步，可先将该变量设为 `juilpark/spark-ds41f:1209-homelab-dd884172`。
+仅更新应用商店列表或重启集群会保留当前镜像配置。在面板中升级应用版本时，目标版本的镜像地址会覆盖原有配置，包括自定义地址。若只需切换镜像，请先确认四个节点均可获取新镜像，再更新 `DSPARK_VLLM_IMAGE` 并重启集群。若 1Panel 镜像尚未同步，可先将该变量设为 `juilpark/spark-ds41f:1221-homelab-4167330a`。
 
 主节点和三个工作节点并发准备镜像，各自使用自己的 Docker 登录凭据和网络配置拉取。脚本不从主节点传输镜像；等待全部节点完成后检查 Linux ARM64 平台和四节点镜像一致性，任一节点失败时不会创建推理容器。不再强制匹配原部署包的固定镜像 ID；ID 不同时按镜像层和运行配置比较内容。
 
@@ -52,7 +52,7 @@ zstd -dc image.tar.zst | docker load
 | `GID_INDEX` | `3` | RoCEv2 GID 索引 |
 | `DRI_CARD` | `/dev/dri/by-path/pci-000f:01:00.0-card` | 宿主机 DRI 设备路径 |
 | `MASTER_PORT` | `9999` | 分布式协调端口 |
-| `DSPARK_VLLM_IMAGE` | `1panel/vllm:20261209-optimized-for-4-gb10-ds-v4.1-flash` | 镜像仓库地址及 tag，也可使用预先导入的本地标签 |
+| `DSPARK_VLLM_IMAGE` | `1panel/vllm:20261221-optimized-for-4-gb10-ds-v4.1-flash` | 镜像仓库地址及 tag，也可使用预先导入的本地标签 |
 | `DSPARK_MODEL_HOST` | `/opt/1panel/ai/models/deepseek-ai/DeepSeek-V4.1-Flash-1017` | 四节点模型目录 |
 | `DSPARK_MODEL_CONTAINER` | `/models` | 容器内模型目录 |
 | `START_COMMAND` | 空 | 面板根据所选 Recipe、模型目录和端口生成的 vLLM 启动参数 |
