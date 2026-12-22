@@ -21,7 +21,7 @@ services:
       createdBy: "Apps"
 
   zabbix-java-gateway:
-    image: zabbix/zabbix-java-gateway:alpine-latest
+    image: zabbix/zabbix-java-gateway:alpine-7.4.5
     container_name: ${CONTAINER_NAME}-gateway
     restart: always
     networks:
@@ -30,7 +30,7 @@ services:
       createdBy: "Apps"
 
   zabbix-web-nginx-mysql:
-    image: zabbix/zabbix-web-nginx-mysql:alpine-latest
+    image: zabbix/zabbix-web-nginx-mysql:alpine-7.4.5
     container_name: ${CONTAINER_NAME}-nginx
     restart: always
     networks:
