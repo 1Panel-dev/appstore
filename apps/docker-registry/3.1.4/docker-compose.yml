@@ -1,6 +1,6 @@
 services:
   docker-registry:
-    image: registry:3.1.4
+    image: registry:3.1.5
     restart: always
     container_name: ${CONTAINER_NAME}
     ports:
