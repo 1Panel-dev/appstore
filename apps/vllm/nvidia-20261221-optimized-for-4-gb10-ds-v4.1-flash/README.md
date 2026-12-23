@@ -10,7 +10,7 @@
 
 - 四台 DGX Spark GB10，Linux ARM64、Docker、Docker Compose v2、NVIDIA 容器运行时、Python 3.10+；主节点另需 SSH 客户端、`flock` 和 iproute2 提供的 `ss`。
 - 主节点 root 用户可免密 SSH 到其余节点，主机密钥已受信任。
-- 四台机器连接 200G RoCEv2 交换机，MTU 9000，每个节点的两个 HCA 功能配置在不同子网，接口名和 GID 配置一致。此版本不支持直连环形、三角形或 `CLUSTER_LINKS`。
+- 四台机器连接 200G RoCEv2 交换机，MTU 9000，每个节点的两个 HCA 功能配置在不同子网。四台机器的 `ETH_IF` 和 `IB_IF` 名称需一致，GID 索引可以不同。自动探测需要每台机器安装 iproute2 提供的 `ip` 命令。此版本不支持直连环形、三角形或 `CLUSTER_LINKS`。
 - 四节点在同一绝对路径准备完整的 `DeepSeek-V4.1-Flash-1017`，包含 `config.json`、权重索引、全部索引引用的分片和 `encoding/`。模型目录以只读方式挂载到 `/models` 和 `/blobs`。
 - 每节点启动前至少有 100 GiB 可用内存，没有其他 GPU 计算进程，具备 `/dev/infiniband` 及配置的 DRI 设备。
 
@@ -49,7 +49,8 @@ zstd -dc image.tar.zst | docker load
 | `LOCAL_IP` | `10.0.1.1` | 主节点，必须是节点列表第一项 |
 | `ETH_IF` | `enp1s0f0np0` | 主通信接口 |
 | `IB_IF` | `rocep1s0f0,roceP2p1s0f0` | 两个 RoCE HCA，以逗号分隔 |
-| `GID_INDEX` | `3` | RoCEv2 GID 索引 |
+| `NCCL_IB_GID_AUTO` | `1` | 每台机器独立探测 RoCEv2 GID 索引，设为 `0` 切换到手动模式 |
+| `GID_INDEX` | 空 | 手动模式下必填，四台机器共用同一数字索引 |
 | `DRI_CARD` | `/dev/dri/by-path/pci-000f:01:00.0-card` | 宿主机 DRI 设备路径 |
 | `MASTER_PORT` | `9999` | 分布式协调端口 |
 | `DSPARK_VLLM_IMAGE` | `1panel/vllm:20261221-optimized-for-4-gb10-ds-v4.1-flash` | 镜像仓库地址及 tag，也可使用预先导入的本地标签 |
@@ -65,6 +66,12 @@ zstd -dc image.tar.zst | docker load
 
 节点地址、接口和设备路径需按实际机器修改。模型、设备、缓存路径使用不含空格或 Shell 特殊字符的绝对路径。
 主节点监听 `0.0.0.0`，使用 host 网络；API 与协调端口不可相同或已被占用。
+
+### GID 探测
+
+每次实际启动或重启时，脚本分别扫描各节点两个 HCA 的活动以太网端口，保留与所属网卡 IPv4 匹配的 RoCEv2 条目。在本机所有活动端口的共同索引中，优先选取与 `ETH_IF` 和该节点 RoCE IP 匹配的最小索引，否则取最小共同索引。每个节点的结果同时用于 `NCCL_IB_GID_INDEX` 和 `SPARKNET_ROCE_GID_INDEX`，并按 rank 输出到启动日志。
+
+自动模式忽略 `.env` 中的旧 `GID_INDEX`，探测结果不会写回文件。任一 HCA 没有活动端口或本机没有共同索引时，脚本会在停止现有容器前报错。可根据日志检查对应节点的 HCA、端口和 IPv4 配置。如需固定索引，设置 `NCCL_IB_GID_AUTO=0` 并填写 `GID_INDEX`，脚本会检查该索引在各节点的活动端口上是否均为 RoCEv2。
 
 ### 推理配置
 

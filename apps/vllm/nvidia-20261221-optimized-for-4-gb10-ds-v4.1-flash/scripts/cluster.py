@@ -15,12 +15,86 @@ import time
 APP_DIR = Path(__file__).resolve().parent.parent
 
 
+RESOLVE_GID = r"""
+import ipaddress
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+node, interface, hcas, gid = sys.argv[1:]
+if not gid:
+    try:
+        devices = json.loads(subprocess.check_output(["ip", "-j", "-4", "addr", "show"]))
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        raise SystemExit(f"Cannot read IPv4 addresses on {node}: {error}")
+    addresses = {(device["ifname"], entry["local"]) for device in devices
+                 for entry in device.get("addr_info", []) if entry["family"] == "inet"}
+
+
+def read_attribute(path):
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return ""
+
+
+members = {}
+preferred = set()
+for hca in hcas.split(","):
+    ports = Path("/sys/class/infiniband") / hca / "ports"
+    if not ports.is_dir():
+        raise SystemExit(f"Missing HCA on {node}: {hca}")
+    active = [port for port in sorted(ports.iterdir())
+              if read_attribute(port / "state").split(":")[-1].strip() == "ACTIVE"
+              and read_attribute(port / "link_layer") == "Ethernet"]
+    if not active:
+        raise SystemExit(f"No active RoCE port on {node}: {hca}")
+    for port in active:
+        usable = set()
+        members[f"{hca}:{port.name}"] = usable
+        types = port / "gid_attrs/types"
+        try:
+            entries = list(types.iterdir())
+        except OSError as error:
+            raise SystemExit(f"Cannot inspect RoCEv2 GIDs on {node}: {error}")
+        for entry in entries:
+            if not entry.name.isdigit() or read_attribute(entry) != "RoCE v2":
+                continue
+            index = int(entry.name)
+            if gid:
+                usable.add(index)
+                continue
+            try:
+                address = ipaddress.IPv6Address(read_attribute(port / "gids" / entry.name)).ipv4_mapped
+            except ipaddress.AddressValueError:
+                continue
+            netdev = read_attribute(port / "gid_attrs/ndevs" / entry.name)
+            if address is None or (netdev, str(address)) not in addresses:
+                continue
+            if netdev == interface and str(address) == node:
+                preferred.add(index)
+            usable.add(index)
+
+common = set.intersection(*members.values())
+detail = "; ".join(f"{member}={sorted(indexes)}" for member, indexes in members.items())
+if gid:
+    if int(gid) not in common:
+        raise SystemExit(f"Invalid RoCEv2 GID index {gid} on {node}: {detail}")
+    print(int(gid))
+elif common:
+    print(min(common & preferred or common))
+else:
+    raise SystemExit(f"No common IPv4 RoCEv2 GID index on {node}: {detail}")
+"""
+
+
 PREFLIGHT = r"""
 import json
 from pathlib import Path
 import sys
 
-model, dri, interface, hcas, gid = sys.argv[1:]
+model, dri, interface = sys.argv[1:]
 model = Path(model)
 for path in (model / "config.json", model / "model.safetensors.index.json"):
     if not path.is_file():
@@ -39,10 +113,6 @@ for path in (Path(dri), Path("/dev/infiniband"), Path("/sys/class/net") / interf
         raise SystemExit(f"Missing device or interface: {path}")
 if int((Path("/sys/class/net") / interface / "mtu").read_text()) < 9000:
     raise SystemExit("The fabric interface requires MTU 9000")
-for hca in hcas.split(","):
-    path = Path("/sys/class/infiniband") / hca / "ports/1/gid_attrs/types" / gid
-    if not path.is_file() or "v2" not in path.read_text():
-        raise SystemExit(f"Missing RoCEv2 GID: {path}")
 mem = next(int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
            if line.startswith("MemAvailable:"))
 if mem < 100 * 1024 * 1024:
@@ -152,11 +222,23 @@ def render_configs():
     configs = {}
     if os.environ.get("CLUSTER_LINKS"):
         raise ValueError("This version requires a switched four-node fabric; CLUSTER_LINKS is unsupported")
+    auto = os.environ.get("NCCL_IB_GID_AUTO", "1")
+    if auto not in ("0", "1"):
+        raise ValueError("NCCL_IB_GID_AUTO must be 0 or 1")
+    pinned = os.environ.get("GID_INDEX", "") if auto == "0" else ""
+    if auto == "0" and not re.fullmatch(r"[0-9]+", pinned):
+        raise ValueError("NCCL_IB_GID_AUTO=0 requires a numeric GID_INDEX")
     extra_env = {key.removeprefix("CONTAINER_"): value.replace("$", "$$")
                  for key, value in os.environ.items()
                  if key.startswith("CONTAINER_") and key != "CONTAINER_NAME"}
     for rank, node in enumerate(NODES):
-        environment = dict(os.environ, NODE_RANK=str(rank), VLLM_HOST_IP=node,
+        result = run(node, ["python3", "-c", RESOLVE_GID, node, os.environ["ETH_IF"],
+                            os.environ["IB_IF"], pinned], capture=True, check=False)
+        gid = result.stdout.strip()
+        if result.returncode or not re.fullmatch(r"[0-9]+", gid):
+            raise RuntimeError(f"Failed to resolve RoCEv2 GID for rank {rank} on {node}")
+        print(f"[Rank {rank}] {node} GID_INDEX={gid} [{'MANUAL' if pinned else 'AUTO'}]", flush=True)
+        environment = dict(os.environ, NODE_RANK=str(rank), VLLM_HOST_IP=node, GID_INDEX=gid,
                            MASTER_ADDR=NODES[0], COMPOSE_DISABLE_ENV_FILE="1")
         output = run(NODES[0], ["docker", "compose", "--project-name", PROJECT_NAME,
                                 "--env-file", str(APP_DIR / ".env"),
@@ -234,9 +316,8 @@ def start(configs):
             raise RuntimeError(f"Docker image on {node} does not match the head node")
 
     for node in NODES:
-        run(node, ["python3", "-c", PREFLIGHT,
-                   os.environ["DSPARK_MODEL_HOST"], os.environ["DRI_CARD"],
-                   os.environ["ETH_IF"], os.environ["IB_IF"], os.environ["GID_INDEX"]])
+        run(node, ["python3", "-c", PREFLIGHT, os.environ["DSPARK_MODEL_HOST"],
+                   os.environ["DRI_CARD"], os.environ["ETH_IF"]])
         processes = run(node, ["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
                         capture=True).stdout.strip()
         if processes:
