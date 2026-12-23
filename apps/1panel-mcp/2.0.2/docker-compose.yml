@@ -1,6 +1,6 @@
 services:
   mcp:
-    image: 1panel/mcp-server:v2.0.1
+    image: 1panel/mcp-server:v2.0.2
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
