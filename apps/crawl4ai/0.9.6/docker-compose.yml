@@ -1,7 +1,7 @@
 services:
   crawl4ai:
     container_name: ${CONTAINER_NAME}
-    image: unclecode/crawl4ai:0.9.6
+    image: unclecode/crawl4ai:0.9.7
     networks:
       - 1panel-network
     ports:
