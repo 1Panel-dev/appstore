@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-bash "$SCRIPT_DIR/stop.sh"
+bash "$SCRIPT_DIR/stop.sh" uninstall
 
 set -a
 # shellcheck disable=SC1091

@@ -216,19 +216,29 @@ def compose(node, *args):
                       "-f", str(CONFIG_PATHS[node]), *args], timeout=120)
 
 
-def stop(nodes):
+def stop(nodes, *, remove=False):
     failed = []
     for node in nodes:
         try:
-            if inspect_container(node) is None:
+            container = inspect_container(node)
+            if container is None:
+                continue
+            if remove:
+                print(f"Removing rank {NODES.index(node)} on {node}...", flush=True)
+                if run(node, ["test", "-f", str(CONFIG_PATHS[node])], check=False).returncode == 0:
+                    compose(node, "down", "--timeout", "30")
+                else:
+                    run(node, ["docker", "rm", "-f", container["Id"]])
+                if inspect_container(node) is not None:
+                    raise RuntimeError(f"Container {CONTAINER_NAME} still exists on {node}")
+                continue
+            if container["State"]["Status"] in ("exited", "created"):
                 continue
             print(f"Stopping rank {NODES.index(node)} on {node}...", flush=True)
-            if run(node, ["test", "-f", str(CONFIG_PATHS[node])], check=False).returncode == 0:
-                compose(node, "down", "--timeout", "30")
-            else:
-                run(node, ["docker", "rm", "-f", CONTAINER_NAME])
-            if inspect_container(node) is not None:
-                raise RuntimeError(f"Container {CONTAINER_NAME} still exists on {node}")
+            run(node, ["docker", "stop", "-t", "30", container["Id"]])
+            container = inspect_container(node)
+            if container and container["State"]["Status"] not in ("exited", "created"):
+                raise RuntimeError(f"Container {CONTAINER_NAME} did not stop on {node}")
         except (RuntimeError, subprocess.TimeoutExpired) as error:
             print(str(error), file=sys.stderr)
             failed.append(node)
@@ -431,9 +441,10 @@ def main():
     action = sys.argv[1] if len(sys.argv) == 2 else ""
     if action not in ("start", "stop", "restart", "uninstall"):
         raise ValueError("Usage: cluster.py start|stop|restart|uninstall")
-    if action in ("stop", "restart", "uninstall"):
+    if action in ("stop", "restart"):
         stop(NODES)
     if action == "uninstall":
+        stop(NODES, remove=True)
         for node in NODES[1:]:
             print(f"Removing deployment configuration on {node}...", flush=True)
             run(node, ["rm", "-f", "--", str(CONFIG_PATHS[node]),

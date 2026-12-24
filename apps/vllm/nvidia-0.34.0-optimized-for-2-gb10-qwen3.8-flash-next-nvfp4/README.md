@@ -65,7 +65,7 @@ bash scripts/restart.sh
 bash scripts/uninstall.sh
 ```
 
-启动前校验模型分片、RoCEv2 设备、GPU 占用和镜像一致性；先启动 worker，再启动 head。停止时先停 head，再停 worker。重启重建两端容器并复用当前版本的宿主机缓存。
+启动前校验模型分片、RoCEv2 设备、GPU 占用和镜像一致性；先启动 worker，再启动 head。停止时先停 head，再停 worker，保留两端容器和 Docker 日志。重启会重新生成配置并按需重建容器，继续复用当前版本的宿主机缓存。容器重建后，原容器的日志随之删除。
 同名但不属于本应用的容器会导致操作失败，不会被强制删除。启动失败保留容器和日志供排查，再次启动前执行停止；worker 不可达时停止/卸载会明确报错。
 
 head 健康检查请求本机 `/health`，worker 同时检查本地 vLLM worker 进程和 head 的 `/health`。冷启动及重启后各发送一次简短的推理请求，确认两端可协同生成回复。

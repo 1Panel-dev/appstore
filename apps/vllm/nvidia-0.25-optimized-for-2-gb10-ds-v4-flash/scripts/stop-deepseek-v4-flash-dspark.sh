@@ -19,6 +19,34 @@ fi
 
 cd "$APP_DIR"
 
+[[ "$PROJECT_NAME" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || { echo "Invalid PROJECT_NAME" >&2; exit 1; }
+
+if [ "${1:-stop}" != "uninstall" ]; then
+  stop_running() {
+    local node="$1" ids remaining
+    local -a cmd=(docker)
+    if [ "$node" = worker ]; then
+      cmd=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$WORKER_HOST" docker)
+    fi
+    ids=$("${cmd[@]}" ps -q --filter "label=com.docker.compose.project=$PROJECT_NAME") || return 1
+    [ -n "$ids" ] || return 0
+    echo "Stopping DSpark containers on $node (project $PROJECT_NAME)..."
+    # shellcheck disable=SC2086
+    "${cmd[@]}" stop -t 10 $ids || return 1
+    remaining=$("${cmd[@]}" ps -q --filter "label=com.docker.compose.project=$PROJECT_NAME") || return 1
+    [ -z "$remaining" ]
+  }
+
+  failed=0
+  for node in head worker; do
+    if ! stop_running "$node"; then
+      echo "Failed to stop DSpark containers on $node" >&2
+      failed=1
+    fi
+  done
+  exit "$failed"
+fi
+
 WORKER_DIR="${WORKER_SCRIPT_DIR:-${WORKER_DIR:-$APP_DIR}}"
 WORKER_HF_CACHE="${WORKER_HF_CACHE:-${HF_CACHE:-}}"
 WORKER_VLLM_HOST_IP="${WORKER_VLLM_HOST_IP:-}"
