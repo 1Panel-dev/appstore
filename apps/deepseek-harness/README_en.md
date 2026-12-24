@@ -17,7 +17,7 @@ Set **Access Address** to the IPv4 address or hostname actually used in the brow
 Because the certificate is signed by a local CA, browsers warn on first access. Continue manually, or import this root certificate from the installation directory into the client trust store:
 
 ```text
-data/caddy/pki/authorities/local/root.crt
+data/caddy/caddy/pki/authorities/local/root.crt
 ```
 
 After importing the root certificate, access the application through the configured address. If it changes, update the application parameter and recreate the container.
