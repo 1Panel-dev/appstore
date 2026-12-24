@@ -1,0 +1,32 @@
+name: Kavita
+tags:
+  - Media
+title: Kavita
+description: "Kavita 是一款快速、功能丰富的跨平台阅读服务器，支持漫画、连环画与电子书。"
+additionalProperties:
+  key: kavita
+  name: Kavita
+  tags:
+    - Media
+  shortDescZh: "Kavita 是一款快速、功能丰富的跨平台阅读服务器，支持漫画、连环画与电子书。"
+  shortDescEn: "Kavita is a fast, feature-rich, cross-platform reading server for manga, comics, and books."
+  description:
+    en: "Kavita is a fast, feature-rich, cross-platform reading server for manga, comics, and books."
+    es-es: "Kavita es un servidor de lectura rápido, rico en funciones y multiplataforma para manga, cómics y libros."
+    ja: "Kavitaは、マンガ・コミック・書籍向けの高速で機能豊富なクロスプラットフォーム読書サーバーです。"
+    ms: "Kavita ialah pelayan bacaan yang pantas, kaya dengan ciri dan merentas platform untuk manga, komik dan buku."
+    pt-br: "Kavita é um servidor de leitura rápido, rico em recursos e multiplataforma para mangá, quadrinhos e livros."
+    ru: "Kavita — быстрый, функциональный кроссплатформенный сервер для чтения манги, комиксов и книг."
+    ko: "Kavita는 만화, 코믹스 및 도서를 위한 빠르고 기능이 풍부한 크로스 플랫폼 독서 서버입니다."
+    zh-Hant: "Kavita 是一款快速、功能豐富的跨平台閱讀伺服器，支援漫畫、連環畫與電子書。"
+    zh: "Kavita 是一款快速、功能丰富的跨平台阅读服务器，支持漫画、连环画与电子书。"
+    tr: "Kavita, manga, çizgi roman ve kitaplar için hızlı, özellik zengini, platformlar arası bir okuma sunucusudur."
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  website: https://www.kavitareader.com
+  github: https://github.com/Kareadita/Kavita
+  document: https://wiki.kavitareader.com/getting-started

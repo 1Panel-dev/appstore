@@ -1,0 +1,48 @@
+additionalProperties:
+  formFields:
+    - default: 5000
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: "Web UI Port"
+      labelZh: "Web UI 端口"
+      label:
+        en: "Web UI Port"
+        es-es: "Puerto web"
+        ja: "Web UIポート"
+        ms: "Port Web UI"
+        pt-br: "Porta da Web UI"
+        ru: "Порт веб-интерфейса"
+        ko: "웹 UI 포트"
+        zh-Hant: "Web UI 埠"
+        zh: "Web UI 端口"
+        tr: "Web UI Bağlantı Noktası"
+      required: true
+      rule: paramPort
+      type: number
+    - default: "./data"
+      envKey: DATA_PATH
+      labelEn: "Resource Path"
+      labelZh: "资源路径"
+      label:
+        en: "Resource Path"
+        es-es: "Ruta de recursos"
+        ja: "リソースパス"
+        ms: "Laluan Sumber"
+        pt-br: "Caminho dos Recursos"
+        ru: "Путь к ресурсам"
+        ko: "리소스 경로"
+        zh-Hant: "資源路徑"
+        zh: "资源路径"
+        tr: "Kaynak Yolu"
+      description:
+        en: "Path for saving manga, comics, ebooks, etc."
+        es-es: "Ruta para guardar manga, cómics, libros electrónicos, etc."
+        ja: "漫画、コミック、電子書籍などの保存パス"
+        ms: "Laluan untuk menyimpan manga, komik, e-buku, dll."
+        pt-br: "Caminho para salvar mangás, quadrinhos, e-books, etc."
+        ru: "Путь для сохранения манги, комиксов, электронных книг и т. д."
+        ko: "만화, 코믹스, 전자책 등을 저장할 경로"
+        zh-Hant: "漫畫、漫畫書、電子書等的保存路徑"
+        zh: "漫画与电子书等的保存路径"
+        tr: "Manga, çizgi roman, e-kitap vb. kaydetme yolu"
+      required: true
+      type: text
