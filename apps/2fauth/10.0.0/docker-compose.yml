@@ -20,6 +20,7 @@ services:
       - CACHE_DRIVER=file
       - SESSION_DRIVER=file
       - AUTHENTICATION_GUARD=web-guard
+      - ENFORCE_EMAIL_VERIFICATION=false
     labels:
       createdBy: "Apps"
 networks:
