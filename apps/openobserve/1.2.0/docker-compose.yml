@@ -1,6 +1,6 @@
 services:
   openobserve:
-    image: public.ecr.aws/zinclabs/openobserve:v1.2.0
+    image: public.ecr.aws/zinclabs/openobserve:v1.3.0
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
