@@ -11,7 +11,7 @@ set -a
 source "$ENV_FILE"
 set +a
 
-for name in DSPARK_VLLM_IMAGE DSPARK_MODEL_HOST DSPARK_MODEL_CONTAINER VLLM_PORT CONTAINER_NAME CLUSTER_NODES LOCAL_IP ETH_IF IB_IF GID_INDEX DRI_CARD CACHE_ROOT MASTER_PORT; do
+for name in DSPARK_VLLM_IMAGE DSPARK_MODEL_HOST DSPARK_MODEL_CONTAINER VLLM_PORT CONTAINER_NAME CLUSTER_NODES LOCAL_IP ETH_IF IB_IF DRI_CARD CACHE_ROOT MASTER_PORT; do
   if [ -z "${!name:-}" ]; then
     echo "Missing required configuration: $name" >&2
     exit 1
@@ -49,8 +49,8 @@ if [[ ! "$MASTER_PORT" =~ ^[1-9][0-9]{0,4}$ ]] || ((MASTER_PORT > 65535)) || [[ 
   echo "MASTER_PORT must be a valid port different from VLLM_PORT." >&2
   exit 1
 fi
-if [[ ! "$ETH_IF" =~ ^[a-zA-Z0-9_.-]+$ || ! "$IB_IF" =~ ^[a-zA-Z0-9_.-]+,[a-zA-Z0-9_.-]+$ || ! "$GID_INDEX" =~ ^[0-9]+$ ]]; then
-  echo "Configure ETH_IF, two comma-separated RoCE devices in IB_IF, and a numeric GID_INDEX." >&2
+if [[ ! "$ETH_IF" =~ ^[a-zA-Z0-9_.-]+$ || ! "$IB_IF" =~ ^[a-zA-Z0-9_.-]+,[a-zA-Z0-9_.-]+$ ]]; then
+  echo "Configure ETH_IF and two comma-separated RoCE devices in IB_IF." >&2
   exit 1
 fi
 
