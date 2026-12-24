@@ -21,7 +21,7 @@ https://服务器公网IP:安装时设置的HTTPS端口
 由于证书由本地 CA 签发，浏览器首次访问会提示证书不受信任。可以选择继续访问，或者将安装目录下的以下根证书导入客户端系统信任库：
 
 ```text
-data/caddy/pki/authorities/local/root.crt
+data/caddy/caddy/pki/authorities/local/root.crt
 ```
 
 导入根证书后，使用安装时填写的访问地址即可消除警告。访问地址发生变化时，请在应用参数中修改后重建容器。
