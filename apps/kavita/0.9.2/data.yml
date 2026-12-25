@@ -18,6 +18,7 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
+      edit: true
     - default: "./data"
       envKey: DATA_PATH
       labelEn: "Resource Path"
@@ -46,3 +47,4 @@ additionalProperties:
         tr: "Manga, çizgi roman, e-kitap vb. kaydetme yolu"
       required: true
       type: text
+      edit: true
