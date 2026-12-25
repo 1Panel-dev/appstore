@@ -1,0 +1,62 @@
+services:
+  frontend:
+    image: ghcr.io/multica-ai/multica-web:v0.17.3
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      REMOTE_API_URL: http://${CONTAINER_NAME}-backend:8080
+    depends_on:
+      - backend
+    labels:
+      createdBy: Apps
+  backend:
+    image: ghcr.io/multica-ai/multica-backend:v0.17.3
+    container_name: ${CONTAINER_NAME}-backend
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      DATABASE_URL: postgres://${PANEL_DB_USER}:${PANEL_DB_USER_PASSWORD}@${PANEL_DB_HOST}:${PANEL_DB_PORT}/${PANEL_DB_NAME}?sslmode=disable
+      DATABASE_SEARCH_WORK_MEM_MB: 64
+      PORT: 8080
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_ORIGIN: ${PANEL_APP_URL}
+      MULTICA_APP_URL: ${PANEL_APP_URL}
+      MULTICA_VCS_INTEGRATION_ENABLED: true
+      MULTICA_VCS_SECRET_KEY: ${MULTICA_VCS_SECRET_KEY}
+      ALLOW_SIGNUP: true
+      MULTICA_DATABASE_STARTUP_TIMEOUT: 3m
+      MULTICA_DATABASE_CONNECT_TIMEOUT: 5s
+    volumes:
+      - ./uploads:/app/data/uploads
+    labels:
+      createdBy: Apps
+  gateway:
+    image: nginx:alpine
+    container_name: ${CONTAINER_NAME}-gateway
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:80
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: 1
+      NGINX_ENVSUBST_FILTER: ^(WEB_UPSTREAM|API_UPSTREAM)$
+      WEB_UPSTREAM: ${CONTAINER_NAME}:3000
+      API_UPSTREAM: ${CONTAINER_NAME}-backend:8080
+    volumes:
+      - ./conf/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./conf/gateway.conf:/etc/nginx/gateway.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true

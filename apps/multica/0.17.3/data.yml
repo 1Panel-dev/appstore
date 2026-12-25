@@ -1,0 +1,168 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: "Web UI Port"
+      labelZh: "Web UI 端口"
+      label:
+        en: "Web UI Port"
+        es-es: "Puerto web"
+        ja: "Web UIポート"
+        ms: "Port Web UI"
+        pt-br: "Porta da Web UI"
+        ru: "Порт веб-интерфейса"
+        ko: "웹 UI 포트"
+        zh-Hant: "Web UI 埠"
+        zh: "Web UI 端口"
+        tr: "Web UI Bağlantı Noktası"
+      required: true
+      rule: paramPort
+      type: number
+    - default: http://localhost:3000
+      envKey: PANEL_APP_URL
+      labelEn: "External Access URL"
+      labelZh: "外部访问地址"
+      label:
+        en: "External Access URL"
+        es-es: "URL de acceso externo"
+        ja: "外部アクセス URL"
+        ms: "URL Akses Luaran"
+        pt-br: "URL de Acesso Externo"
+        ru: "Внешний URL доступа"
+        ko: "외부 접속 URL"
+        zh-Hant: "外部存取位址"
+        zh: "外部访问地址"
+        tr: "Harici Erişim URL'si"
+      required: true
+      type: text
+    - default: ""
+      envKey: PANEL_DB_HOST
+      key: postgresql
+      labelEn: "PostgreSQL Database Service"
+      labelZh: "PostgreSQL 数据库服务"
+      required: true
+      type: service
+      label:
+        en: "PostgreSQL Database Service"
+        es-es: "Servicio de base de datos PostgreSQL"
+        fa: "سرویس پایگاه داده PostgreSQL"
+        ja: "PostgreSQLデータベースサービス"
+        ms: "Perkhidmatan Pangkalan Data PostgreSQL"
+        pt-br: "Serviço de Banco de Dados PostgreSQL"
+        ru: "Сервис базы данных PostgreSQL"
+        ko: "PostgreSQL 데이터베이스 서비스"
+        zh-Hant: "PostgreSQL 数据库服务"
+        zh: "PostgreSQL 数据库服务"
+        tr: "PostgreSQL Veritabanı Hizmeti"
+    - default: multica
+      envKey: PANEL_DB_NAME
+      labelEn: "Database Name"
+      labelZh: "数据库名称"
+      label:
+        en: "Database Name"
+        es-es: "Nombre de la base de datos"
+        ja: "データベース名"
+        ms: "Nama Pangkalan Data"
+        pt-br: "Nome do Banco de Dados"
+        ru: "Имя базы данных"
+        ko: "데이터베이스 이름"
+        zh-Hant: "資料庫名稱"
+        zh: "数据库名称"
+        tr: "Veritabanı Adı"
+      required: true
+      type: text
+    - default: multica
+      envKey: PANEL_DB_USER
+      labelEn: "Database Username"
+      labelZh: "数据库用户名"
+      label:
+        en: "Database Username"
+        es-es: "Usuario de la base de datos"
+        ja: "データベースユーザー名"
+        ms: "Nama Pengguna Pangkalan Data"
+        pt-br: "Usuário do Banco de Dados"
+        ru: "Пользователь базы данных"
+        ko: "데이터베이스 사용자 이름"
+        zh-Hant: "資料庫使用者名稱"
+        zh: "数据库用户名"
+        tr: "Veritabanı Kullanıcı Adı"
+      required: true
+      type: text
+    - default: ""
+      envKey: PANEL_DB_USER_PASSWORD
+      labelEn: Password
+      labelZh: 数据库用户密码
+      label:
+        en: Password
+        es-es: Contraseña
+        fa: 'رمز عبور'
+        ja: パスワード
+        ms: Kata laluan
+        pt-br: Senha
+        ru: Пароль
+        ko: 비밀번호
+        zh-Hant: 資料庫使用者密碼
+        zh: 数据库用户密码
+        tr: Parola
+      random: true
+      required: true
+      type: password
+    - default: ""
+      envKey: JWT_SECRET
+      labelEn: "JWT Secret"
+      labelZh: "JWT 密钥"
+      label:
+        en: "JWT Secret"
+        es-es: "Secreto JWT"
+        ja: "JWT シークレット"
+        ms: "Rahsia JWT"
+        pt-br: "Segredo JWT"
+        ru: "Секрет JWT"
+        ko: "JWT 비밀키"
+        zh-Hant: "JWT 密鑰"
+        zh: "JWT 密钥"
+        tr: "JWT Gizli Anahtarı"
+      description:
+        en: "Generate with `openssl rand -hex 32`"
+        es-es: "Genere con `openssl rand -hex 32`"
+        fa: "توصیه می‌شود با `openssl rand -hex 32` تولید شود"
+        ja: "`openssl rand -hex 32` で生成してください"
+        ms: "Jana dengan `openssl rand -hex 32`"
+        pt-br: "Gere com `openssl rand -hex 32`"
+        ru: "Рекомендуется сгенерировать командой `openssl rand -hex 32`"
+        ko: "`openssl rand -hex 32` 로 생성하는 것을 권장합니다"
+        zh-Hant: "建議使用 `openssl rand -hex 32` 產生"
+        zh: "建议使用 `openssl rand -hex 32` 生成"
+        tr: "`openssl rand -hex 32` ile oluşturmanız önerilir"
+      random: true
+      required: true
+      type: password
+    - default: ""
+      envKey: MULTICA_VCS_SECRET_KEY
+      labelEn: "VCS Encryption Key"
+      labelZh: "VCS 加密密钥"
+      label:
+        en: "VCS Encryption Key"
+        es-es: "Clave de cifrado de VCS"
+        ja: "VCS 暗号化キー"
+        ms: "Kunci Penyulitan VCS"
+        pt-br: "Chave de Criptografia VCS"
+        ru: "Ключ шифрования VCS"
+        ko: "VCS 암호화 키"
+        zh-Hant: "VCS 加密金鑰"
+        zh: "VCS 加密密钥"
+        tr: "VCS Şifreleme Anahtarı"
+      description:
+        en: "AES-256-GCM master key for encryption at rest, generate with `openssl rand -base64 32`"
+        es-es: "Clave maestra AES-256-GCM para cifrado en reposo, genere con `openssl rand -base64 32`"
+        ja: "保存時の暗号化に使用する AES-256-GCM マスターキー。`openssl rand -base64 32` で生成してください"
+        ms: "Kunci induk AES-256-GCM untuk penyulitan semasa rehat, jana dengan `openssl rand -base64 32`"
+        pt-br: "Chave mestra AES-256-GCM para criptografia em repouso, gere com `openssl rand -base64 32`"
+        ru: "Главный ключ AES-256-GCM для шифрования данных на диске; сгенерируйте командой `openssl rand -base64 32`"
+        ko: "저장 데이터 암호화용 AES-256-GCM 마스터 키, `openssl rand -base64 32` 로 생성"
+        zh-Hant: "用於靜態加密的 AES-256-GCM 主密鑰，使用 `openssl rand -base64 32` 產生"
+        zh: "用于静态加密的 AES-256-GCM 主密钥，使用 `openssl rand -base64 32` 生成"
+        tr: "Statik şifreleme için AES-256-GCM anahtarı, `openssl rand -base64 32` ile oluşturun"
+      random: true
+      required: true
+      type: password
