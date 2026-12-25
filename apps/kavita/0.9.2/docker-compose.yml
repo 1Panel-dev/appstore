@@ -1,0 +1,29 @@
+services:
+  kavita:
+    image: jvmilazz0/kavita:0.9.2
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:5000
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ./config:/kavita/config
+      - ${DATA_PATH}/books:/books
+      - ${DATA_PATH}/comics:/comics
+      - ${DATA_PATH}/manga:/manga
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:5000/api/health || exit 1
+      interval: 30s
+      timeout: 15s
+      start_period: 30s
+      retries: 3
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
