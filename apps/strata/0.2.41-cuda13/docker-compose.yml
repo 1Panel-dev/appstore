@@ -1,6 +1,6 @@
 services:
   strata:
-    image: ghcr.io/niko1221/strata:0.2.41-cuda13
+    image: ghcr.io/niko1221/strata:0.2.42-cuda13
     container_name: "${CONTAINER_NAME}"
     restart: always
     networks:
