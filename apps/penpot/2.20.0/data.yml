@@ -1,0 +1,262 @@
+additionalProperties:
+  formFields:
+    - default: 9001
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: "HTTP Port"
+      labelZh: "HTTP 端口"
+      label:
+        en: "HTTP Port"
+        es-es: "Puerto HTTP"
+        ja: "HTTP ポート"
+        ms: "Port HTTP"
+        pt-br: "Porta HTTP"
+        ru: "HTTP Порт"
+        ko: "HTTP 포트"
+        zh-Hant: "HTTP 連接埠"
+        zh: "HTTP 端口"
+        tr: "HTTP Portu"
+      description:
+        en: "Set the HTTP access port for the application, valid range: 1-65535"
+        zh-Hant: "設定應用程式的 HTTP 存取連接埠，有效範圍: 1-65535"
+        zh: "设置应用的 HTTP 访问端口，有效范围: 1-65535"
+      required: true
+      rule: paramPort
+      type: number
+    - default: 8025
+      edit: true
+      envKey: PANEL_APP_PORT_MAILPIT
+      labelEn: "Mailpit Web Port"
+      labelZh: "Mailpit 网页端口"
+      label:
+        en: "Mailpit Web Port"
+        es-es: "Puerto web de Mailpit"
+        ja: "Mailpit Web ポート"
+        ms: "Port Web Mailpit"
+        pt-br: "Porta Web do Mailpit"
+        ru: "Веб-порт Mailpit"
+        ko: "Mailpit 웹 포트"
+        zh-Hant: "Mailpit 網頁埠"
+        zh: "Mailpit 网页端口"
+        tr: "Mailpit Web Bağlantı Noktası"
+      description:
+        en: "Web port of the built-in Mailpit service, used to read outgoing emails such as invitations"
+        zh-Hant: "內建 Mailpit 服務的網頁埠，用於查看邀請等外發郵件"
+        zh: "内置 Mailpit 服务的网页端口，用于查看邀请等外发邮件"
+      required: true
+      rule: paramPort
+      type: number
+    - default: http://localhost:9001
+      edit: true
+      envKey: PENPOT_PUBLIC_URI
+      labelEn: "Public URI"
+      labelZh: "公网访问地址"
+      label:
+        en: "Public URI"
+        es-es: "URI pública"
+        ja: "パブリック URI"
+        ms: "URI Awam"
+        pt-br: "URI pública"
+        ru: "Публичный URI"
+        ko: "공개 URI"
+        zh-Hant: "公網存取位址"
+        zh: "公网访问地址"
+        tr: "Genel URI"
+      description:
+        en: "URL used to access Penpot, for example http://192.168.1.10:9001 or https://penpot.example.com. It must match the address opened in the browser."
+        zh-Hant: "用於存取 Penpot 的網址，例如 http://192.168.1.10:9001 或 https://penpot.example.com，必須與瀏覽器實際開啟的位址一致。"
+        zh: "用于访问 Penpot 的地址，例如 http://192.168.1.10:9001 或 https://penpot.example.com，必须与浏览器中实际打开的地址一致。"
+      required: true
+      rule: paramExtUrl
+      type: text
+    - default: ""
+      envKey: PENPOT_SECRET_KEY
+      labelEn: "Secret Key"
+      labelZh: "密钥"
+      label:
+        en: "Secret Key"
+        es-es: "Clave secreta"
+        ja: "シークレットキー"
+        ms: "Kunci Rahsia"
+        pt-br: "Chave Secreta"
+        ru: "Секретный ключ"
+        ko: "비밀 키"
+        zh-Hant: "密鑰"
+        zh: "密钥"
+        tr: "Gizli Anahtar"
+      description:
+        en: "Master key used to sign sessions and tokens. Leave blank to generate a random key on install. It cannot be changed after installation."
+        zh-Hant: "用於簽發工作階段與權杖的主密鑰。留空會在安裝時自動產生隨機密鑰，安裝後無法修改。"
+        zh: "用于签发会话和令牌的主密钥。留空将在安装时自动生成随机密钥，安装后不可修改。"
+      required: false
+      type: password
+    - default: ""
+      envKey: POSTGRES_PASSWORD
+      labelEn: "Database Password"
+      labelZh: "数据库密码"
+      label:
+        en: "Database Password"
+        es-es: "Contraseña de la base de datos"
+        ja: "データベースのパスワード"
+        ms: "Kata Laluan Pangkalan Data"
+        pt-br: "Senha do Banco de Dados"
+        ru: "Пароль базы данных"
+        ko: "데이터베이스 비밀번호"
+        zh-Hant: "資料庫密碼"
+        zh: "数据库密码"
+        tr: "Veritabanı Parolası"
+      description:
+        en: "Password for the built-in PostgreSQL user. Leave blank to generate a random password on install. It cannot be changed after installation."
+        zh-Hant: "內建 PostgreSQL 使用者的密碼。留空會在安裝時自動產生隨機密碼，安裝後無法修改。"
+        zh: "内置 PostgreSQL 用户的密码。留空将在安装时自动生成随机密码，安装后不可修改。"
+      required: false
+      type: password
+    - default: penpot-mailpit
+      edit: true
+      envKey: PENPOT_SMTP_HOST
+      labelEn: "SMTP Server (Optional)"
+      labelZh: "SMTP 服务器（可选）"
+      label:
+        en: "SMTP Server (Optional)"
+        es-es: "Servidor SMTP (opcional)"
+        ja: "SMTPサーバー（オプション）"
+        ms: "Pelayan SMTP (Pilihan)"
+        pt-br: "Servidor SMTP (Opcional)"
+        ru: "SMTP сервер (необязательно)"
+        ko: "SMTP 서버(선택 사항)"
+        zh-Hant: "SMTP 伺服器（可選）"
+        zh: "SMTP 服务器（可选）"
+        tr: "SMTP Sunucu (Optional)"
+      description:
+        en: "Defaults to the built-in Mailpit service (penpot-mailpit). For production, enter the host of a real SMTP server."
+        zh-Hant: "預設使用內建 Mailpit 服務（penpot-mailpit）。正式環境請填寫外部 SMTP 伺服器位址。"
+        zh: "默认使用内置 Mailpit 服务（penpot-mailpit）。生产环境请填写外部 SMTP 服务器地址。"
+      required: false
+      type: text
+    - default: 1025
+      edit: true
+      envKey: PENPOT_SMTP_PORT
+      labelEn: "SMTP Server Port (Optional)"
+      labelZh: "SMTP 服务器端口（可选）"
+      label:
+        en: "SMTP Server Port (Optional)"
+        es-es: "SMTP Server Puerto (Optional)"
+        ja: "SMTPサーバーポート（オプション）"
+        ms: "Port Pelayan SMTP (Pilihan)"
+        pt-br: "Porta do Servidor SMTP (Opcional)"
+        ru: "Порт SMTP сервера (необязательно)"
+        ko: "SMTP 서버 포트(선택 사항)"
+        zh-Hant: "SMTP 伺服器埠（可選）"
+        zh: "SMTP 服务器端口（可选）"
+        tr: "SMTP Sunucu Bağlantı Noktası (Optional)"
+      description:
+        en: "The built-in Mailpit listens on 1025. Use 465 or 587 for external SMTP servers."
+        zh-Hant: "內建 Mailpit 監聽 1025 埠。外部 SMTP 伺服器通常使用 465 或 587。"
+        zh: "内置 Mailpit 监听 1025 端口。外部 SMTP 服务器通常使用 465 或 587。"
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: PENPOT_SMTP_USERNAME
+      labelEn: "SMTP Username (Optional)"
+      labelZh: "SMTP 邮箱用户名（可选）"
+      label:
+        en: "SMTP Username (Optional)"
+        es-es: "SMTP mail Nombre de usuario (Optional)"
+        ja: "SMTPメールユーザー名（オプション）"
+        ms: "Nama Pengguna Mel SMTP (Pilihan)"
+        pt-br: "Nome de Usuário SMTP (Opcional)"
+        ru: "Имя пользователя SMTP (необязательно)"
+        ko: "SMTP 메일 사용자 이름(선택 사항)"
+        zh-Hant: "SMTP 郵箱用戶名（可選）"
+        zh: "SMTP 邮箱用户名（可选）"
+        tr: "SMTP mail Kullanıcı Adı (Optional)"
+      required: false
+      type: text
+    - default: ""
+      edit: true
+      envKey: PENPOT_SMTP_PASSWORD
+      labelEn: "SMTP Password (Optional)"
+      labelZh: "SMTP 邮箱密码（可选）"
+      label:
+        en: "SMTP Password (Optional)"
+        es-es: "Contraseña SMTP (opcional)"
+        ja: "SMTPメールパスワード（オプション）"
+        ms: "Kata Laluan Mel SMTP (Pilihan)"
+        pt-br: "Senha de E-mail SMTP (Opcional)"
+        ru: "Пароль SMTP (необязательно)"
+        ko: "SMTP 메일 비밀번호(선택 사항)"
+        zh-Hant: "SMTP 郵箱密碼（可選）"
+        zh: "SMTP 邮箱密码（可选）"
+        tr: "SMTP posta parolasi (istege bagli)"
+      required: false
+      type: password
+    - default: "false"
+      edit: true
+      envKey: PENPOT_SMTP_TLS
+      labelEn: "SMTP TLS (STARTTLS)"
+      labelZh: "SMTP TLS（STARTTLS）"
+      label:
+        en: "SMTP TLS (STARTTLS)"
+        es-es: "SMTP TLS (STARTTLS)"
+        ja: "SMTP TLS（STARTTLS）"
+        ms: "SMTP TLS (STARTTLS)"
+        pt-br: "SMTP TLS (STARTTLS)"
+        ru: "SMTP TLS (STARTTLS)"
+        ko: "SMTP TLS(STARTTLS)"
+        zh-Hant: "SMTP TLS（STARTTLS）"
+        zh: "SMTP TLS（STARTTLS）"
+        tr: "SMTP TLS (STARTTLS)"
+      required: true
+      type: select
+      values:
+        - label: Enabled
+          value: "true"
+        - label: Disabled
+          value: "false"
+    - default: "false"
+      edit: true
+      envKey: PENPOT_SMTP_SSL
+      labelEn: "SMTP SSL"
+      labelZh: "SMTP SSL"
+      label:
+        en: "SMTP SSL"
+        es-es: "SMTP SSL"
+        ja: "SMTP SSL"
+        ms: "SMTP SSL"
+        pt-br: "SMTP SSL"
+        ru: "SMTP SSL"
+        ko: "SMTP SSL"
+        zh-Hant: "SMTP SSL"
+        zh: "SMTP SSL"
+        tr: "SMTP SSL"
+      required: true
+      type: select
+      values:
+        - label: Enabled
+          value: "true"
+        - label: Disabled
+          value: "false"
+    - default: no-reply@example.com
+      edit: true
+      envKey: PENPOT_SMTP_DEFAULT_FROM
+      labelEn: "Sender Email (Optional)"
+      labelZh: "发件人邮箱（可选）"
+      label:
+        en: "Sender Email (Optional)"
+        es-es: "Correo del remitente (opcional)"
+        ja: "送信元メールアドレス（オプション）"
+        ms: "E-mel Penghantar (Pilihan)"
+        pt-br: "E-mail do Remetente (Opcional)"
+        ru: "Email отправителя (необязательно)"
+        ko: "발신자 이메일(선택 사항)"
+        zh-Hant: "寄件者信箱（可選）"
+        zh: "发件人邮箱（可选）"
+        tr: "Gönderen E-posta (İsteğe bağlı)"
+      description:
+        en: "From address used by outgoing emails. Also used as the reply-to address."
+        zh-Hant: "外發郵件使用的寄件者位址，同時作為回覆位址。"
+        zh: "外发邮件使用的发件人地址，同时作为回复地址。"
+      required: false
+      type: text

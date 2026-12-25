@@ -1,0 +1,33 @@
+name: Penpot
+tags:
+  - "实用工具"
+title: "开源设计与原型协作平台"
+description: "适用于产品团队与设计师的开源设计与原型协作平台"
+additionalProperties:
+  key: penpot
+  name: Penpot
+  tags:
+    - Tool
+  shortDescZh: "开源设计与原型协作平台"
+  shortDescEn: "Open-source design and prototyping platform"
+  description:
+    en: "Open-source design and prototyping platform for product teams and designers"
+    es-es: "Plataforma de diseño y prototipado de código abierto para equipos de producto y diseñadores"
+    ja: "プロダクトチームとデザイナーのためのオープンソースのデザイン・プロトタイピングプラットフォーム"
+    ms: "Platform reka bentuk dan prototaip sumber terbuka untuk pasukan produk dan pereka"
+    pt-br: "Plataforma de design e prototipagem de código aberto para equipes de produto e designers"
+    ru: "Открытая платформа для дизайна и прототипирования для продуктовых команд и дизайнеров"
+    ko: "제품 팀과 디자이너를 위한 오픈 소스 디자인 및 프로토타이핑 플랫폼"
+    zh-Hant: "適用於產品團隊與設計師的開源設計與原型協作平台"
+    zh: "适用于产品团队与设计师的开源设计与原型协作平台"
+    tr: "Ürün ekipleri ve tasarımcılar için açık kaynaklı tasarım ve prototipleme platformu"
+  type: website
+  crossVersionUpdate: false
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  website: https://penpot.app
+  github: https://github.com/penpot/penpot
+  document: https://help.penpot.app/technical-guide/
+  memoryRequired: 4096

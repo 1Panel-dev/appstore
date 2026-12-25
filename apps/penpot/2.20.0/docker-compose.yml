@@ -1,0 +1,160 @@
+services:
+  penpot-frontend:
+    image: penpotapp/frontend:2.20.0
+    container_name: "${CONTAINER_NAME}"
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8080"
+    environment:
+      PENPOT_FLAGS: "disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies enable-mcp"
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: 367001600
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: 367001600
+      PENPOT_PUBLIC_URI: "${PENPOT_PUBLIC_URI}"
+      PENPOT_ADMIN_CONSOLE_URI: "http://${CONTAINER_NAME}-penpot-admin-console:3000"
+    volumes:
+      - ./data/assets:/opt/data/assets
+    depends_on:
+      - penpot-backend
+      - penpot-admin-console
+      - penpot-mcp
+      - penpot-exporter
+    labels:
+      createdBy: Apps
+  penpot-backend:
+    image: penpotapp/backend:2.20.0
+    container_name: "${CONTAINER_NAME}-penpot-backend"
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      PENPOT_FLAGS: "disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies enable-mcp"
+      PENPOT_PUBLIC_URI: "${PENPOT_PUBLIC_URI}"
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: 367001600
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: 367001600
+      PENPOT_SECRET_KEY: "${PENPOT_SECRET_KEY}"
+      PENPOT_DATABASE_URI: "postgresql://${CONTAINER_NAME}-penpot-postgres:5432/penpot"
+      PENPOT_DATABASE_USERNAME: penpot
+      PENPOT_DATABASE_PASSWORD: "${POSTGRES_PASSWORD}"
+      PENPOT_ADMIN_CONSOLE_URI: "http://${CONTAINER_NAME}-penpot-admin-console:3000"
+      PENPOT_REDIS_URI: "redis://${CONTAINER_NAME}-penpot-valkey:6379/0"
+      PENPOT_OBJECTS_STORAGE_BACKEND: fs
+      PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
+      PENPOT_TELEMETRY_ENABLED: "true"
+      PENPOT_TELEMETRY_REFERER: compose
+      PENPOT_SMTP_DEFAULT_FROM: "${PENPOT_SMTP_DEFAULT_FROM}"
+      PENPOT_SMTP_DEFAULT_REPLY_TO: "${PENPOT_SMTP_DEFAULT_FROM}"
+      PENPOT_SMTP_HOST: "${PENPOT_SMTP_HOST:-penpot-mailpit}"
+      PENPOT_SMTP_PORT: "${PENPOT_SMTP_PORT:-1025}"
+      PENPOT_SMTP_USERNAME: "${PENPOT_SMTP_USERNAME:-}"
+      PENPOT_SMTP_PASSWORD: "${PENPOT_SMTP_PASSWORD:-}"
+      PENPOT_SMTP_TLS: "${PENPOT_SMTP_TLS:-false}"
+      PENPOT_SMTP_SSL: "${PENPOT_SMTP_SSL:-false}"
+    volumes:
+      - ./data/assets:/opt/data/assets
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+      penpot-valkey:
+        condition: service_healthy
+    labels:
+      createdBy: Apps
+  penpot-admin-console:
+    image: penpotapp/admin-console:2.20.0
+    container_name: "${CONTAINER_NAME}-penpot-admin-console"
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      PENPOT_PUBLIC_URI: "${PENPOT_PUBLIC_URI}"
+      PENPOT_SECRET_KEY: "${PENPOT_SECRET_KEY}"
+      PENPOT_DATABASE_URI: "postgresql://${CONTAINER_NAME}-penpot-postgres:5432/penpot"
+      PENPOT_DATABASE_USERNAME: penpot
+      PENPOT_DATABASE_PASSWORD: "${POSTGRES_PASSWORD}"
+      PENPOT_INTERNAL_URI: "http://${CONTAINER_NAME}:8080"
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+    labels:
+      createdBy: Apps
+  penpot-mcp:
+    image: penpotapp/mcp:2.20.0
+    container_name: "${CONTAINER_NAME}-penpot-mcp"
+    restart: always
+    networks:
+      - 1panel-network
+    labels:
+      createdBy: Apps
+  penpot-exporter:
+    image: penpotapp/exporter:2.20.0
+    container_name: "${CONTAINER_NAME}-penpot-exporter"
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      PENPOT_FLAGS: "disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies enable-mcp"
+      PENPOT_SECRET_KEY: "${PENPOT_SECRET_KEY}"
+      PENPOT_PUBLIC_URI: "${PENPOT_PUBLIC_URI}"
+      PENPOT_INTERNAL_URI: "http://${CONTAINER_NAME}:8080"
+      PENPOT_REDIS_URI: "redis://${CONTAINER_NAME}-penpot-valkey:6379/0"
+    depends_on:
+      penpot-valkey:
+        condition: service_healthy
+    labels:
+      createdBy: Apps
+  penpot-postgres:
+    image: postgres:15
+    container_name: "${CONTAINER_NAME}-penpot-postgres"
+    restart: always
+    stop_signal: SIGINT
+    networks:
+      - 1panel-network
+    environment:
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+      POSTGRES_DB: penpot
+      POSTGRES_USER: penpot
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "pg_isready -U penpot"
+      interval: 2s
+      timeout: 10s
+      retries: 5
+      start_period: 2s
+    labels:
+      createdBy: Apps
+  penpot-valkey:
+    image: valkey/valkey:8.1
+    container_name: "${CONTAINER_NAME}-penpot-valkey"
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      VALKEY_EXTRA_FLAGS: "--maxmemory 128mb --maxmemory-policy volatile-lfu"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "valkey-cli ping | grep PONG"
+      interval: 1s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    labels:
+      createdBy: Apps
+  penpot-mailpit:
+    image: axllent/mailpit:v1
+    container_name: "${CONTAINER_NAME}-penpot-mailpit"
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_MAILPIT}:8025"
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
