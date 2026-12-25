@@ -1,0 +1,32 @@
+name: Multica
+tags:
+  - AI
+title: Multica
+description: "研发团队的 Agent 工作台。Multica 将 Claude Code、Codex、Antigravity 等编码智能体接入共享任务看板，支持任务指派、后台巡检与改动验收。"
+additionalProperties:
+  key: multica
+  name: Multica
+  tags:
+    - AI
+  shortDescZh: "研发团队的 Agent 工作台。Multica 将 Claude Code、Codex、Antigravity 等编码智能体接入共享任务看板，支持任务指派、后台巡检与改动验收。"
+  shortDescEn: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+  description:
+    en: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+    es-es: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+    ja: "コーディングエージェントのためのチームワークスペース。Multica は Antigravity、Claude Code、Codex などのコーディングエージェントを 1 つの共有ボードにつなぎ、タスクの割り当て、定期チェック、差分レビューをチームで行えます。"
+    ms: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+    pt-br: "O espaço de trabalho em equipe para seus agentes de código. O Multica conecta Antigravity, Claude Code, Codex e outros agentes de código a um único quadro compartilhado para tarefas, checagens recorrentes e revisão de diffs."
+    ru: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+    ko: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+    zh-Hant: "研發團隊的 Agent 工作台。Multica 將 Claude Code、Codex、Antigravity 等編碼智慧體接入共享任務看板，支援任務指派、背景巡檢與變更驗收。"
+    zh: "研发团队的 Agent 工作台。Multica 将 Claude Code、Codex、Antigravity 等编码智能体接入共享任务看板，支持任务指派、后台巡检与改动验收。"
+    tr: "The team workspace for your coding agents. Multica connects coding agents such as Claude Code, Codex, and Antigravity to one shared board for issues, scheduled checks, and diff review."
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  website: https://multica.ai
+  github: https://github.com/multica-ai/multica
+  document: https://multica.ai/docs

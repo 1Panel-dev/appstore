@@ -1,0 +1,53 @@
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+map $http_x_forwarded_proto $forwarded_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+
+map $http_x_forwarded_host $forwarded_host {
+    default $http_x_forwarded_host;
+    ""      $http_host;
+}
+
+server {
+    listen 80;
+    server_name _;
+
+    client_max_body_size 110m;
+    proxy_buffering off;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+
+    # OAuth callbacks are rendered by the frontend, not the backend
+    location ~ ^/auth/(hg-sso/)?callback {
+        include /etc/nginx/gateway.conf;
+        proxy_set_header Connection "";
+        proxy_pass http://${WEB_UPSTREAM};
+    }
+
+    # Browser realtime and collaborative editing require WebSocket upgrades
+    location ~ ^/(ws(?:/|$)|collab(?:/|$)|api/daemon/ws$) {
+        include /etc/nginx/gateway.conf;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_pass http://${API_UPSTREAM};
+    }
+
+    # Backend HTTP routes, including /api/daemon/ws, /health and MCP endpoints
+    location ~ ^/(health|readyz|healthz|api(?:/|$)|v1(?:/|$)|auth(?:/|$)|oauth/|mcp$|w/[^/]+/mcp$|\.well-known/) {
+        include /etc/nginx/gateway.conf;
+        proxy_set_header Connection "";
+        proxy_pass http://${API_UPSTREAM};
+    }
+
+    # Pages and static assets
+    location / {
+        include /etc/nginx/gateway.conf;
+        proxy_set_header Connection "";
+        proxy_pass http://${WEB_UPSTREAM};
+    }
+}
