@@ -1,0 +1,25 @@
+services:
+  mcp:
+    image: 1panel/mcp-server:v2.0.2
+    container_name: "${CONTAINER_NAME}"
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8000"
+    environment:
+      PANEL_HOST: "${PANEL_HOST}"
+      PANEL_ACCESS_TOKEN: "${PANEL_ACCESS_TOKEN}"
+      MCP_AUTH_TOKEN: "${MCP_AUTH_TOKEN}"
+      MCP_ACCESS_LEVEL: "full"
+    command:
+      - --mode=legacy
+      - --transport=streamable-http
+      - --addr=http://0.0.0.0:8000
+      - --allow-remote-http
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true
