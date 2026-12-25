@@ -140,7 +140,7 @@ additionalProperties:
         - default: ""
           edit: true
           envKey: MINIO_HOST
-          key: minio
+          key: silo
           labelEn: Storage Service
           labelZh: 文件存储服务
           label:
