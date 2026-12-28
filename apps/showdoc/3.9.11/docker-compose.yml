@@ -1,6 +1,6 @@
 services:
   showdoc:
-    image: star7th/showdoc:v3.9.11
+    image: star7th/showdoc:v3.9.13
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
