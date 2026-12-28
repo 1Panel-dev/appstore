@@ -1,0 +1,38 @@
+services:
+  dory:
+    image: dorylab/dory:v0.43.1
+    container_name: "${CONTAINER_NAME}"
+    restart: always
+    init: true
+    env_file:
+      - ./secrets.env
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:3000"
+    environment:
+      DORY_RUNTIME: docker
+      NEXT_PUBLIC_DORY_RUNTIME: docker
+      NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION: "false"
+      DB_TYPE: postgres
+      DATABASE_URL: "postgresql://${PANEL_DB_USER}:${PANEL_DB_USER_PASSWORD}@${PANEL_DB_HOST}:${PANEL_DB_PORT}/${PANEL_DB_NAME}"
+      BETTER_AUTH_URL: "${DORY_URL}"
+      TRUSTED_ORIGINS: "${DORY_URL}"
+      DORY_LOCAL_FILES_STORAGE_DIR: /app/localdata/local-files
+    volumes:
+      - ./data:/app/localdata
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - "-e"
+        - "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
