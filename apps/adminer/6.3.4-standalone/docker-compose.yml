@@ -1,6 +1,6 @@
 services:  
   adminer:  
-    image: adminer:6.3.2-standalone 
+    image: adminer:6.3.4-standalone 
     container_name: ${CONTAINER_NAME}
     restart: always  
     networks:  
