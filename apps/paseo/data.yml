@@ -1,0 +1,34 @@
+name: Paseo
+tags:
+  - AI
+  - Tool
+title: Paseo
+description: "开源智能体开发环境，可从桌面、移动端、网页和命令行编排多个编程智能体。"
+additionalProperties:
+  key: paseo
+  name: Paseo
+  tags:
+    - AI
+    - Tool
+  shortDescZh: "用于编排多个编程智能体的开源开发环境"
+  shortDescEn: "Open-source agentic development environment for orchestrating multiple coding agents"
+  description:
+    en: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    es-es: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    ja: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    ms: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    pt-br: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    ru: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    ko: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+    zh-Hant: "開源智慧型開發環境，可從桌面、行動裝置、網頁與命令列協調多個程式設計代理。"
+    zh: "开源智能体开发环境，可从桌面、移动端、网页和命令行编排多个编程智能体。"
+    tr: "Open-source agentic development environment for orchestrating multiple coding agents from desktop, mobile, web, and CLI."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  website: https://paseo.sh
+  github: https://github.com/getpaseo/paseo
+  document: https://paseo.sh/docs

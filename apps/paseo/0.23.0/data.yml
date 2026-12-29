@@ -1,0 +1,99 @@
+additionalProperties:
+  formFields:
+    - default: 6767
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: "Web UI Port"
+      labelZh: "Web UI 端口"
+      label:
+        en: "Web UI Port"
+        es-es: "Puerto web"
+        ja: "Web UIポート"
+        ms: "Port Web UI"
+        pt-br: "Porta da Web UI"
+        ru: "Порт веб-интерфейса"
+        ko: "웹 UI 포트"
+        zh-Hant: "Web UI 埠"
+        zh: "Web UI 端口"
+        tr: "Web UI Bağlantı Noktası"
+      edit: true
+      required: true
+      rule: paramPort
+      type: number
+    - default: paseo_pass
+      envKey: PASEO_PASSWORD
+      labelEn: Password
+      labelZh: "密码"
+      label:
+        en: Password
+        es-es: "Contraseña"
+        ja: "パスワード"
+        ms: "Kata laluan"
+        pt-br: Senha
+        ru: "Пароль"
+        ko: "비밀번호"
+        zh-Hant: "密碼"
+        zh: "密码"
+        tr: Parola
+      edit: true
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      envKey: PASEO_HOSTNAMES
+      labelZh: 域名白名单
+      labelEn: Allowed Hostnames
+      label:
+        en: Allowed Hostnames
+        es-es: Dominios permitidos
+        ja: 許可するホスト名
+        ms: Nama hos yang dibenarkan
+        pt-br: Domínios permitidos
+        ru: Разрешённые домены
+        ko: 허용된 호스트명
+        zh-Hant: 網域白名單
+        zh: 域名白名单
+        tr: İzin verilen ana bilgisayar adları
+      description:
+        en: Optional. Comma-separated list of hostnames allowed by Paseo, e.g. `paseo.example.com,.example.com`. Leave empty when accessing via IP address; IP addresses and `localhost` are always allowed. `.example.com` allows all subdomains of `example.com`.
+        es-es: Opcional. Lista separada por comas de dominios permitidos por Paseo, p. ej. `paseo.example.com,.example.com`. Déjelo vacío si accede mediante dirección IP; las direcciones IP y `localhost` siempre están permitidas. `.example.com` permite todos los subdominios de `example.com`.
+        ja: "省略可能。Paseo が許可するホスト名のカンマ区切りリストです。例: `paseo.example.com,.example.com`。IP アドレスでアクセスする場合は空のままにしてください。IP アドレスと `localhost` は常に許可されます。`.example.com` は `example.com` のすべてのサブドメインを許可します。"
+        ms: Pilihan. Senarai nama hos yang dipisahkan dengan koma dan dibenarkan oleh Paseo, cth. `paseo.example.com,.example.com`. Biarkan kosong jika akses melalui alamat IP; alamat IP dan `localhost` sentiasa dibenarkan. `.example.com` membenarkan semua subdomain bagi `example.com`.
+        pt-br: "Opcional. Lista separada por vírgulas de domínios permitidos pelo Paseo, por exemplo `paseo.example.com,.example.com`. Deixe vazio ao acessar por endereço IP; endereços IP e `localhost` são sempre permitidos. `.example.com` permite todos os subdomínios de `example.com`."
+        ru: Необязательно. Список разрешённых доменов через запятую, например `paseo.example.com,.example.com`. Оставьте пустым при доступе по IP-адресу; IP-адреса и `localhost` всегда разрешены. `.example.com` разрешает все поддомены `example.com`.
+        ko: "선택 사항입니다. Paseo 에서 허용하는 호스트명의 쉼표로 구분된 목록입니다. 예: `paseo.example.com,.example.com`. IP 주소로 접근할 때는 비워 두세요. IP 주소와 `localhost`는 항상 허용됩니다. `.example.com`은 `example.com`의 모든 하위 도메인을 허용합니다."
+        zh-Hant: 選填。Paseo 允許的網域白名單，以逗號分隔，例如 `paseo.example.com,.example.com`。透過 IP 位址存取時無需填寫；IP 位址與 `localhost` 一律允許。`.example.com` 將允許 `example.com` 下的所有子網域。
+        zh: 选填。Paseo 允许的域名白名单，以逗号分隔，例如 `paseo.example.com,.example.com`。通过 IP 地址访问时无需填写；IP 地址与 `localhost` 始终允许。`.example.com` 将允许 `example.com` 下的所有子域。
+        tr: İsteğe bağlı. Paseo'nun izin verdiği ana bilgisayar adlarının virgülle ayrılmış listesi, örn. `paseo.example.com,.example.com`. IP adresiyle erişirken boş bırakın; IP adresleri ve `localhost` her zaman izinlidir. `.example.com`, `example.com` altındaki tüm alt alan adlarına izin verir.
+      required: false
+      type: text
+      edit: true
+    - default: loopback,172.16.0.0/12
+      envKey: PASEO_TRUSTED_PROXIES
+      labelEn: Trusted Proxies
+      labelZh: 可信代理
+      label:
+        en: Trusted Proxies
+        es-es: Proxies de confianza
+        ja: 信頼するプロキシ
+        ms: Proksi dipercayai
+        pt-br: Proxies confiáveis
+        ru: Доверенные прокси
+        ko: 신뢰할 수 있는 프록시
+        zh-Hant: 可信代理
+        zh: 可信代理
+        tr: Güvenilen proxy'ler
+      description:
+        en: Comma-separated IP ranges of reverse proxies trusted to send `X-Forwarded-Proto`, used so the UI connects over `wss://` when served via HTTPS. `loopback,172.16.0.0/12` covers proxies in other Docker containers (e.g. OpenResty). Set to `true` only if your proxy overwrites client-supplied `X-Forwarded-*` headers.
+        es-es: Rangos de IP separados por comas de los proxies inversos de confianza para enviar `X-Forwarded-Proto`, para que la interfaz se conecte por `wss://` cuando se sirve por HTTPS. `loopback,172.16.0.0/12` cubre proxies en otros contenedores Docker (p. ej. OpenResty). Establezca en `true` solo si su proxy sobrescribe las cabeceras `X-Forwarded-*` del cliente.
+        ja: "`X-Forwarded-Proto` の送信を信頼するリバースプロキシの IP レンジをカンマ区切りで指定します。HTTPS で公開する際に UI が `wss://` で接続するために使用します。`loopback,172.16.0.0/12` は他の Docker コンテナ（例: OpenResty）のプロキシをカバーします。プロキシがクライアント指定の `X-Forwarded-*` ヘッダーを上書きする場合のみ `true` に設定してください。"
+        ms: Julat IP proksi terbalik yang dipercayai untuk menghantar `X-Forwarded-Proto`, dipisahkan dengan koma, digunakan agar UI disambung melalui `wss://` apabila disediakan melalui HTTPS. `loopback,172.16.0.0/12` merangkumi proksi dalam kontena Docker lain (cth. OpenResty). Tetapkan kepada `true` hanya jika proksi anda menulis ganti pengepala `X-Forwarded-*` yang dibekalkan klien.
+        pt-br: "Intervalos de IP separados por vírgulas dos proxies reversos confiáveis para enviar `X-Forwarded-Proto`, usados para que a interface se conecte via `wss://` quando servida por HTTPS. `loopback,172.16.0.0/12` abrange proxies em outros contêineres Docker, por exemplo OpenResty. Defina como `true` apenas se o seu proxy sobrescrever os cabeçalhos `X-Forwarded-*` fornecidos pelo cliente."
+        ru: Диапазоны IP доверенных обратных прокси, от которых принимается заголовок `X-Forwarded-Proto`, через запятую. Нужен, чтобы интерфейс подключался по `wss://` при работе через HTTPS. `loopback,172.16.0.0/12` охватывает прокси в других контейнерах Docker (например, OpenResty). Устанавливайте `true` только если ваш прокси перезаписывает клиентские заголовки `X-Forwarded-*`.
+        ko: "`X-Forwarded-Proto` 전송을 신뢰하는 리버스 프록시의 IP 대역을 쉼표로 구분하여 입력합니다. HTTPS로 제공할 때 UI가 `wss://`로 연결되도록 합니다. `loopback,172.16.0.0/12`은 다른 Docker 컨테이너(예: OpenResty)의 프록시를 포함합니다. 프록시가 클라이언트가 보낸 `X-Forwarded-*` 헤더를 덮어쓰는 경우에만 `true`로 설정하세요."
+        zh-Hant: 允許傳送 `X-Forwarded-Proto` 的反向代理 IP 網段，以逗號分隔，用於透過 HTTPS 存取時讓 UI 以 `wss://` 連線。`loopback,172.16.0.0/12` 已涵蓋其他 Docker 容器（如 OpenResty）中的代理。僅在代理會覆寫用戶端提供的 `X-Forwarded-*` 標頭時才設為 `true`。
+        zh: 允许传递 `X-Forwarded-Proto` 的反向代理 IP 网段，以逗号分隔，用于通过 HTTPS 访问时让 UI 以 `wss://` 连接。`loopback,172.16.0.0/12` 已覆盖其他 Docker 容器（如 OpenResty）中的代理。仅当代理会覆盖客户端传入的 `X-Forwarded-*` 头时才设为 `true`。
+        tr: "`X-Forwarded-Proto` göndermesine güvenilen ters proxy'lerin virgülle ayrılmış IP aralıkları. HTTPS üzerinden sunulduğunda arayüzün `wss://` ile bağlanması için kullanılır. `loopback,172.16.0.0/12` diğer Docker konteynerlerindeki (örn. OpenResty) proxy'leri kapsar. Yalnızca proxy'niz istemci tarafından sağlanan `X-Forwarded-*` başlıklarını üzerine yazıyorsa `true` olarak ayarlayın."
+      required: false
+      type: text
+      edit: true
