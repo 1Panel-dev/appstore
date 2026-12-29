@@ -68,3 +68,32 @@ additionalProperties:
       required: false
       type: text
       edit: true
+    - default: loopback,172.16.0.0/12
+      envKey: PASEO_TRUSTED_PROXIES
+      labelEn: Trusted Proxies
+      labelZh: 可信代理
+      label:
+        en: Trusted Proxies
+        es-es: Proxies de confianza
+        ja: 信頼するプロキシ
+        ms: Proksi dipercayai
+        pt-br: Proxies confiáveis
+        ru: Доверенные прокси
+        ko: 신뢰할 수 있는 프록시
+        zh-Hant: 可信代理
+        zh: 可信代理
+        tr: Güvenilen proxy'ler
+      description:
+        en: Comma-separated IP ranges of reverse proxies trusted to send `X-Forwarded-Proto`, used so the UI connects over `wss://` when served via HTTPS. `loopback,172.16.0.0/12` covers proxies in other Docker containers (e.g. OpenResty). Set to `true` only if your proxy overwrites client-supplied `X-Forwarded-*` headers.
+        es-es: Rangos de IP separados por comas de los proxies inversos de confianza para enviar `X-Forwarded-Proto`, para que la interfaz se conecte por `wss://` cuando se sirve por HTTPS. `loopback,172.16.0.0/12` cubre proxies en otros contenedores Docker (p. ej. OpenResty). Establezca en `true` solo si su proxy sobrescribe las cabeceras `X-Forwarded-*` del cliente.
+        ja: "`X-Forwarded-Proto` の送信を信頼するリバースプロキシの IP レンジをカンマ区切りで指定します。HTTPS で公開する際に UI が `wss://` で接続するために使用します。`loopback,172.16.0.0/12` は他の Docker コンテナ（例: OpenResty）のプロキシをカバーします。プロキシがクライアント指定の `X-Forwarded-*` ヘッダーを上書きする場合のみ `true` に設定してください。"
+        ms: Julat IP proksi terbalik yang dipercayai untuk menghantar `X-Forwarded-Proto`, dipisahkan dengan koma, digunakan agar UI disambung melalui `wss://` apabila disediakan melalui HTTPS. `loopback,172.16.0.0/12` merangkumi proksi dalam kontena Docker lain (cth. OpenResty). Tetapkan kepada `true` hanya jika proksi anda menulis ganti pengepala `X-Forwarded-*` yang dibekalkan klien.
+        pt-br: "Intervalos de IP separados por vírgulas dos proxies reversos confiáveis para enviar `X-Forwarded-Proto`, usados para que a interface se conecte via `wss://` quando servida por HTTPS. `loopback,172.16.0.0/12` abrange proxies em outros contêineres Docker, por exemplo OpenResty. Defina como `true` apenas se o seu proxy sobrescrever os cabeçalhos `X-Forwarded-*` fornecidos pelo cliente."
+        ru: Диапазоны IP доверенных обратных прокси, от которых принимается заголовок `X-Forwarded-Proto`, через запятую. Нужен, чтобы интерфейс подключался по `wss://` при работе через HTTPS. `loopback,172.16.0.0/12` охватывает прокси в других контейнерах Docker (например, OpenResty). Устанавливайте `true` только если ваш прокси перезаписывает клиентские заголовки `X-Forwarded-*`.
+        ko: "`X-Forwarded-Proto` 전송을 신뢰하는 리버스 프록시의 IP 대역을 쉼표로 구분하여 입력합니다. HTTPS로 제공할 때 UI가 `wss://`로 연결되도록 합니다. `loopback,172.16.0.0/12`은 다른 Docker 컨테이너(예: OpenResty)의 프록시를 포함합니다. 프록시가 클라이언트가 보낸 `X-Forwarded-*` 헤더를 덮어쓰는 경우에만 `true`로 설정하세요."
+        zh-Hant: 允許傳送 `X-Forwarded-Proto` 的反向代理 IP 網段，以逗號分隔，用於透過 HTTPS 存取時讓 UI 以 `wss://` 連線。`loopback,172.16.0.0/12` 已涵蓋其他 Docker 容器（如 OpenResty）中的代理。僅在代理會覆寫用戶端提供的 `X-Forwarded-*` 標頭時才設為 `true`。
+        zh: 允许传递 `X-Forwarded-Proto` 的反向代理 IP 网段，以逗号分隔，用于通过 HTTPS 访问时让 UI 以 `wss://` 连接。`loopback,172.16.0.0/12` 已覆盖其他 Docker 容器（如 OpenResty）中的代理。仅当代理会覆盖客户端传入的 `X-Forwarded-*` 头时才设为 `true`。
+        tr: "`X-Forwarded-Proto` göndermesine güvenilen ters proxy'lerin virgülle ayrılmış IP aralıkları. HTTPS üzerinden sunulduğunda arayüzün `wss://` ile bağlanması için kullanılır. `loopback,172.16.0.0/12` diğer Docker konteynerlerindeki (örn. OpenResty) proxy'leri kapsar. Yalnızca proxy'niz istemci tarafından sağlanan `X-Forwarded-*` başlıklarını üzerine yazıyorsa `true` olarak ayarlayın."
+      required: false
+      type: text
+      edit: true
