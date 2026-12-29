@@ -1,0 +1,70 @@
+additionalProperties:
+  formFields:
+    - default: 6767
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: "Web UI Port"
+      labelZh: "Web UI 端口"
+      label:
+        en: "Web UI Port"
+        es-es: "Puerto web"
+        ja: "Web UIポート"
+        ms: "Port Web UI"
+        pt-br: "Porta da Web UI"
+        ru: "Порт веб-интерфейса"
+        ko: "웹 UI 포트"
+        zh-Hant: "Web UI 埠"
+        zh: "Web UI 端口"
+        tr: "Web UI Bağlantı Noktası"
+      edit: true
+      required: true
+      rule: paramPort
+      type: number
+    - default: paseo_pass
+      envKey: PASEO_PASSWORD
+      labelEn: Password
+      labelZh: "密码"
+      label:
+        en: Password
+        es-es: "Contraseña"
+        ja: "パスワード"
+        ms: "Kata laluan"
+        pt-br: Senha
+        ru: "Пароль"
+        ko: "비밀번호"
+        zh-Hant: "密碼"
+        zh: "密码"
+        tr: Parola
+      edit: true
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: .example.com
+      envKey: PASEO_HOSTNAMES
+      labelZh: 域名白名单
+      labelEn: Allowed Hostnames
+      label:
+        en: Allowed Hostnames
+        es-es: Dominios permitidos
+        ja: 許可するホスト名
+        ms: Nama hos yang dibenarkan
+        pt-br: Domínios permitidos
+        ru: Разрешённые домены
+        ko: 허용된 호스트명
+        zh-Hant: 網域白名單
+        zh: 域名白名单
+        tr: İzin verilen ana bilgisayar adları
+      description:
+        en: When using a reverse proxy, Paseo requires a list of allowed hostnames. `.example.com` allows all subdomains of `example.com`.
+        es-es: Si usas un proxy inverso, debes configurar los dominios permitidos para Paseo. `.example.com` permite todos los subdominios de `example.com`.
+        ja: リバースプロキシを使用する場合は、Paseo に許可するホスト名を設定する必要があります。`.example.com` は `example.com` のすべてのサブドメインを許可します。
+        ms: Apabila menggunakan proksi terbalik, anda perlu mengkonfigurasi nama hos yang dibenarkan untuk Paseo. `.example.com` akan membenarkan semua subdomain bagi `example.com`.
+        pt-br: Ao usar um proxy reverso, é necessário configurar os domínios permitidos para o Paseo. `.example.com` permitirá todos os subdomínios de `example.com`.
+        ru: При использовании обратного прокси необходимо настроить список разрешённых доменов для Paseo. `.example.com` разрешает все поддомены `example.com`.
+        ko: 리버스 프록시를 사용하는 경우 Paseo에 허용된 호스트명을 설정해야 합니다. `.example.com`은 `example.com`의 모든 하위 도메인을 허용합니다.
+        zh-Hant: 使用反向代理時，需要為 Paseo 設定網域白名單。`.example.com` 將允許 `example.com` 下的所有子網域。
+        zh: 当使用反向代理时，需要为 paseo 配置域名白名单。`.example.com` 将会允许 `example.com` 下的所有子域
+        tr: Ters proxy kullanırken Paseo için izin verilen ana bilgisayar adlarını yapılandırmanız gerekir. `.example.com`, `example.com` altındaki tüm alt alan adlarına izin verir.
+      required: true
+      type: text
+      edit: true

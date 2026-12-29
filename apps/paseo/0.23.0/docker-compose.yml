@@ -1,0 +1,31 @@
+services:
+  paseo:
+    image: ghcr.io/getpaseo/paseo:0.23.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:6767
+    environment:
+      PASEO_HOSTNAMES: ${PASEO_HOSTNAMES}
+      PASEO_PASSWORD: ${PASEO_PASSWORD}
+      PATH: /home/paseo/.npm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    volumes:
+      - ./data/paseo-home:/home/paseo
+      - ./data/workspace:/workspace
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - "-e"
+        - "require('http').get({hostname:'127.0.0.1',port:6767,path:'/api/health'},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
