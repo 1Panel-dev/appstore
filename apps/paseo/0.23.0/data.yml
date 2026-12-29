@@ -39,7 +39,7 @@ additionalProperties:
       required: true
       rule: paramComplexity
       type: password
-    - default: .example.com
+    - default: ""
       envKey: PASEO_HOSTNAMES
       labelZh: 域名白名单
       labelEn: Allowed Hostnames
@@ -55,16 +55,16 @@ additionalProperties:
         zh: 域名白名单
         tr: İzin verilen ana bilgisayar adları
       description:
-        en: When using a reverse proxy, Paseo requires a list of allowed hostnames. `.example.com` allows all subdomains of `example.com`.
-        es-es: Si usas un proxy inverso, debes configurar los dominios permitidos para Paseo. `.example.com` permite todos los subdominios de `example.com`.
-        ja: リバースプロキシを使用する場合は、Paseo に許可するホスト名を設定する必要があります。`.example.com` は `example.com` のすべてのサブドメインを許可します。
-        ms: Apabila menggunakan proksi terbalik, anda perlu mengkonfigurasi nama hos yang dibenarkan untuk Paseo. `.example.com` akan membenarkan semua subdomain bagi `example.com`.
-        pt-br: Ao usar um proxy reverso, é necessário configurar os domínios permitidos para o Paseo. `.example.com` permitirá todos os subdomínios de `example.com`.
-        ru: При использовании обратного прокси необходимо настроить список разрешённых доменов для Paseo. `.example.com` разрешает все поддомены `example.com`.
-        ko: 리버스 프록시를 사용하는 경우 Paseo에 허용된 호스트명을 설정해야 합니다. `.example.com`은 `example.com`의 모든 하위 도메인을 허용합니다.
-        zh-Hant: 使用反向代理時，需要為 Paseo 設定網域白名單。`.example.com` 將允許 `example.com` 下的所有子網域。
-        zh: 当使用反向代理时，需要为 paseo 配置域名白名单。`.example.com` 将会允许 `example.com` 下的所有子域
-        tr: Ters proxy kullanırken Paseo için izin verilen ana bilgisayar adlarını yapılandırmanız gerekir. `.example.com`, `example.com` altındaki tüm alt alan adlarına izin verir.
-      required: true
+        en: Optional. Comma-separated list of hostnames allowed by Paseo, e.g. `paseo.example.com,.example.com`. Leave empty when accessing via IP address; IP addresses and `localhost` are always allowed. `.example.com` allows all subdomains of `example.com`.
+        es-es: Opcional. Lista separada por comas de dominios permitidos por Paseo, p. ej. `paseo.example.com,.example.com`. Déjelo vacío si accede mediante dirección IP; las direcciones IP y `localhost` siempre están permitidas. `.example.com` permite todos los subdominios de `example.com`.
+        ja: "省略可能。Paseo が許可するホスト名のカンマ区切りリストです。例: `paseo.example.com,.example.com`。IP アドレスでアクセスする場合は空のままにしてください。IP アドレスと `localhost` は常に許可されます。`.example.com` は `example.com` のすべてのサブドメインを許可します。"
+        ms: Pilihan. Senarai nama hos yang dipisahkan dengan koma dan dibenarkan oleh Paseo, cth. `paseo.example.com,.example.com`. Biarkan kosong jika akses melalui alamat IP; alamat IP dan `localhost` sentiasa dibenarkan. `.example.com` membenarkan semua subdomain bagi `example.com`.
+        pt-br: "Opcional. Lista separada por vírgulas de domínios permitidos pelo Paseo, por exemplo `paseo.example.com,.example.com`. Deixe vazio ao acessar por endereço IP; endereços IP e `localhost` são sempre permitidos. `.example.com` permite todos os subdomínios de `example.com`."
+        ru: Необязательно. Список разрешённых доменов через запятую, например `paseo.example.com,.example.com`. Оставьте пустым при доступе по IP-адресу; IP-адреса и `localhost` всегда разрешены. `.example.com` разрешает все поддомены `example.com`.
+        ko: "선택 사항입니다. Paseo 에서 허용하는 호스트명의 쉼표로 구분된 목록입니다. 예: `paseo.example.com,.example.com`. IP 주소로 접근할 때는 비워 두세요. IP 주소와 `localhost`는 항상 허용됩니다. `.example.com`은 `example.com`의 모든 하위 도메인을 허용합니다."
+        zh-Hant: 選填。Paseo 允許的網域白名單，以逗號分隔，例如 `paseo.example.com,.example.com`。透過 IP 位址存取時無需填寫；IP 位址與 `localhost` 一律允許。`.example.com` 將允許 `example.com` 下的所有子網域。
+        zh: 选填。Paseo 允许的域名白名单，以逗号分隔，例如 `paseo.example.com,.example.com`。通过 IP 地址访问时无需填写；IP 地址与 `localhost` 始终允许。`.example.com` 将允许 `example.com` 下的所有子域。
+        tr: İsteğe bağlı. Paseo'nun izin verdiği ana bilgisayar adlarının virgülle ayrılmış listesi, örn. `paseo.example.com,.example.com`. IP adresiyle erişirken boş bırakın; IP adresleri ve `localhost` her zaman izinlidir. `.example.com`, `example.com` altındaki tüm alt alan adlarına izin verir.
+      required: false
       type: text
       edit: true
