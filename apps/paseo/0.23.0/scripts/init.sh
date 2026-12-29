@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 mkdir -p data/paseo-home data/workspace
 if [ ! -f data/paseo-home/.npmrc ]; then
   echo "prefix=/home/paseo/.npm" > data/paseo-home/.npmrc
