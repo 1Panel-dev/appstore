@@ -10,6 +10,15 @@
 - **OpenAI-compatible API**: Exposes /v1 compatible endpoints.
 - **Tensor parallelism**: Use --tp to scale across multiple GPUs.
 
+## Upgrading from 0.5.x to 1.0.1
+
+You can keep the default model, inference API key and model directories. Check the following before upgrading.
+
+- The new image uses CUDA 13.4. Verify that your host NVIDIA driver supports this image.
+- If you set `CUSTOM_ARGS`, check the [upstream migration guide](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) for removed flags that prevent startup. For example, replace `--disable-cuda-graph` with `--disable-decode-cuda-graph --disable-prefill-cuda-graph`.
+- This package uses API key authentication, which is incompatible with `--grpc-port`. Admin operations such as loading LoRA adapters or updating weights require a separate admin key. You can set it through the container environment variable `SGLANG_ADMIN_API_KEY`.
+- [Version 1.0.1](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) returns HTTP 400 by default for image, audio and video URLs pointing to private network addresses.
+
 ## Usage
 
 1. The host requires an NVIDIA GPU, a CUDA 13-compatible driver, and NVIDIA Container Toolkit; enable the "GPU" option during installation. If your driver only supports CUDA 12, use `lmsysorg/sglang:v0.5.19-cu129` (the last CUDA 12 image) as documented upstream.

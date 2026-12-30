@@ -10,6 +10,15 @@
 - **OpenAI 兼容 API**：提供 /v1 兼容接口，可直接接入现有客户端。
 - **张量并行**：通过 --tp 使用多张 GPU 提升推理能力。
 
+## 从 0.5.x 升级到 1.0.1
+
+默认模型、推理 API 密钥和模型目录可以沿用。升级前请检查以下几项。
+
+- 新镜像使用 CUDA 13.4，请确认宿主机的 NVIDIA 驱动支持该镜像。
+- 如果填写过 `CUSTOM_ARGS`，请按[官方迁移说明](https://github.com/sgl-project/sglang/releases/tag/v1.0.0)替换已移除的参数，否则服务可能无法启动。例如，将 `--disable-cuda-graph` 替换为 `--disable-decode-cuda-graph --disable-prefill-cuda-graph`。
+- 本应用启用了 API 密钥，不能同时使用 `--grpc-port`。加载 LoRA、更新权重等管理操作需要独立的管理员密钥，可通过容器环境变量 `SGLANG_ADMIN_API_KEY` 设置。
+- [1.0.1](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) 默认拒绝指向内网地址的图片、音频和视频链接，客户端会收到 HTTP 400。
+
 ## 使用说明
 
 1. 宿主机需要 NVIDIA GPU、CUDA 13 兼容驱动，并安装 NVIDIA Container Toolkit；安装时请勾选“GPU 配置”。如驱动仅支持 CUDA 12，可参考官方说明使用 `lmsysorg/sglang:v0.5.19-cu129`（最后一个 CUDA 12 镜像）。
