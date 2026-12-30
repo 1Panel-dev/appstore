@@ -1,9 +1,9 @@
-## 四台 GB10 部署 DeepSeek-V4.1-Flash-1017
+## 四台 GB10 部署 DeepSeek-V4.1-Flash-1214
 
 在 1Panel 的 vLLM 部署页选择 `nvidia-20261221-optimized-for-4-gb10-ds-v4.1-flash`，按 rank 填写各节点的 RoCE IPv4。rank 0 是主节点，其余为 worker。
 
 应用版本 `20261221` 对应上游镜像 `juilpark/spark-ds41f:1221-homelab-4167330a`。版本号采用 `YYYYMMDD` 日期格式，与 vLLM 官方版本号无关。同一日期版本的打包修订使用 `.1`、`.2` 等递增后缀。
-模型为 `DeepSeek-V4.1-Flash-1017`，使用 TileLang、direct 权重加载和 DSpark 推测解码。
+默认模型为 `DeepSeek-V4.1-Flash-1214`，使用 TileLang、direct 权重加载和 DSpark 推测解码。
 镜像来自 [Christopher Owen 的 spark-ds41f](https://github.com/christopherowen/spark-ds41f)，部署包参考了 [J-M-Recipes PR #84](https://github.com/J-M-Recipes/recipes/pull/84)。
 
 ### 部署要求
@@ -11,11 +11,11 @@
 - 四台 DGX Spark GB10，Linux ARM64、Docker、Docker Compose v2、NVIDIA 容器运行时、Python 3.10+；主节点另需 SSH 客户端、`flock` 和 iproute2 提供的 `ss`。
 - 主节点 root 用户可免密 SSH 到其余节点，主机密钥已受信任。
 - 四台机器连接 200G RoCEv2 交换机，MTU 9000，每个节点的两个 HCA 功能配置在不同子网。四台机器的 `ETH_IF` 和 `IB_IF` 名称需一致，GID 索引可以不同。自动探测需要每台机器安装 iproute2 提供的 `ip` 命令。此版本不支持直连环形、三角形或 `CLUSTER_LINKS`。
-- 四节点在同一绝对路径准备完整的 `DeepSeek-V4.1-Flash-1017`，包含 `config.json`、权重索引、全部索引引用的分片和 `encoding/`。模型目录以只读方式挂载到 `/models` 和 `/blobs`。
+- 四节点在同一绝对路径准备完整的 `DeepSeek-V4.1-Flash-1214`，包含 `config.json`、权重索引、全部索引引用的分片和 `encoding/`。模型目录以只读方式挂载到 `/models` 和 `/blobs`。
 - 每节点启动前至少有 100 GiB 可用内存，没有其他 GPU 计算进程，具备 `/dev/infiniband` 及配置的 DRI 设备。
 
 原部署包记录的宿主机环境为驱动 `580.178.04`、内核 `7.0.0-1025-nvidia`、4 KiB 页；本应用不修改内核、驱动或网络。
-原包 README 的测量针对原版 checkpoint，不能作为 1017 的验证结果。本版本的 1017 推理、性能和硬件兼容性需在目标集群验证。
+原包 README 的测量结果仅适用于原版 checkpoint。请在目标集群验证 `1214` 模型的推理、性能和硬件兼容性。
 
 ### 镜像准备
 
@@ -54,7 +54,7 @@ zstd -dc image.tar.zst | docker load
 | `DRI_CARD` | `/dev/dri/by-path/pci-000f:01:00.0-card` | 宿主机 DRI 设备路径 |
 | `MASTER_PORT` | `9999` | 分布式协调端口 |
 | `DSPARK_VLLM_IMAGE` | `1panel/vllm:20261221-optimized-for-4-gb10-ds-v4.1-flash` | 镜像仓库地址及 tag，也可使用预先导入的本地标签 |
-| `DSPARK_MODEL_HOST` | `/opt/1panel/ai/models/deepseek-ai/DeepSeek-V4.1-Flash-1017` | 四节点模型目录 |
+| `DSPARK_MODEL_HOST` | `/opt/1panel/ai/models/deepseek-ai/DeepSeek-V4.1-Flash-1214` | 四节点模型目录 |
 | `DSPARK_MODEL_CONTAINER` | `/models` | 容器内模型目录 |
 | `START_COMMAND` | 空 | 面板根据所选 Recipe、模型目录和端口生成的 vLLM 启动参数 |
 | `VLLM_PORT` | `8000` | 主节点 API 端口 |
@@ -75,7 +75,7 @@ zstd -dc image.tar.zst | docker load
 
 ### 推理配置
 
-在 1Panel 的 vLLM「Recipes」中同步模板，在四机部署表单选择 **DeepSeek-V4.1-Flash-1017 (4×GB10, 1M DSpark)**。可以修改模板的参数和环境变量，再生成 Compose 预览。TileLang 后端、DSpark 推测解码、上下文长度和并发数均由 Recipe 提供。
+在 1Panel 的 vLLM「Recipes」中同步模板，在四机部署表单选择 **DeepSeek-V4.1-Flash-1214 (4×GB10, 1M DSpark)**。可以修改模板的参数和环境变量，再生成 Compose 预览。TileLang 后端、DSpark 推测解码、上下文长度和并发数均由 Recipe 提供。
 
 四机 Recipe 默认每次请求最多输入 128 张图片。已有部署会保留原来的启动参数。如需调整上限，请在启动命令中修改 `--limit-mm-per-prompt '{"image":128}'` 的 `image` 值并保存。
 
