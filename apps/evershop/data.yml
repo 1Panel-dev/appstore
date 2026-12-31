@@ -1,0 +1,32 @@
+name: EverShop
+tags:
+  - 实用工具
+title: 高性能、可扩展、易于定制的电商解决方案
+description: 高性能、可扩展、易于定制的电商解决方案
+additionalProperties:
+  key: evershop
+  name: EverShop
+  tags:
+    - Tool
+  shortDescZh: 高性能、可扩展、易于定制的电商解决方案
+  shortDescEn: High-performance, Scalable, and Easily Customizable E-commerce Solution
+  description:
+    en: High-performance, Scalable, and Easily Customizable E-commerce Solution
+    zh: 高性能、可扩展、易于定制的电商解决方案
+    zh-Hant: 高效能、可擴展、易於自訂的電子商務解決方案
+    es-es: Solución de E-commerce de Alto Rendimiento, Escalable y Fácilmente Personalizable
+    ja: 高性能、スケーラブル、カスタマイズが容易なEコマースソリューション
+    ms: Penyelesaian E-dagang Berprestasi Tinggi, Boleh Skal, dan Mudah Disesuaikan
+    pt-br: Solução de E-commerce de Alto Desempenho, Escalável e Facilmente Personalizável
+    ru: Высокопроизводительное, Масштабируемое и Легко Настраиваемое Решение для Электронной Коммерции
+    ko: 고성능, 확장 가능, 사용자 정의가 쉬운 이커머스 솔루션
+    tr: Yüksek Performanslı, Ölçeklenebilir ve Kolayca Özelleştirilebilir E-ticaret Çözümü
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  website: https://evershop.io/
+  github: https://github.com/evershopcommerce/evershop
+  document: https://evershop.io/docs/development/getting-started/introduction
+  architectures:
+    - amd64
+    - arm64
