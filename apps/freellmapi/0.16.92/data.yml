@@ -1,0 +1,21 @@
+additionalProperties:
+  formFields:
+    - default: 3001
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web UI Port
+      labelZh: Web UI 端口
+      required: true
+      rule: paramPort
+      type: number
+      label:
+        en: Web UI Port
+        zh: Web UI 端口
+        es-es: Puerto de Web UI
+        ja: Web UI ポート
+        ms: Port UI Web
+        pt-br: Porta da UI Web
+        ru: Порт веб-интерфейса
+        ko: Web UI 포트
+        zh-Hant: Web UI 埠
+        tr: Web UI Bağlantı Noktası

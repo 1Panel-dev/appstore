@@ -1,0 +1,33 @@
+name: FreeLLMAPI
+tags:
+  - AI
+title: OpenAI 兼容聚合免费 LLM 路由
+description: 一个 OpenAI 兼容接口聚合多个免费 LLM 提供商，自动路由、故障转移与加密密钥存储。
+additionalProperties:
+  key: freellmapi
+  name: FreeLLMAPI
+  tags:
+    - AI
+  shortDescZh: 一个 OpenAI 兼容的免费 LLM 聚合代理
+  shortDescEn: An OpenAI-compatible aggregator for free LLM providers
+  description:
+    en: OpenAI-compatible proxy that aggregates the free tiers of 17+ LLM providers behind a single /v1 endpoint. Smart routing, automatic failover, encrypted key storage.
+    zh: 一个 OpenAI 兼容的代理，将 17+ 个 LLM 提供商的免费层聚合到一个 /v1 接口后面。智能路由、自动故障转移、加密密钥存储。
+    es-es: Proxy compatible con OpenAI que agrega los niveles gratuitos de 17+ proveedores de LLM detrás de un único endpoint /v1. Enrutamiento inteligente, conmutación por error automática y almacenamiento cifrado de claves.
+    ja: OpenAI互換プロキシで、17+のLLMプロバイダーの無料ティアを単一の/v1エンドポイントの背後に集約します。スマートルーティング、自動フェイルオーバー、暗号化されたキーストレージ。
+    ms: Proksi serasi OpenAI yang mengumpulkan tier percuma daripada 17+ pembekal LLM di belakang satu titik akhir /v1. Penghalaan pintar, failover automatik dan storan kunci disulitkan.
+    pt-br: Proxy compatível com OpenAI que agrega as camadas gratuitas de 17+ provedores de LLM atrás de um único endpoint /v1. Roteamento inteligente, failover automático e armazenamento criptografado de chaves.
+    ru: OpenAI-совместимый прокси, объединяющий бесплатные уровни 17+ провайдеров LLM за единой конечной точкой /v1. Интеллектуальная маршрутизация, автоматическое переключение и зашифрованное хранилище ключей.
+    ko: 17+개 LLM 공급자의 무료 등급을 단일 /v1 엔드포인트 뒤에 집계하는 OpenAI 호환 프록시. 스마트 라우팅, 자동 장애 조치, 암호화된 키 저장.
+    zh-Hant: 一個 OpenAI 相容的代理，將 17+ 個 LLM 供應商的免費層聚合到單個 /v1 端點後面。智慧路由、自動故障移轉、加密金鑰儲存。
+    tr: 17+ LLM sağlayıcısının ücretsiz katmanlarını tek bir /v1 uç noktasının arkasında toplayan OpenAI uyumlu proxy. Akıllı yönlendirme, otomatik yük devretme ve şifreli anahtar depolama.
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://freellmapi.co
+  github: https://github.com/tashfeenahmed/freellmapi
+  document: https://github.com/tashfeenahmed/freellmapi/blob/main/docker/README.md
+  architectures:
+    - amd64
+    - arm64
