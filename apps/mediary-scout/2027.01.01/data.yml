@@ -1,0 +1,101 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      envKey: PANEL_APP_PORT_HTTP
+      labelZh: "HTTP 端口"
+      labelEn: "HTTP Port"
+      label:
+        en: "HTTP Port"
+        es-es: "Puerto HTTP"
+        fa: "پورت HTTP"
+        ja: "HTTP ポート"
+        ms: "Port HTTP"
+        pt-br: "Porta HTTP"
+        ru: "Порт HTTP"
+        ko: "HTTP 포트"
+        zh-Hant: "HTTP 埠"
+        zh: "HTTP 端口"
+        tr: "HTTP Bağlantı Noktası"
+      required: true
+      type: number
+      edit: true
+      rule: paramPort
+    - default: ""
+      envKey: PANEL_DB_HOST
+      key: postgresql
+      labelEn: "Database Service"
+      labelZh: "数据库服务"
+      label:
+        en: "Database Service"
+        es-es: "Servicio de base de datos"
+        fa: "سرویس پایگاه داده"
+        ja: "データベースサービス"
+        ms: "Perkhidmatan Pangkalan Data"
+        pt-br: "Serviço de Banco de Dados"
+        ru: "Сервис баз данных"
+        ko: "데이터베이스 서비스"
+        zh-Hant: "資料庫服務"
+        zh: "数据库服务"
+        tr: "Veritabanı Hizmeti"
+      required: true
+      type: service
+    - default: mediary
+      envKey: PANEL_DB_NAME
+      labelZh: "数据库名"
+      labelEn: "Database Name"
+      label:
+        en: "Database Name"
+        es-es: "Nombre de la base de datos"
+        fa: "نام پایگاه داده"
+        ja: "データベース名"
+        ko: "데이터베이스 이름"
+        ms: "Nama Pangkalan Data"
+        pt-br: "Nome do Banco de Dados"
+        ru: "Имя базы данных"
+        tr: "Veritabanı Adı"
+        zh: "数据库名"
+        zh-Hant: "資料庫名稱"
+      required: true
+      type: text
+      rule: paramCommon
+      random: true
+    - default: mediary
+      envKey: PANEL_DB_USER
+      labelEn: "Database User"
+      labelZh: "数据库用户"
+      label:
+        en: "Database User"
+        es-es: "Usuario de la base de datos"
+        fa: "کاربر پایگاه داده"
+        ja: "データベースユーザー"
+        ms: "Pengguna Pangkalan Data"
+        pt-br: "Usuário do Banco de Dados"
+        ru: "Пользователь базы данных"
+        ko: "데이터베이스 사용자"
+        zh-Hant: "資料庫用戶"
+        zh: "数据库用户"
+        tr: "Veritabanı Kullanıcısı"
+      random: true
+      required: true
+      rule: paramCommon
+      type: text
+    - default: mediary
+      envKey: PANEL_DB_USER_PASSWORD
+      labelEn: "Database Password"
+      labelZh: "数据库密码"
+      label:
+        en: "Database Password"
+        es-es: "Contraseña de la base de datos"
+        fa: "رمز عبور پایگاه داده"
+        ja: "データベースのパスワード"
+        ms: "Kata Laluan Pangkalan Data"
+        pt-br: "Senha do Banco de Dados"
+        ru: "Пароль базы данных"
+        ko: "데이터베이스 비밀번호"
+        zh-Hant: "資料庫密碼"
+        zh: "数据库密码"
+        tr: "Veritabanı Parolası"
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
