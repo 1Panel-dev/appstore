@@ -1,0 +1,20 @@
+services:
+  bestnav:
+    image: winchtester/bestnav:2.6.0
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:3000
+    environment:
+      - TZ=${TZ}
+      - BESTNAV_HOST_PLATFORM=1panel
+      - GOMEMLIMIT=200MiB
+    volumes:
+      - ./data:/app/data
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
