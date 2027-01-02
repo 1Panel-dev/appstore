@@ -1,0 +1,23 @@
+name: BestNav
+tags:
+  - 实用工具
+title: 现代化自托管导航仪表盘与系统监控面板
+description: 现代化自托管导航仪表盘：智能自动发现应用、七套界面模板、自定义信息流与每日简报、搜索引擎色点快切、SSL 检测与 Docker 管理
+additionalProperties:
+  key: bestnav
+  name: BestNav
+  tags:
+    - Tool
+  shortDescZh: 现代化自托管导航仪表盘与系统监控面板
+  shortDescEn: Modern self-hosted navigation dashboard & system monitor
+  description:
+    en: Modern self-hosted NAS & server dashboard featuring smart app auto-discovery, seven UI templates, custom feeds & daily brief, color-dot search quick-switch, SSL checks and Docker management.
+    zh: 现代化自托管导航仪表盘：智能自动发现应用、七套界面模板、自定义信息流与每日简报、搜索引擎色点快切、SSL 检测与 Docker 管理。
+    zh-Hant: 現代化自託管導航儀表板：智慧自動發現應用、七套介面模板、自訂資訊流與每日簡報、搜尋引擎色點快切、SSL 檢測與 Docker 管理。
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://nav.bestu.top/
+  github: https://github.com/860016/bestnav
+  document: https://nav.bestu.top/docs/install
